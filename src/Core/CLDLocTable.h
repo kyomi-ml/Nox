@@ -1755,7 +1755,7 @@ static const char *kCLDInlineLocRows[][3] = {
     {"Запустить проверку сейчас", "Preview without sending", "送信せずに確認"},
     {"Затемнение баннера", "Banner shading", "バナーの暗さ"},
     {"Затемнение фона", "Background dimming", "背景の暗さ"},
-    {"Затемнять фон кнопок на светлых роликах", "Shade controls on bright videos", "明るい映像で操作ボタンの背景を暗くする"},
+    {"Затемнять фон под описанием на светлых роликах", "Darken the area behind the description on bright videos", "明るい映像で説明文の背景を暗くする"},
     {"Звезда", "Star", "星"},
     {"Звуки", "Sounds", "サウンド"},
     {"Звёзды", "Stars", "星空"},

@@ -4780,7 +4780,7 @@ static NSMutableDictionary<NSString *, NSString *> *gFnKeys;
                     subtitle:nil tap:^{ CLDPresentShareLinkCleaner(ws); }],
         ]],
         [self toggleRow:@"circle.lefthalf.filled" title:CLDLocalized(@"Adaptive contrast", @"Адаптивный контраст", @"自動コントラスト")
-               subtitle:CLDLocalized(@"Shade controls on bright videos", @"Затемнять фон кнопок на светлых роликах", @"明るい映像で操作ボタンの背景を暗くする") key:@"feed.autoContrast"],
+               subtitle:CLDLocalized(@"Darken the area behind the description on bright videos", @"Затемнять фон под описанием на светлых роликах", @"明るい映像で説明文の背景を暗くする") key:@"feed.autoContrast"],
         [self toggleRow:@"hand.point.up.left" title:CLDLocalized(@"Focus mode", @"Режим без кнопок", @"集中モード")
                subtitle:CLDLocalized(@"Hold with two fingers, tap to return", @"Удерживай двумя пальцами, коснись для возврата", @"2本指で長押し、タップで戻る") key:@"feed.holdToFocus"],
         [self linkRow:@"rectangle.dashed" title:CLDLocalized(@"Hide controls for this video", @"Скрыть кнопки на этом ролике", @"この動画の操作ボタンを隠す")

@@ -81,7 +81,7 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
         [body.widthAnchor constraintEqualToAnchor:scroll.frameLayoutGuide.widthAnchor constant:-32],
     ]];
 
-    NSString *version = [NSString stringWithFormat:@"KyoTok %@ · %@", CLDVersionString(), CLD_RELEASE_ID];
+    NSString *version = [NSString stringWithFormat:@"Nox %@ · %@", CLDVersionString(), CLD_RELEASE_ID];
     [body addArrangedSubview:CLDReportLabel(version, theme.textMuted, 13, UIFontWeightSemibold)];
     NSString *screenTitle = CLDL(@"Экран или функция");
     [body addArrangedSubview:CLDReportLabel(screenTitle, theme.textPrimary, 15, UIFontWeightSemibold)];
@@ -180,7 +180,7 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
 - (void)shareDraft {
     if (_busy) return;
     [self.view endEditing:YES];
-    NSString *text = [NSString stringWithFormat:@"KyoTok %@ · %@ · TikTok %@\n%@\n\n%@", CLDVersionString(),
+    NSString *text = [NSString stringWithFormat:@"Nox %@ · %@ · TikTok %@\n%@\n\n%@", CLDVersionString(),
         CLD_RELEASE_ID, CLDActualTikTokVersion(), CLDReportTrim(_screen.text), CLDReportTrim(_steps.text)];
     NSArray *items = self.screenshot ? @[text, self.screenshot] : @[text];
     [CLDPickerHost present:[[UIActivityViewController alloc] initWithActivityItems:items applicationActivities:nil] from:self];

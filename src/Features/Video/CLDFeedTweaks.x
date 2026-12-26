@@ -125,62 +125,36 @@ static NSArray *CLDFilterByDuration(NSArray *list) {
 static const void *kFeedCaptionIsland = &kFeedCaptionIsland;
 
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
-// Separate non-interactive layers keep gesture regions and TikTok's layout intact.
-// The rail fades at both ends, and the wide bottom fade stays behind the caption.
-@interface CLDFeedShadows : NSObject
-@property (nonatomic, strong) CAGradientLayer *rail;
-@property (nonatomic, strong) CAGradientLayer *fade;
-@property (nonatomic, strong) CAGradientLayer *caption;
-@end
-@implementation CLDFeedShadows
-- (instancetype)init {
-    if ((self = [super init])) {
-        _rail = [CAGradientLayer layer];
-        _rail.name = @"cld.feed.actions";
-        _rail.startPoint = CGPointMake(0,.5);
-        _rail.endPoint = CGPointMake(1,.5);
-        _caption = [CAGradientLayer layer];
-        _caption.name = @"cld.feed.caption";
-        _fade = [CAGradientLayer layer];
-        _fade.locations = @[@0,@.18,@.90,@1];
-        id transparent = (__bridge id)UIColor.clearColor.CGColor;
-        id opaque = (__bridge id)UIColor.blackColor.CGColor;
-        _rail.colors = @[transparent,opaque,opaque];
-        _rail.locations = @[@0,@.71,@1];
-        _caption.colors = @[transparent,opaque];
-        _fade.colors = @[transparent,opaque,opaque,transparent];
-        _rail.mask = _fade;
-    }
-    return self;
-}
-@end
-
 void CLDFeedApplyContrast(UIView *feed, CGFloat luminance) {
-    static char key;
-    CLDFeedShadows *shade = objc_getAssociatedObject(feed,&key);
+    static char captionKey, cleanedKey;
+    CAGradientLayer *caption = objc_getAssociatedObject(feed, &captionKey);
+    // Drop legacy gradients once per interaction view, even when contrast is off.
+    if (!caption && !objc_getAssociatedObject(feed, &cleanedKey)) {
+        for (CALayer *layer in [feed.layer.sublayers copy]) {
+            if ([layer.name isEqualToString:@"cld.feed.actions"] || [layer.name isEqualToString:@"cld.feed.caption"])
+                [layer removeFromSuperlayer];
+        }
+        objc_setAssociatedObject(feed, &cleanedKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
     CGSize size = feed.bounds.size;
     if (![CLDSettings.shared boolForKey:@"feed.autoContrast"] || !feed.window || size.width < 220 || size.height < 300) {
-        [shade.rail removeFromSuperlayer];
-        [shade.caption removeFromSuperlayer];
-        if (shade) objc_setAssociatedObject(feed,&key,nil,OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        [caption removeFromSuperlayer];
+        if (caption) objc_setAssociatedObject(feed, &captionKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         return;
     }
-    if (!shade) {
-        shade = [CLDFeedShadows new];
-        objc_setAssociatedObject(feed,&key,shade,OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    if (!caption) {
+        caption = [CAGradientLayer layer];
+        caption.name = @"cld.feed.caption";
+        caption.colors = @[(__bridge id)UIColor.clearColor.CGColor, (__bridge id)UIColor.blackColor.CGColor];
+        objc_setAssociatedObject(feed, &captionKey, caption, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
-    CGFloat width = MIN(124, size.width * .32);
     CGFloat height = MIN(255, size.height * .35);
     CGFloat strength = UIAccessibilityDarkerSystemColorsEnabled() ? 1 : MAX(.1,MIN(1,luminance));
     [CATransaction begin];
     [CATransaction setDisableActions:YES];
-    if (shade.rail.superlayer != feed.layer) [feed.layer insertSublayer:shade.rail atIndex:0];
-    if (shade.caption.superlayer != feed.layer) [feed.layer insertSublayer:shade.caption atIndex:0];
-    shade.rail.frame = CGRectMake(size.width-width,size.height*.17,width,size.height*.78);
-    shade.fade.frame = shade.rail.bounds;
-    shade.caption.frame = CGRectMake(0,size.height-height,size.width,height);
-    shade.rail.opacity = .12 + .49*strength;
-    shade.caption.opacity = ([CLDSettings.shared boolForKey:@"video.descBlurIsland"] ? .29 : .65)*strength + .10;
+    if (caption.superlayer != feed.layer) [feed.layer insertSublayer:caption atIndex:0];
+    caption.frame = CGRectMake(0,size.height-height,size.width,height);
+    caption.opacity = ([CLDSettings.shared boolForKey:@"video.descBlurIsland"] ? .29 : .65)*strength + .10;
     [CATransaction commit];
 }
 
