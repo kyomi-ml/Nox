@@ -1,0 +1,24 @@
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+.env
+.env.*
+*.pem
+*.key
+*.ipa
+*.deb
+*.mobileprovision
+*.p12
+*.pfx
+*.log
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+*.db
+*.sqlite*
+*.pyc
+__pycache__/
+.tgcloud/
+.theos/
+node_modules/
+build/out/
+packages/
+*.dylib
+.DS_Store
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.

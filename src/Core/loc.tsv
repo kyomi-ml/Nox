@@ -1,0 +1,1538 @@
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+# ru	en	ja
+#спойлер #хоррор	#spoiler #horror	#ネタバレ #ホラー
+Вышла kyotok %@	kyotok %@ is out	kyotok %@ は出ます
+У тебя %@. Обнови через KyoTok Patcher.	You have %@. Update with KyoTok Patcher.	現在のバージョンは%@です。KyoTok Patcherで更新してください。
+Понятно	Got it	OK
+Кастомный бейдж kyotok.	Custom kyotok badge.	カスタムkyotokバッジ。
+Выдал: @	Given by: @	によって与えられる:@
+Дата: 	Date: 	日付:
+Выдан до появления истории выдачи	Given before the history was kept	歴史が守られた前に与えられた
+%lu из %lu · листай в сторону	%lu of %lu · swipe sideways	%lu / %lu ・横にスワイプ
+Создатель kyotok.	Creator of kyotok.	kyotokのクリエイター。
+Разработчик kyotok. Может выдавать бейджи.	kyotok developer. Can give badges.	kyotok 開発者。バッジを与えることができます。
+Поддерживает проект.	Supports the project.	プロジェクトの支援
+Олд	OG	トピックス
+С нами с самых первых версий.	With us since the very first versions.	初めてのバージョンなので、
+Нашёл и прислал баг.	Found and reported a bug.	バグを発見し、報告しました。
+Бейдж	Badge	バッジ
+выдал @	given by @	付与者 @
+только владелец, только кастомный бейдж	owner only, custom badge only	所有者のみ、カスタムバッジのみ
+не удалось прочитать картинку	couldn't read the picture	絵を読んでいない
+токен не подходит	token doesn't match	トークンは一致しません
+сервер ответил %ld	server replied %ld	© %ldの
+бейдж не найден	badge not found	バッジが見つかりません
+картинка сохранена	picture saved	保存された映像
+токен сохранён	token saved	トークン保存
+укажи «Сервер значков»	set the «Badge server»	«Badge サーバー» を設定する
+публикуется…	publishing…	出版...
+опубликовано	published	出版論文
+ошибка: токен не подходит	error: token doesn't match	error: トークンは一致しません
+ошибка %ld	error %ld	エラー%ld
+Перевести все комментарии	Translate all comments	すべてのコメントを翻訳
+Сохранить как видео	Save as video	ビデオとして保存
+Сохранить как GIF	Save as GIF	GIFとして保存する
+Видео сохранено	Video saved	ビデオ保存
+GIF сохранён	GIF saved	GIF保存
+Не удалось сохранить	Couldn't save	保存できません
+Сохранить фото	Save photo	写真を保存
+Отмена	Cancel	キャンセル
+Фото сохранено	Photo saved	保存した写真
+Нет ссылки на видео	No video link	ビデオリンクなし
+Видео	Video	ビデオビデオ
+без водяного знака	no watermark	ウォーターマークなし
+Аудио	Audio	オーディオ
+звук из видео	the video's sound	ビデオの音
+Некорректная ссылка	Invalid link	無効なリンク
+Фото	Photo	プロフィール
+Фото · %lu шт.	Photos · %lu	写真・%lu
+Нет доступа к «Фото»	No access to Photos	写真にアクセスできません。
+Готово	Done	完了
+сохранено в «Фото»: %lu	saved to Photos: %lu	写真に保存: %lu
+Не удалось скачать фото	Couldn't download the photo	写真をダウンロードできませんでした
+Сервер ответил %ld	Server replied %ld	© %ld サーバー
+Ошибка файла	File error	ファイルエラー
+Ошибка загрузки	Download error	ダウンロードエラー
+выберите, куда сохранить	choose where to save	保存場所を選択
+сохранено в «Фото»	saved to Photos	写真に保存
+мур	purr	パープル
+ням!	yum!	ユム!
+ня~	nya~	ノヤ〜
+мур-мур	purr-purr	パープルパー
+Обрезать звук	Trim sound	トリムサウンド
+Звук длиннее 4 секунд — выберите кусочек	The sound is longer than 4 seconds — pick a part	音は4秒以上で、部分を選ぶ
+Начало	Start	スタート
+Длина (до 4 с)	Length (up to 4 s)	長さ(最大4 s)
+Послушать	Listen	おすすめ
+Сохранить	Save	保存
+%.1f – %.1f с из %.1f	%.1f – %.1f s of %.1f	%.1f ～ %.1f秒（全%.1f秒）
+Свой звук: %.1f с	Own sound: %.1f s	独自の音: %.1f s
+Не удалось сохранить звук	Couldn't save the sound	音を保存できない
+Не удалось прочитать этот звук	Couldn't read this sound	この音を読めない
+Загрузка видео…	Loading video…	ビデオをロードする...
+Загрузка фото…	Loading photo…	写真をロードする...
+Своя картинка	Own picture	独自の画像
+Не удалось загрузить фото	Couldn't load the photo	写真をロードできませんでした
+Звук из видео	Sound from a video	ビデオから聞こえる
+Нет доступных видео	No videos available	利用可能なビデオはありません
+Нет доступных фото	No photos available	撮影不可
+Всё	All	すべて すべて
+Нажатие	Tap	タップ
+Перенос	Drag	ドラッグ
+Нет	None	なし
+Файл	File	ファイルファイル
+Из видео	From video	ビデオから
+Сброс	Reset	リセット
+Стандартная	Default	デフォルト
+Взаимодействие: нажатие — звук, перенос — поднять и бросить, «Нет» — касания проходят насквозь	Interaction: tap — sound, drag — pick up and throw, «None» — touches pass through	相互作用:タップ — 音, ドラッグ — ピックアップしてスロー, «なし» — タッチパスを介して
+Где они ходят: потяни картинку вверх или вниз, двойное касание вернёт как было	Where they walk: drag the picture up or down, double tap to reset	彼らが歩く場所: 写真を上下にドラッグし、ダブルタップしてリセットします
+Размер	Size	サイズ:
+Громкость звука	Volume	ボリューム
+Звук при нажатии: файл или звук из видео в «Фото»; длиннее 4 с — обрежешь	Tap sound: a file or a video's sound from Photos; longer than 4 s — you'll trim it	音声をタップ: 写真からファイルまたはビデオの音。 4 秒以上 - それをトリミングします
+Картинка (лучше PNG без фона)	Picture (PNG without background is best)	絵(背景のないPNGが最高)
+по умолчанию: чуть выше таббара	default: just above the tab bar	デフォルト: タブバーのすぐ上
+%@ на %ld pt	%@ by %ld pt	%@ ・ %ld pt
+выше	higher	より高価
+ниже	lower	ダウンローダウン
+свой	own	シェア
+стандартный	default	デフォルト
+своя	own	シェア
+стандартная	default	デフォルト
+Сейчас: звук %@, картинка %@%@	Now: sound %@, picture %@%@	現在の設定：音声 %@、画像 %@%@
+Вернул стандартный звук	Default sound is back	デフォルト音は戻ります
+Вернул стандартную картинку	Default picture is back	デフォルト画像はバックです
+уведомления (%lu)	notifications (%lu)	通知(%lu)
+группы уведомлений (%d)	notification groups (%d)	通知グループ(%d)
+чаты (%lld)	chats (%lld)	チャット (%lld)
+чаты	chats	チャット
+значок	badge	バッジ
+Всё прочитано	All read	すべての読み方
+TikTok ещё не загрузил входящие — откройте их и повторите	TikTok hasn't loaded the inbox yet — open it and try again	TikTok はまだそのままにロードされていない — 開いてもう一度試してみる
+Прочитать все?	Read everything?	すべてを読む?
+Число на кнопке пропадёт и вернётся, когда придёт что-то новое.	The number on the button disappears and comes back when something new arrives.	ボタンの番号が消えて、何か新しい到着時に戻ってきます。
+Прочитать	Read	フィードバック
+Какие фото скачать	Which photos to download	ダウンロードする写真
+в посте %lu фото · нажмите на нужные	%lu photos in the post · tap the ones you want	投稿中の%lu写真・ご希望の写真をタップ
+Скачать	Download	保存
+Как в TikTok	Like in TikTok	TikTokの言語に従う
+без водяного знака TikTok	without TikTok's watermark	TikTokの透かしなしで
+Не удалось сохранить фото	Couldn't save the photo	写真を保存できませんでした
+Сохраняю фото	Saving photo	保存写真
+из комментария	from a comment	コメントから
+Сохраняю стикер	Saving sticker	保存ステッカー
+Стикер не найден	Sticker not found	ステッカーが見つかりません
+Не удалось сохранить стикер	Couldn't save the sticker	ステッカーを保存できませんでした
+Стикер сохранён	Sticker saved	ステッカー保存
+в галерее	in the gallery	ギャラリー内
+Нет доступа к галерее	No gallery access	ギャラリーアクセスなし
+Настройки мода	Mod settings	KyoTokの設定
+Поиск функций	Search features	機能を検索
+Зелёный	Green	グリーングリーン
+Фиолетовый	Purple	パープル
+Синий	Blue	ブルージュ
+Янтарный	Amber	アンバー
+Облако	Cloud	クラウド
+Свой цвет…	Custom colour…	カスタムカラー...
+Чёрный	Black	ブラック
+Белый	White	ホワイト
+Акцент	Accent	アセント
+Свой	Custom	カスタマイズ
+Системный	System	システム
+Скруглённый	Rounded	ラウンド
+С засечками	Serif	セリフ
+Моноширинный	Monospaced	モノスペース
+Свой: 	Custom: 	注文:
+ · без кириллицы	 · no Cyrillic	 · サイリルチ無し
+Круг	Circle	サークル
+Сквиркл	Squircle	スタッフ
+Печенье	Cookie	スタッフ
+Соты	Honeycomb	ハニカム
+Скруглённый квадрат	Rounded square	丸みのある正方形
+Цветок	Flower	フラワーズ
+Сердце	Heart	ハートハート
+Звезда	Star	スタースター
+Клевер	Clover	クローバー
+Ромб	Diamond	ダイヤモンド
+Выкл	Off	オフ
+Подъём снизу	Rise from below	下記より
+Размытие	Blur	ブルース
+Пружина	Spring	スプリングス
+Падение	Drop	ドロップ
+Вращение	Spin	スピンスピン
+Печатная машинка	Typewriter	タイプライター
+KyoTok Patcher не найден	KyoTok Patcher not found	KyoTokのパッチャーが見つかりません
+Открыть в Telegram пост, где можно скачать патчер?	Open the Telegram post where you can download the patcher?	パッチをダウンロードできるTelegramの投稿を開きますか?
+Открыть в Telegram	Open in Telegram	テレグラムで開く
+версия %@ · сборка %d	version %@ · build %d	バージョン%@・ビルド%d
+kyotok, версия %@, сборка %d	kyotok, version %@, build %d	kyotok、バージョン%@、ビルド%d
+Нажми, чтобы открыть или переключить.	Tap to open or toggle.	タップして開くか、またはトグルします。
+Перекрашивает элементы TikTok в цвет акцента мода: лайк, кнопку подписки, полосу перемотки (волной) и т. п.	Recolours TikTok's elements in the mod's accent: the like, the follow button, the seek bar (as a wave), etc.	mod のアクセントの TikTok の要素をリコールします。 たとえば、フォローボタン、シークバー(波として)など。
+Нижняя панель в виде капсулы Material 3: активная вкладка раскрывается с подписью. Применяется после перезапуска TikTok.	A Material 3 capsule tab bar: the active tab opens with its title. Applies after restarting TikTok.	Material 3 のカプセルタブバー: アクティブなタブはタイトルで開きます。TikTok を再起動した後に適用されます。
+Счётчики профиля (подписки, подписчики, лайки) на плашке в тонах акцента. Применяется сразу.	Profile counters (following, followers, likes) on a plate in accent tones. Applies at once.	アクセントトーンのプレートにプロファイルカウンター(フォロー、フォロワー、いいね)。 一度に申し込む。
+«Поделиться» → «Скачать» открывает меню мода: видео или фото без водяного знака, аудио или скачивание как в TikTok. В историях появляется своя кнопка «Скачать».	«Share» → «Download» opens the mod's menu: video or photos without a watermark, audio, or TikTok's own download. Stories get their own «Download» button.	«共有» → «ダウンロード» MODのメニューを開きます。: 透かし、オーディオ、またはTikTokの独自のダウンロードなしでビデオや写真。 ストーリーは、独自の«ダウンロード»ボタンを取得します。
+Видео с пометкой «Реклама» не попадают в ленты.	Videos marked «Ad» stay out of the feeds.	ビデオは«広告»フィードから離れるマーク.
+Прямые эфиры не попадают в ленту рекомендаций.	LIVE streams stay out of the For You feed.	LIVE ストリームは For You フィードから残っています。
+Убирает из ленты видео, которые TikTok пометил как созданные ИИ.	Removes videos TikTok marked as AI-generated from the feed.	フィードから生成されたAIとしてマークされた動画TikTokを削除します。
+При копировании комментария берётся только его текст, без «@автор:» в начале.	Copying a comment takes only its text, without «@author:» in front.	コメントをコピーするには、そのテキストのみを、«@author:» をフロントに受け止めてください。
+Включает функцию TikTok «фон профиля»: «Изменить профиль» → фон. Баннер видят все. После перезапуска.	Turns on TikTok's «profile background»: «Edit profile» → background. Everyone sees the banner. After a restart.	TikTokの«プロファイルの背景»をオンにします: «プロフィールを編集» → 背景. 誰もがバナーを参照してください。. 再起動後.
+Собеседник не видит, что ты прочитал сообщение, смотрел историю, заходил в профиль, печатаешь или в сети.	Others don't see that you read their message, watched their story, visited their profile, are typing or online.	他の人は、あなたが自分のメッセージを読んだり、自分の物語を見たり、自分のプロフィールを訪問したり、タイピングやオンラインであることを確認していない。
+Сообщения, которые собеседник удалил у всех, остаются у тебя в чате полупрозрачными.	Messages the other person deleted for everyone stay in your chat, semi-transparent.	誰もがチャット、半透明に滞在するために削除された他の人のメッセージ。
+Выбранная страна применяется к запросам TikTok, данным оператора, локали и часовому поясу после перезапуска. Показ контента зависит от сервера. При выключенной подмене обработчики региона не устанавливаются.	The chosen country applies to TikTok's requests, carrier data, locale and time zone after a restart. What content you get is up to the server. With the switch off no region handlers are installed.	選択した国は、再起動後にTikTokの要求、キャリアデータ、ロケールおよびタイムゾーンに適用されます。 取得するコンテンツは、サーバーまでです。 スイッチオフでは、リージョンハンドラがインストールされていません。
+Когда огонёк ждёт твоего сообщения, мод сам отправляет текст огонька людям из списка «Кому продлевать» (по умолчанию включены все, выключить можно каждого). Отправка идёт, только пока TikTok открыт: в фоне iOS не даёт ему работать.	When a streak waits for your message, the mod sends the streak text to people in «Who to keep» (everyone by default, anyone can be switched off). Sending only happens while TikTok is open: iOS doesn't let it run in the background.	streak がメッセージの待ち時間を待ちますと、mod は `Who to keep» の人々 に streak テキストを送信します(デフォルトでは、誰もがオフに切り替えることができます)。TikTok が開いている間にのみ送信されます。iOS はバックグラウンドで実行を許可しません。
+Все аватарки в TikTok — в выбранной форме. Кольца историй тоже: в цвете акцента, если история не просмотрена, серые — если просмотрена.	Every avatar in TikTok takes the chosen shape. Story rings too: in the accent when unwatched, grey when watched.	TikTok のすべてのアバターは、選択した形状を取ります. ストーリーリングも: 見ていないときのアクセントで, グレー 時計.
+Тонкий контур по форме аватарки.	A thin outline in the avatar's shape.	アバターの形状に薄く輪郭を描きます。
+Фон шапки профиля тоже обрезается по форме аватарки.	The profile header's background is cut to the avatar's shape too.	プロフィールのヘッダーの背景はアバターの形状にもカットされます。
+Каждые 20 секунд весь экран незаметно сдвигается на пару точек и возвращается обратно, чтобы OLED-экран не выгорал.	Every 20 seconds the whole screen shifts a couple of points and back, unnoticed, so the OLED screen doesn't burn in.	20秒ごとに画面全体がポイントとバックのカップルをシフトし、気にしないので、OLED画面は燃えません。
+Фоны, серые плашки, кнопки и чипы TikTok (профиль, комментарии, входящие) — в светлых или тёмных тонах акцента. Текст не меняется. Полностью — после перезапуска.	TikTok's backgrounds, grey plates, buttons and chips (profile, comments, inbox) in light or dark accent tones. Text stays. Fully — after a restart.	TikTokの背景、グレープレート、ボタン、チップ(プロファイル、コメント、受信トレイ)、ライトまたはダークアクセントのトーン。 テキストは保持します。 完全 - 再起動後。
+Рядом с ником автора на любом видео — сколько ему и флаг страны, откуда оно выложено. На видео из профиля заменяет надпись TikTok «· N назад».	Next to the author's name on any video — how old it is and the flag of the country it was posted from. On videos opened from a profile it replaces TikTok's «· N ago».	著者の名前の動画の横に — 古いことと、それが投稿された国の旗。 プロフィールから開いたビデオでは、TikTokの«·N年前»を置き換えます。
+Обложки видео в профилях, поиске и других списках — со скруглёнными углами. Степень скругления — строкой ниже.	Video covers in profiles, search and other lists get rounded corners. How round — on the line below.	プロファイル、検索、その他のリストのビデオカバーは、丸みのある角を取得します。 ラウンド - 下の行で。
+Зажми вкладку «Входящие» — мод предложит прочитать все уведомления и чаты на сервере, чтобы счётчик не висел. Работает и с режимом призрака: на время чтения он отступает.	Hold the «Inbox» tab — the mod offers to read every notification and chat on the server so the counter goes away. Works with ghost mode too: it steps aside while reading.	"Inbox" タブを保持 — mod は、サーバー上のすべての通知とチャットを読んで、カウンターが消えます。 ゴーストモードでも動作します: 読書中に脇にステップします。
+Настоящее размытие в движении: пока лента, комментарии или длинный список (например, «Входящие») прокручиваются, картинка смазывается вдоль движения — чем быстрее, тем длиннее шлейф, как выдержка у камеры. Шапка и нижняя панель остаются чёткими. Не включается в режиме энергосбережения.	Real motion blur: while the feed, comments or a long list (like Inbox) scroll, the picture smears along the motion — the faster, the longer the trail, like a camera shutter. The header and the bottom bar stay sharp. Off in Low Power Mode.	実際の動きはぼかします:フィード、コメント、または長いリスト(Inboxのように)スクロール、動きに沿って画像がスピアーズ - より速く、カメラシャッターのような長いトレイル。ヘッダーとボトムバーはシャープにとどまります。 低電力モードでオフ。
+Тёмный и серый текст TikTok и значки (иконки вкладок, кнопок) — в тёмных и приглушённых тонах акцента. Белый текст на видео не меняется. Полностью — после перезапуска.	TikTok's dark and grey text and glyphs (tab and button icons) in dark and muted accent tones. White text on videos stays. Fully — after a restart.	TikTok の暗く、灰色のテキストとグリフ (タブとボタンのアイコン) の暗く、突然のアクセントのトーン。 ビデオの白いテキストは、滞在します。 完全 - 再起動後。
+Оформление	Appearance	外観
+акцент, таббар, профиль	accent, tab bar, profile	アクセント、タブ バー、プロフィール
+Функции	Features	おすすめ商品
+загрузки, реклама, обложки	downloads, ads, covers	ダウンロード、広告、カバー
+Приватность	Privacy	プライバシー
+призрак, удалённые сообщения	ghost, deleted messages	ゴースト, 削除されたメッセージ
+Анимация печати	Typing animation	アニメーションのタイピング
+стиль и скорость	style and speed	スタイルと速度
+Регион	Region	地域紹介
+страна ленты и поиска	feed and search country	供給および調査の国
+Огонёк	Streak	ストリーク
+продление огоньков	keeping streaks	ストリークを維持
+Аватар	Avatar	アバター
+форма, обводка, кольца	shape, outline, rings	形、輪郭、リング
+Иконка приложения	App icon	アプリのアイコン
+иконка на экране «Домой»	the Home Screen icon	ホーム画面のアイコン
+Шрифт	Font	フォント
+семейство и размер	family and size	家族やサイズ
+Развлечения	Fun	ふるまい
+Мои значки	My badges	私のバッジ
+значки и градиент ника	badges and name gradient	バッジと名前 グラデーション
+Разделы	Sections	カテゴリ
+логи и отчёт для разработчика	logs and developer report	ログと開発者のレポート
+все настройки в файл и обратно	all settings to a file and back	ファイルとバックアップのすべての設定
+Обновление	Update	アップデート
+Вышла версия %@	Version %@ is out	バージョン%@は出ます
+у тебя %@ — нажми, чтобы открыть KyoTok Patcher	you have %@ — tap to open KyoTok Patcher	あなたは%@を持っている - KyoTokパッチを開くためにタップ
+Это видео	This video	この動画
+Скачать видео	Download video	動画を保存
+Скачать аудио	Download audio	音声を保存
+Выдать: 	Give to: 	次のようにします。
+последний открытый профиль	the last opened profile	最後のオープンプロファイル
+Выдать по UID	Give by UID	UID を投稿する
+или открой профиль человека и вернись сюда	or open the person's profile and come back	または人のプロフィールを開いたり、戻って来ます
+Выданные	Given	サインイン
+Сервер значков	Badge server	Badge サーバー
+не задан — значки только локально	not set — badges stay local	設定されていない — バッジはローカルに滞在する
+Токен сервера	Server token	サーバートークン
+автопубликация: 	auto-publish: 	自動出版:
+включена	on	お問い合わせ
+без него изменения видны только тебе	without it only you see the changes	変更が見えないだけ
+Экспорт для всех	Export for everyone	みんなの輸出
+JSON общего списка в буфер	the shared list's JSON to the clipboard	共有リストのJSONをクリップボードに
+Админ-панель	Admin panel	管理者パネル
+Админ-панель · developer	Admin panel · developer	管理者パネル・開発者
+Градиент ника	Name gradient	名前 グラデーション
+цвет ника от бейджа	name colour from the badge	バッジから色を名付けます
+Значки	Badges	バッジ
+%lu из %lu	%lu of %lu	%lu / %lu
+Градиент	Gradient	グラデーション
+Свой акцент	Custom accent	カスタムアクセント
+Насыщенность	Saturation	飽和
+Насыщенность акцента	Accent saturation	アクセントの飽和
+Цвета TikTok под акцент	TikTok colours in accent	TikTok のアクセントのカラー
+лайки, подписка, кольцо историй — в тонах акцента	likes, follow, story ring — in accent tones	likes, フォロー, ストーリーリング — アクセントのトーンで
+Фон и плашки под акцент	Backgrounds in accent	アクセントの背景
+фоны, кнопки и чипы TikTok — в тонах акцента	TikTok's backgrounds, buttons and chips — in accent tones	TikTokのバックグラウンド、ボタン、チップ — アクセントのトーン
+Текст и иконки под акцент	Text and icons in accent	アクセントのテキストとアイコン
+тёмный и серый текст, значки — в тонах акцента	dark and grey text, glyphs — in accent tones	ダークでグレーのテキスト、グリフ - アクセントのトーン
+Новый таббар	New tab bar	新しいタブバー
+капсула Material 3, вкладка раскрывается с подписью · после перезапуска	Material 3 capsule, the tab opens with its title · after a restart	素材 3 カプセル, タブは、そのタイトルで開きます · 再起動後
+Новый вид профиля	New profile look	新しいプロファイルの外観
+счётчики на плашке в тонах акцента	counters on a plate in accent tones	アクセントの調子の版のカウンター
+Загрузки	Downloads	ダウンロード
+Поделиться → Скачать: видео или аудио	Share → Download: video or audio	共有 → ダウンロード:ビデオまたはオーディオ
+Скрытие рекламы	Hide ads	広告を隠す
+видео с пометкой «Реклама», во всех лентах	videos marked «Ad», in every feed	すべてのフィードで«Ad»をマークしたビデオ
+Скрыть LIVE в ленте	Hide LIVE in the feed	フィードでLIVEを隠す
+прямые эфиры не попадают в ленту	LIVE streams stay out of the feed	LIVEストリームはフィードから離れる
+Скрыть видео с пометкой ИИ	Hide AI-labelled videos	人工知能にラベルを付けられた動画を隠す
+созданные ИИ — по метке TikTok	made by AI — by TikTok's label	TikTokのラベルでAIによって作られる
+Фильтр по хэштегам	Hashtag filter	ハッシュタグフィルタ
+видео с этими хэштегами не попадают в ленту	videos with these hashtags stay out of the feed	これらのハッシュタグを持つ動画はフィードから離れる
+Хэштеги	Hashtags	ハッシュタグ
+Копировать без @	Copy without @	コピーなし@
+комментарий без «@автор:» в начале	a comment without «@author:» in front	"@author:" なしのコメント
+Описание по кнопке ⓘ	Caption behind ⓘ	iの背後にあるキャプション
+описание видео скрыто, открывается по ⓘ	the video's caption is hidden, ⓘ opens it	ビデオのキャプションは隠されています。
+Длинные комментарии	Long comments	長いコメント
+комментарии сразу целиком, без «…ещё»	comments in full right away, no «…more»	すぐにコメント, いいえ«...more»
+Баннер профиля	Profile banner	プロフィールの旗
+функция TikTok: «Изменить профиль» → фон, виден всем; после перезапуска	a TikTok feature: «Edit profile» → background, seen by everyone; after a restart	TikTok 機能: «プロファイルの編集» → 背景, みんなによって見ました; 再起動後
+Время и регион видео	Video date and region	ビデオの日付と地域
+у ника автора: «21 час 🇫🇮»	by the author's name: «21 hours 🇫🇮»	著者の名前: «21 時間 连续»
+Скруглённые обложки	Rounded covers	ラウンドカバー
+обложки видео в профилях и списках	video covers in profiles and lists	プロフィールおよびリストのビデオ カバー
+Скругление стикеров	Rounded stickers	丸型ステッカー
+стикеры и картинки в комментариях и чатах	stickers and pictures in comments and chats	コメントやチャットでステッカーや写真
+Скругление	Corner radius	コーナー半径
+Скругление обложек	Cover corner radius	カバー コーナーの半径
+Прочитать всё	Read all	全てを読む
+зажми «Входящие» — прочитать уведомления и чаты	hold «Inbox» — read notifications and chats	«Inbox» を保持 — 通知とチャットを読み込みます
+Антивыгорание OLED	OLED burn-in guard	OLEDバーンインガード
+сдвиг на пару точек и обратно каждые 20 с	a shift of a couple of points and back every 20 s	点数のシフトと20秒ごとに戻ります
+Сдвиг	Shift	シフト
+Амплитуда сдвига	Shift amplitude	シフト振幅
+Режим призрака	Ghost mode	ゴーストモード
+не видно: прочтение, просмотр истории, заход в профиль, «печатает», «в сети»	hidden: read, story view, profile visit, «typing», «online»	隠れた: 読みます, ストーリービュー, プロフィール訪問, «タイピング», «オンライン»
+Удалённые сообщения	Deleted messages	削除されたメッセージ
+отменённые собеседником остаются в чате, полупрозрачные	unsent by the other person, they stay in the chat, semi-transparent	他の人に無関心な、チャット、半透明にとどまる
+Стиль	Style	スタイル
+Скорость	Speed	スピード
+Скорость анимации	Animation speed	アニメーション速度
+Подмена региона	Region change	地域変更
+регион TikTok, оператор и часовой пояс · после перезапуска	TikTok region, carrier and time zone · after a restart	TikTok 領域、キャリアおよびタイムゾーン・再起動後
+Страна	Country	カントリー
+Продление огоньков	Keep streaks	ストリークをキープ
+сразу, как огонёк ждёт твоё сообщение	as soon as a streak waits for your message	streakがメッセージの待ち時間を待たせたらすぐに
+Кому продлевать	Who to keep	誰が飼うべきか
+Время продления	Keep time	時間を節約して下さい
+В любое время	Any time	任意の時間
+Текст	Text	テキスト
+Текст огонька	Streak text	テキストを分離する
+варианты через | — выбирается случайный	variants separated by | — a random one is picked	| で区切られたバリアントはランダムなものを選ぶ
+Журнал	Log	ログイン
+Форма аватара	Avatar shape	アバター形状
+у всех аватарок — только на этом устройстве	on every avatar — on this device only	すべてのアバターで — このデバイスのみ
+Форма	Shape	シェイプ
+Обводка	Outline	インフォメーション
+контур по форме аватарки	an outline in the avatar's shape	アバターの形状の輪郭
+Форма у баннеров	Banners in the shape	形状のバナー
+фон шапки профиля тоже в форме аватара	the profile header's background in the avatar shape too	アバター形状のプロファイルヘッダの背景も
+Вращение формы	Spinning shape	紡績形状
+крутится форма и кольцо истории, не сама картинка	the shape and the story ring turn, not the picture	形状とストーリーリングターン、写真ではなく
+Скорость вращения	Spin speed	スピン速度
+%.0f с на оборот	%.0f s per turn	ターンごとの%.0f s
+Секунд на оборот	Seconds per turn	ターンごとの秒数
+%.0f с	%.0f s	%.0fのs
+Цвет обводки	Outline colour	輪郭色
+Иконка	Icon	アイコン
+Своё изображение	Own image	独自のイメージ
+ярлык на экран «Домой» с твоей картинкой	a Home Screen shortcut with your picture	あなたの写真でホーム画面のショートカット
+Семейство	Family	家族の家族
+Размер шрифта	Font size	文字サイズ
+Импорт шрифта	Import a font	フォントをインポートする
+.ttf / .otf из Файлов	.ttf / .otf from Files	.ttf / ファイルから .otf
+Перезагрузить	Restart	リスタート
+закрыть TikTok, чтобы применить шрифт	close TikTok to apply the font	TikTokを閉じてフォントを適用します
+прыгают по экрану, прячутся, когда печатаешь	hop around the screen, hide while you type	画面の周りを飛び込み、タイプ中に隠す
+сколько, где ходят, касания, размер, звук, картинка	how many, where, touches, size, sound, picture	タッチ、サイズ、音、画像など
+Моушен блюр	Motion blur	モーションブラー
+размытие в движении при быстрой прокрутке	motion blur while scrolling fast	速いスクロールのまわりで動きの毛穴
+Сила блюра	Blur strength	Blurの強さ
+мягкий	soft	ソフト
+средний	medium	媒体名:
+сильный	strong	強い力
+Сила моушен блюра	Motion blur strength	動きの毛の強さ
+Мягкий	Soft	ソフト
+Средний	Medium	ミディミアム
+Сильный	Strong	強い力
+Дополнительно	More	その他
+логи для разработчика	logs for the developer	開発者向けログ
+Экспорт настроек	Export settings	エクスポート設定
+все настройки мода в файл JSON	all mod settings to a JSON file	JSONファイルへのすべてのmod 設定
+Сохраняет все настройки мода в файл kyotok-settings.json — его можно отправить себе или другу и загрузить через «Импорт настроек».	Saves every mod setting to kyotok-settings.json — send it to yourself or a friend and load it with «Import settings».	すべてのmod 設定を kyotok-settings.json に保存します。自分で送信するか、友人に送信して、«Import 設定» で読み込みます。
+Импорт настроек	Import settings	インポート設定
+загрузить из файла JSON	load from a JSON file	JSONファイルから読み込む
+Загружает настройки из файла kyotok-settings.json. Текущие настройки с теми же названиями заменятся. Шрифт и таббар — после перезапуска.	Loads settings from kyotok-settings.json. Current settings with the same names are replaced. Font and tab bar — after a restart.	kyotok-settings.json から設定をロードします。同じ名前の現在の設定は置換されます。 フォントとタブバー - 再起動後に。
+Настройки загружены	Settings loaded	読み込まれる設定
+Не получилось	Didn't work	仕事をしない
+применено настроек: %lu. Шрифт и таббар — после перезапуска.	settings applied: %lu. Font and tab bar — after a restart.	設定を適用:%lu. フォントとタブバー - 再起動後。
+это не файл настроек kyotok	this is not a kyotok settings file	これはkyotok設定ファイルではありません
+UID аккаунта TikTok	TikTok account UID	TikTokアカウントUID
+например 6912345678901234567	e.g. 6912345678901234567	例: 6912345678901234567
+Токен записи сервера	Server write token	サーバ書き込みトークン
+токен из WRITE_TOKENS — пусто, чтобы удалить	a token from WRITE_TOKENS — empty to remove	WRITE_TOKENS のトークンを空にして削除する
+Следующая страница	Next page	このページの先頭へ
+Предыдущая страница	Previous page	このページの先頭へ
+Страница %ld из %ld · всего %lu	Page %ld of %ld · %lu total	%ld / %ld ページ ・全%lu件
+Пока никому не выдано.	Not given to anyone yet.	誰にも与えられていない
+%@ (выдал @%@)	%@ (given by @%@)	%@ (@%@ で入手)
+Бейджи: 	Badges: 	バッジ:
+нет	none	なし
+Бейджи	Badges	バッジ
+Создать кастомный бейдж	Create a custom badge	カスタムバッジを作成する
+Удалить всё	Remove all	すべて削除
+Картинка кастомного бейджа	Custom badge picture	注文のバッジ映像
+Какой бейдж	Which badge	どのバッジ
+Ок	OK	お問い合わせ
+Название бейджа	Badge name	バッジ名
+до 32 символов	up to 32 characters	最大32文字まで
+Описание	Description	説明:
+за что выдан	what it was given for	与えられたもの
+Картинка бейджа	Badge picture	バッジ画像
+своя картинка вместо значка-печати (квадрат, 96 px)	your own picture instead of the seal (square, 96 px)	印の代わりにあなた自身の映像(正方形、96 px)
+Выбрать картинку	Choose a picture	写真を撮る
+Без картинки	No picture	映像なし
+JSON скопирован. Автопубликация включена — вручную ничего делать не нужно.	JSON copied. Auto-publish is on — nothing to do by hand.	JSON がコピーされました。自動公開は、手作業で行うことは何もありません。
+JSON скопирован. Загрузи его на сервер значков — у всех обновится при следующем запуске.	JSON copied. Upload it to the badge server — everyone gets it on the next launch.	JSON がコピーされました。バッジサーバーにアップロードすると、次の起動時に全員が取得されます。
+Экспорт	Export	輸出入
+ (кастомный)	 (custom)	 (カスタム)
+градиент ника приходит вместе с бейджем	the name gradient comes with a badge	名前 グラデーションはバッジが付属しています
+developer не выдаёт Owner, Developer и кастомные	a developer can't give Owner, Developer or custom badges	開発者は所有者、開発者、またはカスタムバッジを提供できません。
+Бейджи 	Badges 	バッジ
+Нечего выдавать.	Nothing to give.	何も与えません。
+вкл — значок показывается у твоего ника	on — the badge shows by your name	に — あなたの名前でバッジショー
+Тебе пока не выдано значков.	You have no badges yet.	まだバッジはありません。
+выключен	off	オフ
+Чат kyotok	kyotok chat	kyotokチャット
+НямноTok!	NyamnoTok!	NyamnoTok!(笑)
+Иконки недоступны	Icons unavailable	アイコンは利用できません
+В этой установке нет альтернативных иконок. Обнови KyoTok Patcher до 1.0.1 и пропатчи TikTok заново (или поставь готовый IPA).	This install has no alternate icons. Update KyoTok Patcher to 1.0.1 and patch TikTok again (or install a ready IPA).	このインストールには、代替アイコンはありません。 KyoTok Patcherを1.0.1に更新し、TikTokを再びパッチ(または準備済みIPAをインストール)。
+kyotok — своя иконка	kyotok — own icon	kyotok — 独自のアイコン
+Ярлык на экран «Домой», открывает TikTok.	A Home Screen shortcut that opens TikTok.	TikTokを開くホーム画面ショートカット。
+Своя иконка	Own icon	独自のアイコン
+iOS меняет иконку приложения только на встроенные. Твоя картинка станет ярлыком: сохрани файл в «Файлы», открой его там, затем Настройки → «Профиль загружен» → Установить. Старую иконку можно убрать с экрана «Домой» в Библиотеку приложений.	iOS only switches an app's icon to built-in ones. Your picture becomes a shortcut: save the file to Files, open it there, then Settings → «Profile Downloaded» → Install. The old icon can go from the Home Screen to the App Library.	iOSは、アプリのアイコンを組み込みのアイコンだけを切り替えます。 あなたの写真はショートカットになります:ファイルを保存する、そこに開く、それから設定→«プロファイルダウンロード»→インストール。 古いアイコンは、ホーム画面からアプリライブラリに行くことができます。
+Сохранить профиль	Save profile	プロフィールを保存
+вкл — продлевать огонёк этому человеку	on — keep the streak with this person	に — この人でストリークを維持します
+Пусто. Человек появится здесь, когда TikTok покажет огонёк с ним в чате.	Empty. A person appears here once TikTok shows a streak with them in the chat.	空中。TikTokがチャットでそれらとstreakを示すと、ここに人が現れます。
+Пока пусто.	Empty so far.	ここまでお越し下さい。
+Журнал огонька	Streak log	Streakログ
+Скопировать всё	Copy all	すべてのコピー
+Очистить	Clear	クリア
+Скопировать логи	Copy logs	ログをコピーする
+Поделиться логами	Share logs	ログを共有する
+Очистить логи	Clear logs	クリアログ
+Снимок интерфейса	Interface snapshot	インターフェイススナップショット
+Сканер IM-классов	IM class scanner	IMクラススキャナ
+Отчёт для разработчика	Developer report	開発者への報告
+Удалить свой шрифт	Remove own font	独自のフォントを削除
+Отчёт для разработчика: открой экран с багом, открой мод двумя пальцами и нажми — получится один файл, пришли его	Developer report: open the screen with the bug, open the mod with two fingers and tap — you get one file, send it	開発者レポート: 画面をバグで開き、モッドを2本の指で開き、タップします。1つのファイルを入手し、それを送信します。
+Отчёт сохранён	Report saved	保存されたレポート
+Ошибка сохранения	Save error	エラーを保存
+Приложение «Файлы» → На iPhone → %@ → kyotok → %@	Files app → On My iPhone → %@ → kyotok → %@	ファイルアプリ → 私のiPhone → %@ → kyotok → %@
+Скопировать текст	Copy text	テキストのコピー
+Поделиться файлом	Share file	共有ファイル
+Сохранить в Файлы	Save to Files	ファイルに保存
+Закрыть	Close	閉じる
+%lu шт.	%lu	%luの特長
+Хэштеги через пробел	Hashtags separated by spaces	スペースで区切られたハッシュタグ
+В шрифте нет кириллицы	The font has no Cyrillic	フォントはCyrillicがありません
+Латиница и цифры будут этим шрифтом, а русский текст iOS нарисует системным — в комментариях, подписях и меню. Нужен файл шрифта с кириллицей (Cyrillic).	Latin letters and digits use this font; Cyrillic text iOS draws with the system font — in comments, captions and menus. A font file with Cyrillic is needed.	ラテン文字と数字は、このフォントを使用します。Cyrillic text iOS は、コメント、キャプション、メニューでシステムフォントを描画します。Cyrillic のフォントファイルが必要です。
+Глобальный шрифт	Global font	グローバルフォント
+весь TikTok и меню мода; после перезапуска	all of TikTok and the mod menu; after a restart	TikTok と mod メニューのすべて; 再起動後
+Нужен перезапуск	Restart needed	必要な再起動
+Шрифт применится ко всему TikTok и меню мода после перезапуска. Закрой TikTok и открой снова.	The font applies to all of TikTok and the mod menu after a restart. Close TikTok and open it again.	フォントは、TikTok と mod メニューの全てを再起動後に適用します。TikTok を閉じて、再び開きます。
+Позже	Later	後続
+Фото %lu	Photo %lu	%lu の特長
+Пусто	Empty	空室状況
+включено	on	オン
+выключено	off	オフ
+Снять все	Deselect all	全て選択解除
+Выбрать все	Select all	全て選択
+Экспорт и импорт	Export and import	輸出入・輸入
+значки другим людям	badges for other people	他人のバッジ
+Язык	Language	言語
+язык меню мода	the mod menu's language	mod メニューの言語
+Лента	Feed	フィード
+Комментарии	Comments	コメント
+Обложки	Covers	カバー
+Входящие	Inbox	受信トレイ
+Экран	Screen	スクリーン
+Цвета TikTok	TikTok colours	TikTokカラー
+Вид	Look	おすすめ
+Рекомендуемый	Recommended	おすすめ商品
+Администрация KyoTok отметила этот аккаунт как хороший.	The KyoTok team marked this account as a good one.	KyoTokチームは、このアカウントを良いアカウントにマークしました。
+ Причина: «%@».	 Reason: «%@».	 理由: «%@».
+ Выдал @%@.	 Given by @%@.	 @%@ から 成る。
+Остановлено	Stopped	停止
+удалено репостов: %lu	reposts removed: %lu	再投稿削除:%lu
+Удаляю репосты	Removing reposts	再投稿の削除
+удалено: %lu · стоп — снова «Удалить все репосты»	removed: %lu · to stop — «Remove all reposts» again	削除: %lu · 停止する — «すべての再投稿を再び削除»
+Удалить все репосты?	Remove all reposts?	すべての再投稿を削除しますか?
+Мод по очереди удалит твои репосты на сервере. Открой свой профиль → вкладку «Репосты» и оставь её на экране.	The mod removes your reposts on the server one by one. Open your profile → the «Reposts» tab and keep it on screen.	mod は、サーバーのリポジトリを 1 つずつ削除します。 プロファイル → «Reposts» タブを開き、画面に保管します。
+Дальше	Next	次へ »
+Точно удалить?	Really remove?	本当に削除しますか?
+Вернуть удалённые репосты нельзя. Остановить можно в любой момент: открой меню мода и снова нажми «Удалить все репосты».	Removed reposts can't be brought back. Stop any time: open the mod menu and tap «Remove all reposts» again.	削除されたリポストは持ち帰りできません。 いつでも停止してください。 MODメニューを開き、«すべてのリポストを削除»を再びタップします。
+Удалить	Remove	削除する
+Открой свой профиль → вкладку «Репосты» и повтори	Open your profile → the «Reposts» tab and try again	プロフィール → «Reposts» タブを開き、もう一度お試しください
+Мой ник	My name	私の名前
+цвет ника — видят все	name colour — everyone sees it	名前 カラー — 誰もが見ている
+Убрать рекомендацию: %@	Remove recommendation: %@	推薦を取除いて下さい:%@
+Рекомендовать: %@	Recommend: %@	推奨:%@
+плашка «Рекомендуемый» у этого аккаунта	the «Recommended» mark on this account	このアカウントの«推奨»マーク
+Рекомендованные	Recommended	おすすめ商品
+Цвет ника	Name colour	名称 カラー
+Порядок значков	Badge order	バッジオーダー
+какой значок стоит первым — видят все	which badge goes first — everyone sees it	どのバッジが最初に行くのか — 誰もが見る
+Мой кастомный бейдж	My custom badge	私のカスタムバッジ
+название, описание и картинка — видят все	name, description and picture — everyone sees them	名前、説明、画像 — みんながそれらを見る
+Стиль приложения	App style	アプリスタイル
+Liquid Glass	Liquid Glass	液体ガラス
+Стиль Liquid Glass работает только на iOS 26 и новее.	The Liquid Glass style needs iOS 26 or newer.	液体ガラスのスタイルは、iOS 26 以降が必要です。
+PiP без перерыва	Non-stop PiP	ノンストップPiP
+картинка в картинке переходит на следующее видео сама	picture-in-picture moves on to the next video by itself	映像で映像を撮って、次の映像に映る
+Офлайн-видео	Offline videos	オフライン動画
+Рамка аватара	Avatar frame	アバターフレーム
+Шрифт эмодзи	Emoji font	絵文字フォント
+Удалить все репосты	Remove all reposts	すべての再投稿を削除します。
+по очереди, с двойным подтверждением; можно остановить	one by one, confirmed twice; can be stopped	1つずつ、2回確認。停止できます
+как в TikTok	TikTok's own	TikTokの言語に従う
+%.1f ГБ	%.1f GB	%.1f の GB
+%.0f МБ	%.0f MB	%.0fのMB
+%lld видео · ~%@	%lld videos · ~%@	%lld動画・～%@
+Без рамки	No frame	フレームなし
+Неон	Neon	ネオン
+Сакура	Sakura	さくら さくら
+Звёзды	Stars	スターズ
+Пламя	Flame	炎の炎
+Кошачьи ушки	Cat ears	猫の耳
+Корона	Crown	クラウン
+Обычный	Default	デフォルト
+Красный	Red	レッド
+Оранжевый	Orange	オレンジ
+Жёлтый	Yellow	イエロー
+Голубой	Light blue	ライトブルー
+Розовый	Pink	ピンク
+Свой (#RRGGBB)…	Custom (#RRGGBB)…	カスタム(#RRGGBB)...
+Какой значок первым	Which badge first	どのバッジが最初に
+Кастомный бейдж выдаёт создатель kyotok. Когда он у тебя появится, здесь можно будет поменять его название, описание и картинку.	Custom badges are given by the kyotok creator. Once you have one, you can change its name, description and picture here.	kyotok クリエイターのカスタムバッジが付与されます。 1 つを持っていると、その名前、説明、画像を変更できます。
+Кастомный бейдж: видят все. Нельзя назвать его как обычные бейджи.	Custom badge: everyone sees it. It can't be named like the regular badges.	カスタムバッジ: みんな見ます。 通常のバッジのように名前付けできません。
+Название и описание	Name and description	名前と説明
+Картинка	Picture	プロフィール
+Убрать рекомендацию у @%@?	Remove the recommendation from @%@?	@%@ から推薦を取除いて下さいか。
+Убрать	Remove	削除する
+Причина рекомендации	Reason for the recommendation	推薦のための理由
+например: делает классные видео	e.g. makes great videos	e.g. 素晴らしいビデオを作る
+Пока никого.	Nobody yet.	誰もまだ。
+Рекомендованные · нажми, чтобы убрать	Recommended · tap to remove	おすすめ・タップで削除
+Свой файл…	Own file…	独自のファイル...
+скачиваю…	downloading…	ダウンロード...
+Не удалось скачать шрифт	Couldn't download the font	フォントをダウンロードできません
+скачан	downloaded	ダウンロード
+Шрифт не подходит	This font won't work	このフォントは動作しません
+В этом файле iOS не нашла эмодзи, которые умеет рисовать. Нужен цветной шрифт формата sbix или COLR.	iOS found no emoji it can draw in this file. A colour font in sbix or COLR format is needed.	iOS は emoji が見つかりません。このファイルでは描画できません。 sbix や COLR 形式のカラーフォントが必要です。
+Выбрать чаты	Choose chats	チャットの選択
+Переименовать	Rename	お名前(必須)
+Удалить папку	Delete folder	フォルダを削除します。
+Новая папка	New folder	新しいフォルダ
+название	name	お名前 (必須)
+Чаты из списка входящих (прокрути список, чтобы появились ещё)	Chats from the inbox list (scroll the list to load more)	受信トレイリストからのチャット (リストをスクロールして、もっと読み込む)
+Вкладки ленты на капсуле	Feed tabs on a capsule	カプセルにタブをフィード
+«Подписки / Рекомендации» с перетекающей подсветкой	«Following / For You» with a flowing highlight	«フローリング/あなたのための»フローティングハイライトで
+Репост комментария у всех	Comment repost for everyone	みんなのコメント投稿
+экспериментально: включает функцию TikTok; если что-то сломается — выключи	experimental: turns on TikTok's feature; if something breaks, turn it off	実験的:TikTokの機能のオンにします。何かが壊れた場合は、それをオフにします
+Папки для чатов	Chat folders	チャットフォルダ
+свои папки и порядок вкладок во входящих	own folders and tab order in the inbox	フォルダとタブの順番をそのままに
+Порядок вкладок	Tab order	タブ注文
+Открой «Входящие» один раз — мод запомнит вкладки TikTok.	Open the Inbox once — the mod will remember TikTok's tabs.	一度に受信トレイを開きます。mod は TikTok のタブを記憶します。
+Какую вкладку первой	Which tab first	どのタブが最初に
+Открыть ссылку из буфера?	Open the link from the clipboard?	クリップボードからリンクを開きますか?
+Открыть	Open	営業拠点
+Не нужно	No thanks	ありがとうございます。
+Ссылки TikTok в KyoTok	TikTok links in KyoTok	TikTokのリンクをKyoTokで開く
+скопируй ссылку на видео и открой KyoTok — он предложит открыть её	copy a video link and open KyoTok — it offers to open it	ビデオリンクをコピーし、KyoTokを開く - それはそれを開くために提供しています
+Системное окно «Файлы»…	System «Files» window…	システム«ファイル»ウィンドウ...
+Положи файл (%@) в приложении «Файлы» → На iPhone → %@ → kyotok → import, и он появится здесь.	Put the file (%@) in the Files app → On My iPhone → %@ → kyotok → import, and it shows up here.	「ファイル」アプリでファイル（%@）を「このiPhone内」→ %@ → kyotok → import に置くと、ここに表示されます。
+Больше видео (KyoTok): 	More videos (KyoTok): 	より多くのビデオ(KyoTok):
+перетащи значки в нужном порядке — видят все	drag the badges into the order you want — everyone sees it	バッジを好きな順序にドラッグ - 誰もが見ている
+Иконку не удалось сменить	Couldn't change the icon	アイコンを変更できません
+iOS меняет иконку только у приложений с регистрацией «User». Если KyoTok установлен через TrollStore: откройте TrollStore → удерживайте KyoTok → «Switch to \"User\" Registration», потом выберите иконку снова.\n\nОшибка: %@	iOS only changes the icon of apps with «User» registration. If KyoTok was installed with TrollStore: open TrollStore → hold KyoTok → «Switch to \"User\" Registration», then pick the icon again.\n\nError: %@	iOSでアイコンを変更するには、「User」登録が必要です。TrollStoreでインストールした場合は、KyoTokを長押しして「Switch to \"User\" Registration」を選び、もう一度アイコンを設定してください。\n\nエラー：%@
+Котик	Kitty	キティ
+поверх аватарок, по их форме — только на этом устройстве	over avatars, fitted to their shape — on this device only	アバターの上に、その形状に収まる - このデバイスのみ
+Скопировать отчёт текстом	Copy report as text	テキストとしてレポートをコピーする
+Скопировать записи о зависаниях	Copy freeze records	フリーズレコードをコピーする
+Отчёт в буфере обмена — вставь его в сообщение или в «Заметки».	The report is on the clipboard — paste it into a message or Notes.	レポートはクリップボードにあるため、メッセージやメモに貼り付けます。
+Записей нет	No records	レコードなし
+Записей о зависаниях: %lu — вставь их в сообщение.	Freeze records: %lu — paste them into a message.	レコードを凍結: %lu — メッセージに貼り付けます。
+Зависаний пока не было. Открой проводник (например, «Отчёт для разработчика»), подожди и попробуй снова.	No freezes yet. Open the Files window (e.g. «Developer report»), wait and try again.	まだフリーズしません。 ファイルウィンドウを開きます(例:«開発者レポート»)、待って、もう一度試してみてください。
+Скопировано	Copied	コピッド
+Убрать рекомендацию у себя	Remove my recommendation	推奨事項の削除
+Рекомендовать себя	Recommend myself	自分自身を推薦する
+плашка «Рекомендуемый» в твоём профиле	the «Recommended» plate in your profile	あなたのプロフィールの«Recommended»プレート
+Открываю «Файлы»…	Opening Files…	ファイルの開き...
+Blobmoji на GitHub есть только в формате Android (CBDT) — iOS его не рисует. Выбери Twemoji, Noto или свой файл.	On GitHub Blobmoji exists only in Android format (CBDT) — iOS can't draw it. Pick Twemoji, Noto or your own file.	GitHub Blobmoji は Android 形式 (CBDT) にのみ存在します。iOS は描画できません。Twemoji、Noto、または独自のファイルを選択します。
+переделываю для iOS…	rebuilding for iOS…	iOS用の再構築...
+готов	ready	準備完了
+Сообщать о новых версиях	Notify about new versions	新規バージョンの通知
+окно при выходе обновления; в меню строка остаётся всегда	a pop-up when an update is out; the menu row always stays	更新が終了したときにポップアップ。メニューの行は常に滞在します
+Тестер	Tester	テスター
+Один из первых тестеров kyotok: присылает много багов и помогает разработке.	One of kyotok's first testers: sends lots of bugs and helps development.	kyotok のファーストテスターの 1 つ: たくさんのバグを送信し、開発に役立ちます。
+KYOTOK · БОЛЬШЕ ВИДЕО ОФЛАЙН	KYOTOK · MORE OFFLINE VIDEOS	KYOTOK・その他オフラインビデオ
+Сколько видео реально скачается — решает TikTok и сеть.	How many videos really download is up to TikTok and the network.	本当にダウンロードした動画は、TikTokとネットワークまでです。
+Цвет акцента	Accent colour	アクセントカラー
+Цвет волны	Wave colour	波色
+%ld мин.	%ld min	%ld 分
+%ld ч.	%ld h	%ldのh
+%ld дн.	%ld d	%ld の d
+%ld мес.	%ld mo	%ldのモ
+Аккаунт	Account	会員アカウント
+Кастомные бейджи	Custom badges	カスタムバッジ
+Действия	Actions	アクション
+Градиент ника приходит вместе с бейджем. Изменения сразу публикуются, если задан токен сервера.	The nickname gradient comes with the badge. Changes are published at once if a server token is set.	ニックネームのグラデーションにはバッジが付属しています。サーバートークンが設定されている場合は、変更は一度に公開されます。
+Developer не выдаёт Owner, Developer и кастомные бейджи.	Developers can't grant Owner, Developer or custom badges.	開発者は、所有者、開発者、またはカスタムバッジを付与することはできません。
+Ник	Nickname	ニックネーム:ニックネーム
+выдал @%@ %@	granted by @%@ %@	@%@ %@ で付与
+ назад	 ago	 おすすめ
+без описания	no description	説明なし
+Убрать рекомендацию	Remove recommendation	推奨事項の削除
+Рекомендовать	Recommend	おすすめ商品
+Скопировать UID	Copy UID	UIDをコピーする
+Забрать бейдж	Take badge	バッジを取る
+Удалить все бейджи этого человека?	Remove all of this person's badges?	この人のバッジをすべて削除しますか?
+@ник, имя, UID или бейдж	@handle, name, UID or badge	@handle、名前、UIDまたはバッジ
+Сначала новые	Newest first	最新記事
+По имени	By name	お名前 (必須)
+По числу бейджей	By number of badges	バッジの数で
+Сортировка	Sort	注文する
+Выбрать	Select	選択する
+Выдать бейдж	Grant badge	助成金バッジ
+ рекомендуемый	 recommended	 おすすめ
+Все %lu	All %lu	%luの特長
+Рекомендованные %ld	Recommended %ld	推奨%ld
+Последний открытый: 	Last opened: 	最近開いている:
+Найти или добавить по UID	Find or add by UID	UIDで検索または追加
+Мой аккаунт	My account	私のアカウント
+Быстро	Quick	クイックスタート
+Сервер	Server	サーバ
+Показано: %lu из %lu	Showing %lu of %lu	表示：%lu / %lu
+Опубликовать сейчас	Publish now	今すぐ公開
+Обновить с сервера	Refresh from server	サーバからリフレッシュ
+Экспорт JSON	Export JSON	輸出JSON
+общий список в буфер обмена	shared list to the clipboard	クリップボードに共有リスト
+Никого не нашлось.	Nobody found.	誰も見つかりませんでした。
+рекомендуемый	recommended	おすすめ
+Никто не выбран	Nobody selected	誰も選択しません
+Отметь людей в списке, потом выбери бейдж.	Tick people in the list, then pick a badge.	リストの人々をつなぎ、バッジを選択します。
+Выдать бейдж (%lu чел.)	Grant badge (%lu people)	助成金バッジ(%lu人)
+Забрать бейдж (%lu чел.)	Take badge (%lu people)	バッジ(%lu 人)
+Пожертвования	Donations	寄付金
+поддержать создателя и разработчика	support the creator and the developer	クリエイターと開発者をサポート
+На ремонте	Under repair	修理中
+Огонёк на ремонте	Streaks are under repair	修理下にある縞
+Раздел временно закрыт: продление огоньков переделывается. Пока он закрыт, мод ничего не отправляет.	This section is closed for now: streak renewal is being reworked. While it is closed, the mod sends nothing.	このセクションは、現在閉鎖されています: streak 更新が再作業されています。 クローズしている間、mod は何も送信しません。
+Донат от 200 ₽ — бейдж саппорта	Donate 200 ₽ or more — a Supporter badge	寄付する 200 の SGD 以上 - サポーターバッジ
+в комментарии к донату укажи свой юзернейм в TikTok	put your TikTok username in the donation comment	寄付コメントにTikTokのユーザー名を入力してください
+Бейдж саппорта выдаётся при пожертвовании от 200 ₽. Чтобы мы знали, кому его выдать, в поле комментария при донате напиши свой точный юзернейм в TikTok (например @имя) — по нему выдаём бейдж вручную.	The Supporter badge is given for a donation of 200 ₽ or more. So we know who to give it to, write your exact TikTok username (e.g. @name) in the donation comment — we grant the badge by hand.	サポーターバッジは、200 の SGD 以上の寄付のために与えられています。 そこで、寄付コメントであなたの正確な TikTok のユーザー名(@name) を書いて、誰にそれを与えるかを知っているので、私たちはバッジを手元で付与します。
+Кому задонатить	Who to donate to	寄付する人
+нажми, чтобы поддержать	tap to support	タップしてサポート
+scrt — разработчик	scrt — developer	スカルト - 開発者
+vitya — менеджер	vitya — manager	vitya — マネージャー
+Бейдж саппорта	Supporter badge	サポーターバッジ
+\n==== журнал огонька ====\n	\n==== streak journal ====\n	\n===== streak ジャーナル ======\n
+\n==== снимок экрана под меню ====\n	\n==== screen under the menu ====\n	メニューの下の\n==========\n
+Мэй Мэй	Mei Mei	メイメイメイ
+Юи Хирасава	Yui Hirasawa	平沢 唯
+Бойкиссер	Boykisser	ボーイキスザー
+Кнопка «+»	“+” button	「+」ボタン
+Точные даты	Exact dates	正確な日付
+истории и репосты: «12 нояб., 14:35» вместо «2 дня назад»	stories and reposts: “12 Nov, 14:35” instead of “2 days ago”	ストーリーとリポスト: “12 11 月, 14:35” 代わりに “2 日前”
+Включить «%@»	Turn on “%@”	「%@」をオンにする
+Вставить из буфера обмена	Paste from clipboard	クリップボードから貼り付ける
+Импорт файла (.json)	Import file (.json)	インポートファイル(.json)
+Шаблон темы в буфер	Copy theme template	テーマテンプレートのコピー
+Удалить тему	Delete theme	テーマの削除
+буфер обмена	clipboard	クリップボード
+Шаблон скопирован	Template copied	テンプレートのコピー
+Тема не подошла	Theme not accepted	テーマは認められません
+%@: %@. Пример — «Шаблон темы в буфер».	%@: %@. For an example, use “Copy theme template”.	%@: %@. たとえば、「Copyテーマテンプレート」を使用します。
+это не JSON	this is not JSON	これはJSONではありません
+В таббаре	In the tab bar	タブバーに
+Скрыть	Hide	サインイン
+Сверху слева	Top left	左上のトップ
+Сверху справа	Top right	右上のトップ
+Администрация KyoTok отметила этот аккаунт как хороший. Причина: «%@».	KyoTok's team marked this account as a good one. Reason: “%@”.	KyoTokのチームは、このアカウントを良いものとしてマークしました。 理由:「%@」。
+ · после перезапуска	 · after a restart	 ・再起動後
+Скрывать «мысли»	Hide thoughts	思考を隠す
+пузырь над аватаркой в профиле — включается вместе с рамкой	the bubble over the profile avatar — turns on with a frame	プロファイルアバター上の泡 - フレームでオンにします
+вкл — значок видят все у твоего ника	on — everyone sees the badge by your nickname	みんながあなたのニックネームでバッジを見る
+Свой шрифт эмодзи	Your emoji font	emoji フォント
+Из галереи	From gallery	ギャラリーから
+PNG из «Файлов»	PNG from Files	ファイルからPNG
+Из галереи без фона	From gallery, background removed	ギャラリーから、背景を外す
+Прозрачный фон сохраняется (PNG). «Без фона» вырезает главный объект с фото прямо на телефоне.	A transparent background is kept (PNG). «Background removed» cuts the main subject out of a photo right on the phone.	透明な背景が保存されます(PNG)。«背景削除»は、携帯電話上の写真の主題を切ります。
+убираю фон…	removing background…	背景を取り除く...
+фон убран	background removed	削除された背景
+Не нашёл объект на фото	No subject found in the photo	写真に見つかりませんでした
+Нарезанный — идеи и дизайн	Narezanny — ideas and design	Narezanny — アイデアとデザイン
+Что скрывает призрак	What ghost mode hides	ゴーストモードが隠すもの
+Прочтение сообщений	Reading messages	メッセージを読む
+«Печатает…»	“Typing…”	「いっぷ...」
+«В сети»	“Online”	「オンライン」
+Просмотр историй	Viewing stories	ストーリーを見る
+Заход в профиль	Visiting a profile	プロフィールを見る
+всё	everything	すべて すべて
+ничего	nothing	何もない
+вкл — собеседник этого не увидит, пока включён «Режим призрака»	on — the other person won’t see it while ghost mode is on	on — 他の人はゴーストモードがオンになっている間にそれを見ることができません
+Адаптивный интерфейс	Adaptive interface	適応インターフェイス
+цвета видео подсвечивают ленту, панель и вкладки	the video’s colours light up the feed, the bar and the tabs	ビデオの色はフィード、バー、タブを照らす
+Все настройки огонька	All streak settings	すべてのstreak設定
+статусы диалогов, исключения, стикер, тест	chat statuses, exclusions, sticker, test	チャットのステータス、除外、ステッカー、テスト
+Журнал и логи	Log & diagnostics	ログ & 診断
+Собрать логи огонька	Collect streak logs	streakログを収集する
+Скопировать журнал	Copy log	コピーログ
+Очистить журнал	Clear log	クリアログ
+разделы входящих (%d)	inbox sections (%d)	受信ボックスセクション (%d)
+Скрыть Tako	Hide Tako	タコを隠す
+кнопка ИИ-помощника в ленте	the AI assistant button in the feed	フィードのAIアシスタントボタン
+Вкладки сверху	Top tabs	トップタブ
+скрыто %lu	%lu hidden	隠される%lu
+все	all	すべて すべて
+Скрытие интерфейса	Hide interface	インターフェイスを隠す
+Tako, вкладки сверху	Tako, top tabs	タコ、トップタブ
+Поиск	Search	おすすめ商品
+выключи — вкладка уберётся из таббара TikTok; если не пропала — перезапусти	switch off — the tab leaves TikTok's bar; if it stays, restart the app	スイッチオフ — タブは TikTok のバーを離れます。 滞在する場合、アプリを再起動します。
+Открой ленту — вкладки появятся здесь.	Open the feed — the tabs will show up here.	フィードを開きます。タブはここに表示されます。
+Отклик кнопок	Button feedback	ボタンのフィードバック
+кнопки пружинят при нажатии	buttons spring when pressed	押されたときボタンばね
+Подписка	Follow	フォロー
+кнопка подписки «выстреливает» и отдаёт в руку	the follow button pops with a light tap	ライトタップでフォローボタンがポップアップ
+Появление списков	Lists ease in	リストが簡単に
+комментарии и чаты плавно выезжают	comments and chats slide in smoothly	コメントやチャットがスムーズにスライド
+Мягко	Soft	ソフト
+Обычно	Normal	ノーマル
+Сильно	Strong	強い力
+Сила анимаций	Animation strength	アニメーション強度
+Анимации	Animations	アニメーション
+кнопки, подписка, списки	buttons, follow, lists	ボタン、フォロー、リスト
+Репост комментариев	Comment reposts	コメントの投稿
+«Репост» в меню комментария, даже если TikTok его не дал · после перезапуска	“Repost” in a comment's menu even if TikTok didn't give it · after a restart	TikTok がそれを与えなかった場合でもコメントのメニューで “Repost” · 再起動後
+TikTok включает репост комментариев не всем. Мод отвечает экспериментам TikTok «включено», и в меню долгого нажатия на комментарий появляется «Репост». Если окно репостов начнёт вылетать — выключи. Применяется после перезапуска.	TikTok gives comment reposts only to some accounts. The mod answers TikTok's experiment “on”, and “Repost” appears in a comment's long-press menu. If the reposts window starts crashing, switch it off. Applies after a restart.	TikTok はコメントのリポストを一部のアカウントにのみ与えます。 mod は、コメントの長いプレスメニューに TikTok の実験「on」と「Repost」が現れます。 再投稿ウィンドウがクラッシュすると、オフにします。 再起動後に適用されます。
+кнопка в ленте: подбор видео, цвет и вид ролика под настроение	a feed button: videos, colour and look picked by mood	フィードボタン:動画、色、気分で選ぶ
+Настроение	Mood	ムード
+Подбирать видео по настроению	Pick videos by mood	気分でビデオを選ぶ
+ролики без хэштегов настроения в ленте пролистываются сами	feed videos without the mood's hashtags are skipped	気分のハッシュタグのない動画をスキップ
+Найти видео по хэштегам	Find videos by hashtag	ハッシュタグで動画を探す
+страница хэштега настроения в TikTok	the mood hashtag's page in TikTok	TikTokの気分ハッシュタグのページ
+Найти видео по хэштегам…	Find videos by hashtag…	ハッシュタグで動画を探す...
+Спокойный	Calm	カルム
+Энергичный	Energetic	アレルギー性
+Загадочный	Mysterious	ミステリー
+Грустный	Sad	サッディ
+Мало видео под настроение	Few videos for this mood	この気分のための動画を汚す
+В ленте почти нет роликов с такими хэштегами. Открыть видео по хэштегам настроения?	The feed has almost no videos with these hashtags. Open videos by the mood's hashtags?	フィードは、これらのハッシュタグでほぼビデオがありません。 気分のハッシュタグでビデオを開きますか?
+Найти видео	Find videos	ビデオを探す
+Не сейчас	Not now	今は今
+Видео: %@	Videos: %@	ビデオ: %@
+Откроется страница хэштега в TikTok со всеми роликами по нему.	TikTok's page of the hashtag opens, with all its videos.	ハッシュタグのTikTokのページが開き、すべての動画が開きます。
+Пока выбрано настроение (не «Обычный»), мод смотрит хэштеги и описание видео в ленте «Для вас» и пролистывает ролики, где нет слов этого настроения — в любых формах и на русском, украинском и английском (например, для «Грустного»: #грусть, #грустное, #sad, #тоска, #одиночество…). Если подходящих долго нет, мод предложит открыть страницу хэштега. Профили, поиск и страницы хэштегов не трогаются.	While a mood (not “Normal”) is chosen, the mod reads the hashtags and caption of For You videos and skips those without the mood's words — in any form, in Russian, Ukrainian and English (for “Sad”: #sad, #sadtok, #грусть, #тоска…). If none come for a while, it offers the hashtag page. Profiles, search and hashtag pages are left alone.	気分(「ノーマル」ではありません)が選ばれている間、MODは、あなたのビデオのハッシュタグとキャプションを読み込み、気分の言葉なしでそれらをスキップします。ロシア、ウクライナ、英語(「Sad」の場合):#sad、#sadtok、#русть、#тока...)。 誰がしばらくの間来ても、ハッシュタグページを提供しています。 プロフィール、検索、ハッシュタグは、一人で残っています。
+Отправить тест-сообщение	Send a test message	テストメッセージの送信
+всем, с кем огонёк — проверить, что продление работает	to everyone you have a streak with — to check renewal works	更新作品をチェックするために、あなたは、あなたがstreakを持っているすべての人に
+Тест уже идёт	A test is already running	既にテストが実行されている
+Сообщения ещё отправляются — журнал огонька покажет, кому ушло.	Messages are still being sent — the streak journal shows who got them.	メッセージはまだ送信されています。 — 彼らを得たストリークのジャーナルショー。
+Огоньков нет	No streaks	ストリークなし
+Мод не нашёл ни одного огонька (исключённые не считаются). Открой «Входящие», чтобы TikTok загрузил чаты, и попробуй ещё раз.	The mod found no streaks (excluded ones do not count). Open Inbox so TikTok loads the chats, then try again.	ストリークが見つかりませんでした。除外した相手は表示されません。受信トレイを開いてチャットを読み込み、もう一度お試しください。
+🔥 тест огонька	🔥 streak test	◀ streak のテスト
+«%@» уйдёт %lu собеседникам с огоньком: %@.\nПо одному, с паузой в несколько секунд. Это настоящие сообщения.%@	“%@” goes to %lu people you have a streak with: %@.\nOne by one, a few seconds apart. These are real messages.%@	「%@」は、%lu の人々 に streak with: %@.\nOne を 1 つずつ、秒単位で行きます。 これらは、実際のメッセージです。%@
+\n\nВключён безопасный тестовый режим — сообщения НЕ уйдут, только запись в журнал.	\n\nSafe test mode is on — nothing is sent, only the journal is written.	\n\nSafeテストモードがオンになっているので、何も送信されず、ジャーナルのみが書かれています。
+Тест-сообщение	Test message	試験メッセージ
+Отправить	Send	送信
+Тест отправлен	Test sent	送信されたテスト
+Ушло %lu из %lu. Посмотри, загорелся ли огонёк в чатах; подробности — в журнале огонька.	%lu of %lu sent. Check whether the streak lit up in the chats; details are in the streak journal.	%lu / %lu 件を送信しました。チャットでストリークを確認できます。詳細はストリークの履歴をご覧ください。
+Значки других модов	Other mods' badges	その他のmods'バッジ
+значки другого мода у их владельцев — рядом с нашими	another mod's badges on their holders — beside ours	所有者の別のモッドのバッジ - 私たちのそば
+Значок другого мода — показывается из его списка.	A badge of another mod, shown from its list.	リストから表示されている別のモッドのバッジ。
+Значок другого мода	Another mod's badge	別のモッドのバッジ
+Друг	Friend	フリンダー
+Друг создателя KyoTok.	A friend of KyoTok's creator.	KyoTokのクリエイターの友人。
+Сладость	Sweetie	スウィーティー
+цвета интерфейса плавно перетекают под то, что в видео	interface colours flow smoothly with what is in the video	インターフェイスカラーは、ビデオにあるものと滑らかに流れます
+Перезапусти TikTok	Restart TikTok	TikTokを再起動する
+Стеклянная панель TikTok (видео под ней, линза, которую можно зажать и тянуть) и стеклянные шторки включаются при запуске. Закрой TikTok из переключателя приложений и открой снова.	TikTok's glass tab bar (the video under it, a lens you can hold and drag) and glass sheets switch on at launch. Close TikTok from the app switcher and open it again.	TikTokのガラスタブバー(その下のビデオ、保持してドラッグできるレンズ)とガラスシートが起動時に切り替わります。アプリのスイッチャーからTikTokを閉じて、再び開きます。
+Подборка по всем хэштегам	Mix of all the hashtags	すべてのハッシュタグのミックス
+«Подборка» ищет в TikTok ролики сразу по нескольким хэштегам настроения; хэштег ниже — его страница со всеми роликами.	«Mix» searches TikTok for videos with several of the mood's hashtags at once; a hashtag below opens its page with all its videos.	«Mix»は、一度にいくつかの気分のハッシュタグでビデオのTikTokを検索します。 下のハッシュタグは、すべてのビデオでそのページを開きます。
+подбор видео, цвет и вид ролика под настроение ниже	videos, colours and the look of the video for the mood below	ビデオ、色、そして下の気分のためのビデオの外観
+кнопка в ленте под поиском, или «Автоматическая прокрутка» в меню долгого нажатия	a button in the feed under search, or «Auto scroll» in the long-press menu	検索中のフィードのボタン、またはロングプレスメニューの«Autoスクロール»
+Видео целиком	Whole video	全ビデオ
+Фото-посты	Photo posts	フォト投稿
+по %.0f с на фото	%.0f s per photo	写真ごとの%.0f s
+Не листать фото	Don't turn the photos	写真をオンにしないでください
+не листать	off	オフ
+Стеклянные шторки и меню TikTok включаются при запуске. TikTok закроется — открой его снова.	TikTok's glass sheets and menus switch on at launch. TikTok will close — open it again.	TikTokのガラスシートとメニューは起動時に切り替わります。TikTokはクローズします。
+Что отправлять	What to send	送信する
+текст	text	テキスト
+стикер	sticker	ステッカー
+Мой стикер	My sticker	私のステッカー
+Своих стикеров пока нет	No own stickers yet	自分のステッカーはまだありません
+Как добавить свой стикер	How to add your sticker	ステッカーを追加する方法
+Отправь нужный стикер (свой или из избранного) в любом чате TikTok — мод его запомнит, и он появится здесь.	Send the sticker you want (your own or a favourite) in any TikTok chat — the mod remembers it and it shows up here.	任意のTikTokチャットで(あなた自身またはお気に入り)欲しいステッカーを送信します。 modはそれを覚え、それがここに表示されます。
+Флекс: включить	Flex: on	屈曲: 上
+Флекс: выключить	Flex: off	屈曲:オフ
+Флекс включён	Flex is on	Flex はあります
+Нажми кружок, потом любой элемент — появится его адрес, «Копировать» — и пришли его. Удержи кружок — журнал мода и сеть. Кружок можно перетаскивать.	Tap the circle, then any element — its address appears; «Copy» and send it. Hold the circle for the mod's log and the network. The circle can be dragged.	円をタップすると、そのアドレスが現れます。 «Copy» と送信します。 mod のログとネットワークの円を押します。 円をドラッグすることができます。
+Рамка «Ангельское свечение»	«Angelic glow» frame	«アンジェリック・グロー» フレーム
+Тёплое сияние и золотые лучи вокруг аватарки. Повторяют её форму и вращаются вместе с ней. Рамки KyoTok выдаёт только администрация.	A warm glow and golden rays around the avatar. They follow its shape and turn with it. KyoTok frames are given only by the admins.	アバターの形に沿って回転する、暖かな金色の光です。KyoTokのフレームは管理者が付与します。
+😇 Ангельское свечение	😇 Angelic glow	⁇   ⁇   ⁇   ⁇
+Ангельское свечение	Angelic glow	天使の輝き
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+Забрать «Ангельское свечение»	Take «Angelic glow» away	«アンジェリック・グロー»を離れる
+Выдать «Ангельское свечение»	Give «Angelic glow»	«アンジェリック・スロー»を贈る
+У вас нет рамок	You have no frames	フレームがない
+Ваши рамки	Your frames	あなたのフレーム
+Рекомендовано ✅	Recommended ✅	おすすめ ✅
+Когда: 	When: 	場合:
+За что: %@	For: %@	用: %@
+Кто выдал: @	Given by: @	によって与えられる:@
+Выдана: 	Given: 	与えられた:
+✅ Рекомендовано	✅ Recommended	✅ おすすめ
+Менеджер	Manager	マネージャー
+Следит за телеграм-каналом и модерирует чат KyoTok.	Looks after the Telegram channel and moderates the KyoTok chat.	Telegram チャネルの後に見て、KyoTok チャットを適度にします。
+Помощь в разработке	Development help	開発ヘルプ
+Помог в разработке мода.	Helped develop the mod.	mod を開発するのに役立ちます。
+Фишка-дел	Feature maker	機能メーカー
+Выдаётся за идею фишки, которая была реализована в KyoTok.	Given for the idea of a feature that made it into KyoTok.	KyoTok に作った機能のアイデアを思い浮かべます。
+Жырный КиоТокер	Chonky KyoToker	チョンキーKyoToker
+Выдаётся за идею фишки «%@», которая была реализована в KyoTok.	Given for the idea of the «%@» feature that made it into KyoTok.	KyoTokで実装された「%@」のアイデアに贈られます。
+Этот аккаунт уже привязан к KyoTok на другом устройстве (или до переустановки). Перенеси настройки через «Экспорт настроек» или попроси админа сбросить привязку: админ-панель → человек → «Сбросить привязку устройства».	This account is already linked to KyoTok on another device (or before a reinstall). Move your settings with «Export settings» or ask an admin to reset the link: admin panel → the person → «Reset device link».	このアカウントは、別のデバイス(または再インストールする前に)でKyoTokに既にリンクされています。 «Export設定»で設定を移動するか、リンクをリセットするために管理者に尋ねます:管理者パネル → 人 → «デバイスリンクをリセット».
+Такое название занято бейджем KyoTok — выбери другое.	That name is taken by a KyoTok badge — pick another one.	その名前はKyoTokバッジで取られています。別の名前を選ぶ。
+Этот кастомный бейдж выдан не тебе.	This custom badge was not given to you.	このカスタムバッジはあなたに与えられていませんでした。
+Нет токена сервера	No server token	サーバートークンなし
+Порядок бейджей	Badge order	バッジオーダー
+Зажми бейдж и перетащи: так их увидят все	Hold a badge and drag it: this is how everyone will see them	バッジを握り、それをドラッグします。これは、誰もがそれらを見る方法です
+«Фото» не приняли видео	Photos did not accept the video	写真はビデオを受け入れなかった
+Список репостов закрыт — остановлено	The repost list was closed — stopped	再投稿リストが閉じられた — 停止
+В этой версии TikTok удаление недоступно	Deleting is not available in this TikTok version	このTikTokバージョンでは削除できません
+Готово · не удалось: %lu	Done · failed: %lu	Done・失敗:%lu
+Загружаю следующие…	Loading the next ones…	次の記事を読み込みます。
+Удаляю…	Deleting…	削除する...
+В этой версии TikTok удаление репостов недоступно.	Deleting reposts is not available in this TikTok version.	このTikTok版では、再投稿を削除できません。
+Загружаю список репостов…	Loading the repost list…	再投稿リストをロードする...
+TikTok не отдал список репостов. Проверь интернет и запусти ещё раз.	TikTok did not return the repost list. Check the internet and start again.	TikTok は、再投稿リストを返さなかった。インターネットをチェックし、再び起動する。
+Готово · удалено: %lu	Done · deleted: %lu	完了・削除:%lu
+Репостов нет	No reposts	再投稿なし
+Удаление репостов	Deleting reposts	再投稿の削除
+удалено	deleted	削除
+Начинаю…	Starting…	はじめに...
+Не выходите из этого окна, иначе всё приостановится	Do not leave this screen, or everything pauses	この画面、またはすべての一時停止を離れないでください
+Остановить	Stop	ストップ
+Пауза — вернись в TikTok	Paused — come back to TikTok	パユース — TikTok に戻ってきます
+Продолжаю…	Continuing…	継続中...
+Мод удалит все твои репосты на сервере TikTok, пачками. Вернуть их нельзя.	The mod will delete all your reposts on TikTok's server, in batches. They cannot be brought back.	mod は、TikTok のサーバーですべてのリポジトリを削除し、バッチで削除します。 それらは戻ってくることができません。
+Не нашёл список репостов. Открой свой профиль, вкладку «Репосты», и запусти удаление оттуда.	Could not find the repost list. Open your profile, the «Reposts» tab, and start deleting from there.	投稿リストが見つかりません。プロフィール、«Reposts»タブを開き、そこから削除を開始します。
+Изменить фразы	Edit phrases	フレーズの編集
+Стандартные	Default	デフォルト
+Фразы при нажатии — через запятую, до %lu штук, каждая до %lu символов. Сейчас: %@	Phrases on tap — separated by commas, up to %lu, each up to %lu characters. Now: %@	タップ上のフレーズ - commasで区切って、%luまで、それぞれ%lu文字まで。 今:%@
+Вернул стандартные фразы	Default phrases are back	デフォルト句は戻ります
+мур, ня~, привет!	purr, nya~, hi!	プル、nya~、こんにちは!
+Фраз: %lu (длинные обрезаны до %lu символов)	Phrases: %lu (long ones cut to %lu characters)	フレーズ: %lu (長いものは%lu文字にカット)
+Пусто — будут стандартные фразы	Empty — the default phrases will be used	空の — デフォルトのフレーズが使用されます。
+Стереть	Delete	削除
+Забыли пароль?	Forgot the password?	パスワードを忘れましたか?
+Введите пароль	Enter the password	パスワードを入力してください
+TikTok защищён паролем KyoTok	TikTok is protected by a KyoTok password	TikTokはKyoTokパスワードによって保護されます
+Придумайте код	Create a code	コードを作成する
+%lu цифр, его спросят при каждом входе в TikTok	%lu digits, asked every time TikTok opens	%lu の数字は、TikTok が開いているたびに尋ねました
+не меньше 4 символов	at least 4 characters	少なくとも4文字
+Повторите код	Repeat the code	コードを繰り返す
+ещё раз, чтобы не ошибиться	once more, to be sure	もう一度、確かめるために
+Кодовое слово	Code word	コードワード
+Правильное кодовое слово снимет пароль с TikTok	The right code word removes the password from TikTok	正しいコードの単語はTikTokからパスワードを削除します
+кодовое слово	code word	コードワード
+пароль	password	パスワード
+Пароль из букв и цифр	Letters and digits password	文字と数字のパスワード
+Код из 6 цифр	6-digit code	6桁コード
+Автопролистывание	Auto scroll	自動スクロール
+Баннер пропущен · %@	Banner skipped · %@	バナースキップ・%@
+Вернуться	Go back	戻る
+Сбросить привязку устройства	Reset device link	リセットデバイスリンク
+Название фишки	Feature name	特徴の名前
+например: Папки чатов	e.g. Chat folders	例:チャットフォルダ
+Название	Name	お名前 (必須)
+Нужен токен сервера	A server token is needed	サーバトークンが必要
+Сбросить привязку устройства?	Reset the device link?	デバイスリンクをリセットしますか?
+Человек сможет снова менять свой цвет ника, рамку и кастомный бейдж с любого устройства — первое, с которого он это сделает, станет новым.	The person can change their nick colour, frame and custom badge from any device again — the first one they do it from becomes the new one.	人は、再び任意のデバイスからニックネームの色、フレーム、カスタムバッジを変更することができます。最初の人は、新しいものになります。
+Сбросить	Reset	リセット
+Кастомный бейдж	Custom badge	カスタムバッジ
+Пустой — человек настроит сам	Empty — the person sets it up	空 - 人がそれを設定する
+Настроить сейчас	Set up now	今すぐ設定
+Свой бейдж	Own badge	自分のバッジ
+Не удалось выдать бейдж	Could not give the badge	バッジを与えることができません
+Найти по @юзернейму	Find by @username	@username で探す
+@юзернейм	@username	@username からのツイート
+например @example_user	e.g. @example_user	例:@example_user
+Не нашёл такого юзернейма	No such username found	そのようなユーザー名が見つかりません
+Его знает только тот, у кого стоит KyoTok и кто открывал его недавно, или тот, чей профиль ты открыл в TikTok. Открой его профиль и вернись сюда — он будет в «Последний открытый». Или введи UID.	Only someone who has KyoTok and opened it lately knows it, or someone whose profile you opened in TikTok. Open their profile and come back — they will be under «Last opened». Or enter the UID.	KyoTok を持っている人だけが、最近知っているか、TikTok で開いたプロフィールを開いた人だけ。そのプロフィールを開き、戻って来る - 彼らは«Last open»下にある。または UID を入力してください。
+Ввести UID	Enter UID	UID を入力してください
+Флаги TikTok	TikTok flags	TikTok フラグ
+ключ флага	flag key	フラグキー
+Сбросить всё	Reset all	すべてのリセット
+Здесь ключи, которые TikTok запросил за этот запуск. Большинство применяется после перезапуска. Неосторожное значение может сломать часть TikTok — «Как в TikTok» возвращает всё.	These are the keys TikTok asked for during this launch. Most apply after a restart. A careless value can break part of TikTok — «As in TikTok» brings everything back.	これらは、この起動中に尋ねたキーTikTokです。 ほとんどの場合、再起動後に適用されます。 不注意な値は、TikTokの部分を破壊することができます。 «TikTokで»すべてを取り戻すことができます。
+Пока пусто: полистай TikTok и открой этот экран снова.	Empty for now: scroll TikTok a little and open this screen again.	今空に: TikTokを少しスクロールして、再びこの画面を開きます。
+KyoTok: %@ · TikTok: %@	KyoTok: %@ · TikTok: %@	KyoTok:%@・TikTok:%@
+Сейчас: 	Now: 	今:
+Включить (1)	Turn on (1)	オン (1)
+Выключить (0)	Turn off (0)	オフ (0)
+Своё значение…	Own value…	独自の価値...
+число или текст	number or text	番号またはテキスト
+Любое время — сразу, как серия ждёт сообщения	Any time — as soon as the streak waits for a message	いつでも — すぐに streak がメッセージを待ちます
+Поиск по настройкам	Search settings	設定検索
+Графит	Graphite	グラナイト
+Второй цвет градиента	Second gradient colour	第二の勾配色
+Коты и кошки подписчиков ✅	Followers' cats ✅	フォロワーの猫 ✅
+листай · %d	swipe · %d	スワイプ・%d
+Открепить	Unpin	アンパン
+Закрепить наверху	Pin to the top	ピンをトップへ
+Что это	What is this	ここまで
+Мои бейджи	My badges	マイバッジ
+бейджи и градиент ника	badges and nick gradient	バッジとニックネームのグラデーション
+Анимация листания	Scroll animation	スクロールアニメーション
+Ваше устройство не поддерживает 120 Гц	Your device does not support 120 Hz	お使いのデバイスは120Hzをサポートしていません
+ProMotion есть только у iPhone 13 Pro и новее Pro-моделей, iPhone 17 и iPad Pro / Air с ProMotion. На этом экране максимум 60 кадров в секунду.	ProMotion is only on iPhone 13 Pro and newer Pro models, iPhone 17 and iPad Pro / Air with ProMotion. This screen goes up to 60 frames per second.	ProMotionは、iPhone 13 Pro および newer Pro モデル、iPhone 17 および iPad Pro / Air に ProMotion を使用します。 この画面は、毎秒最大 60 フレームです。
+Включено	On	オン
+Выключено	Off	オフ
+Дизайн-система	Design system	設計システム
+Ambient-режим	Ambient mode	周囲モード
+чёрные поля вокруг видео светятся его цветами, как в YouTube	the black bars around a video glow in its colours, as on YouTube	YouTubeでビデオの周りの黒いバーが、その色に輝きます
+Анти-HDR	Anti-HDR	アンチHDR
+HDR-видео как обычные, без слепящей яркости	HDR videos look like normal ones, without blinding brightness	HDRビデオは、明るさを盲目することなく、通常のもののように見えます
+Пропуск спонсоров	Sponsor skip	スポンサースキップ
+рекламные вставки в видео пропускаются сами, по звуку	ad inserts in videos are skipped by themselves, by sound	動画の広告インサートは、音によって、自身がスキップされます。
+Спонсоры	Sponsors	スポンサー
+Какие спонсоры	Which sponsors	スポンサー
+Свои спонсоры	Own sponsors	スポンサー
+названия других рекламных вставок	names of other ad inserts	他の広告のインサートの名前
+Дата и регион	Date and region	日程・地域
+Формат даты	Date format	日付形式
+дд.мм.гг	dd.mm.yy	dd.mm.yy
+сколько назад	how long ago	どのくらいの時間前
+Сколько назад · «21 час»	How long ago · «21 hours»	どのくらいの時間前 · «21 時間»
+Дата · «21.11.26»	Date · «21.11.26»	日付 ·«21.11.26»
+Запоминать скорость	Remember speed	速度を覚えて下さい
+выбранная скорость остаётся на следующих видео	the chosen speed stays for the next videos	選択した速度は、次のビデオに滞在します
+Вибрация в такт	Beat vibration	振動を打つ
+телефон отбивает бит звука видео	the phone taps the beat of the video's sound	電話がビデオの音のビートをタップします
+Счётчик лайков истории	Story like counter	カウンターのようなストーリー
+над лайком истории — сколько раз ты нажал	above a story's like — how many times you tapped	上記のように、何回タップしたか
+Описание по ⓘ	Description behind ⓘ	iの背後にある説明
+обычная	normal	ノーマル
+стопка	stack	スタック
+куб	cube	キューブ
+Обычная	Normal	ノーマル
+Стопка · следующее видео ложится сверху	Stack · the next video lands on top	スタック・次のビデオランドをトップへ
+Куб · видео поворачиваются гранями	Cube · videos turn like faces of a cube	キューブ・動画はキューブの顔のように変わります
+Без рекламы	No ads	広告なし
+Без LIVE	No LIVE	ライブなし
+Без ИИ-видео	No AI videos	AI動画なし
+Фильтр хэштегов	Hashtag filter	ハッシュタグフィルタ
+Скрытые авторы	Hidden authors	隠された作者
+Скрытые авторы через пробел	Hidden authors separated by spaces	スペースで区切られた隠し作者
+Без подборок	No compilations	コンパイルなし
+видео из подборок не попадают в ленту	videos from compilations do not get into the feed	コンピレーションからのビデオはフィードに取得しません
+Без повторов	No repeats	リピートなし
+просмотренные видео не возвращаются в «Рекомендации»	watched videos do not come back to «For You»	視聴した動画は、«For You»に戻っていません
+Репост комментов	Comment reposts	コメントの投稿
+Полные комменты	Full comments	完全なコメント
+Фон комментариев	Comment background	コメントの背景
+Круглые стикеры	Round stickers	ラウンドステッカー
+Без лайков	No likes	いいね!なし
+в «Активности» не видно лайков	likes are hidden in «Activity»	"Activity" で隠されているような
+Без комментариев	No comments	コメントはありません
+в «Активности» не видно комментариев	comments are hidden in «Activity»	«Activity»でコメントが隠されています
+Без подписчиков	No followers	フォロワーなし
+в «Активности» не видно новых подписчиков	new followers are hidden in «Activity»	新しいフォロワーは«Activity»で隠されています
+Без упоминаний	No mentions	コメントはありません。
+в «Активности» не видно упоминаний	mentions are hidden in «Activity»	言及は、«Activity»で隠されています
+Без групп	No groups	グループなし
+групповые чаты не показываются во «Входящих»	group chats are not shown in «Inbox»	グループチャットは«Inbox»に表示されません
+Антивыгорание	Burn-in guard	画面の焼き付き防止
+Призрак	Ghost	ステルスモード
+не видно: прочтение, просмотр истории и видео, заход в профиль, «печатает», «в сети»	unseen: reads, story and video views, profile visits, «typing», «online»	unseen: 読みます, ストーリーとビデオビュー, プロフィールの訪問, «タイピング», «オンライン»
+Что скрыть	What to hide	隠すもの
+Пароль на TikTok	TikTok password	TikTok パスワード
+включён	on	お問い合わせ
+Чаты под паролем	Chats behind the password	パスワードの背後にあるチャット
+@юзернеймы чатов через пробел	@usernames of chats separated by spaces	スペースで区切られたチャットの@username
+Защита данных	Data protection	データ保護
+TikTok не видит контакты, геопозицию и список приложений	TikTok does not see the contacts, the location or the list of apps	TikTok は、連絡先、場所、またはアプリのリストが表示されない
+Отменённые сообщения	Unsent messages	未送信メッセージ
+Автоогонёк	Auto streak	オートストリーク
+любое время	any time	いつでも
+Тест отправки	Test sending	テスト送信
+Рамка	Frame	フレーム
+принудительно 120 кадров в секунду · после перезапуска	forced 120 frames per second · after a restart	1秒あたり強制120フレーム・再起動後
+Против укачивания	Motion sickness cues	動きの病気のキュー
+точки по краям двигаются вместе с машиной, как на iPhone	dots at the edges move with the car, as on iPhone	エッジの点は、iPhoneのように、車と一緒に移動します
+Желейные кнопки	Jelly buttons	ゼリーボタン
+любая кнопка мягко пружинит, как желе	every button springs softly, like jelly	ゼリーのように、すべてのボタンスプリングが柔らかく、
+Анимация лайка	Like animation	アニメーションのように
+Летит в кнопку	Flies into the button	ボタンに近づく
+Печенье — сердце в кнопке становится печеньем	Cookie — the heart in the button turns into a cookie	Cookie — ボタンの心臓がクッキーに変わります
+Летит в кнопку — двойной тап, сердце летит к лайку	Flies into the button — double tap, the heart flies to the like	ボタンに近づく — タップを2倍にし、心が飛びます。
+Удалить репосты	Delete reposts	再投稿の削除
+Импорт	Import	インポート
+Об обновлениях	About updates	アップデートについて
+Просмотр видео	Watching videos	動画を見る
+Найти	Find	探す
+iOS меняет иконку приложения только на встроенные, поэтому твоя картинка станет ярлыком TikTok на экране «Домой». Нажми «Установить»: откроется Safari и загрузит профиль, затем Настройки → «Профиль загружен» → Установить. Старую иконку можно убрать в Библиотеку приложений.	iOS changes the app icon only to the built-in ones, so your picture becomes a TikTok shortcut on the Home Screen. Tap «Install»: Safari opens and downloads the profile, then Settings → «Profile Downloaded» → Install. The old icon can go to the App Library.	iOSはアプリのアイコンを組み込みのアイコンにのみ変更します。そのため、あなたの写真はホーム画面のTikTokショートカットになります。 "Install"をタップ:Safariが開きますし、プロファイルをダウンロードし、その後、設定→«プロファイルダウンロード»→インストール。 古いアイコンは、Appライブラリに行くことができます。
+Установить	Install	インストール
+Редактор флагов TikTok	TikTok flag editor	TikTok フラグエディタ
+За бейдж «%@»	For the «%@» badge	«%@»バッジのために
+целиком	whole	全体を見る
+Градиент из двух цветов	Two-colour gradient	2色グラデーション
+Первый цвет градиента	First gradient colour	第一グラデーションカラー
+%lu + %lu своих	%lu + %lu own	%lu + %lu 独自
+узнаются по звуку вставки, свои названия по субтитрам TikTok	recognised by the insert's sound; your own names by TikTok's captions	インサートの音によって認識される、TikTokのキャプションによって自分の名前
+Свои спонсоры через запятую	Own sponsors separated by commas	commasで区切る独自のスポンサー
+например: хайп дроп, мега впн	e.g. hype drop, mega vpn	例:ハイプドロップ、メガvpn
+Фото из галереи	Photo from the library	ライブラリからの写真
+Файл: фото, GIF или видео	File: photo, GIF or video	ファイル: 写真、GIFまたはビデオ
+Убрать фон	Remove background	背景を削除
+под комментариями; видео — без звука, по кругу	under the comments; a video — muted, looping	コメントの下; ビデオ — ミュート, ループ
+Кодовое слово для сброса	Code word to reset	リセットするコードワード
+запомни его	remember it	それを思い出させる
+сначала введи текущий пароль	enter the current password first	現在のパスワードを入力してください。
+Сменить пароль	Change password	パスワード変更
+Убрать пароль	Remove password	パスワードの削除
+Шрифт везде	Font everywhere	どこでもフォント
+Избранных стикеров пока нет. Открой стикеры в любом чате TikTok один раз, и избранные появятся здесь сами.	No favourite stickers yet. Open stickers in any TikTok chat once, and your favourites will appear here by themselves.	お気に入りステッカーはありません。TikTokチャットでステッカーを開くと、お気に入りは自分で表示されます。
+Будет отправлен текст	The text will be sent	テキストが送信される
+Будет отправлен этот стикер	This sticker will be sent	このステッカーは送られます
+Аа	Aa	アアオア
+Стикер	Sticker	ステッカー
+Медийка	Media	メディア
+Рассказывает о KyoTok: реклама, видео и посты про мод.	Spreads the word about KyoTok: ads, videos and posts about the mod.	KyoTok: 広告、ビデオ、およびMODに関する投稿に関する単語をスプレッドします。
+Фразы	Phrases	フレーズ
+Фразы для пропуска	Phrases to skip	フレーズをスキップする
+Слушать речь	Listen to speech	スピーチを聴く
+фразы ищутся и в речи видео, на самом телефоне, без интернета	phrases are also found in the video's speech, on the phone itself, offline	フレーズは、電話自体、オフラインで、ビデオのスピーチでも見つかります
+на этом телефоне нет распознавания речи без интернета	this phone has no offline speech recognition	この電話はオフラインの音声認識を持っていません
+Пропуск после фразы	Skip after a phrase	フレーズをスキップする
+%ld с	%ld s	%ldのs
+не заданы: видео с вашей фразой пропускается дальше	none yet: a video moves on past your phrase	どれもまだ: あなたのフレーズを過去にビデオが動かします
+%lu: %@	%lu: %@	%lu: %@
+Фразы через запятую	Phrases, comma separated	フレーズ、コンマ区切り
+например: переходи по ссылке, мой промокод	e.g.: follow the link, my promo code	例:リンク、私のプロモーションコードに従う
+редактор A/B-флагов: скрытые функции TikTok	A/B flag editor: TikTok's hidden features	A/B フラグエディタ: TikTok の隠し機能
+Ключи, которые TikTok запрашивал: «·» значит в этом запуске, остальные из прошлых. Большинство флагов применяется после перезапуска. Неосторожное значение может сломать часть TikTok, «Как в TikTok» возвращает всё.	Keys TikTok asked for: «·» means in this run, the rest are from earlier runs. Most flags apply after a relaunch. A careless value can break part of TikTok, «As in TikTok» brings everything back.	Keys TikTokは、次のように尋ねました:«·»は、この実行で、残りの部分は、以前の実行からあります。 ほとんどのフラグは、再実行後に適用されます。 不注意な値は、TikTokの一部を破壊することができます、«TikTokで»すべてを取り戻します。
+Новый флаг	New flag	新しいフラグ
+ключ и значение: число, текст или JSON	key and value: a number, text or JSON	キーと値:番号、テキスト、またはJSON
+ключ	key	キーキー
+значение	value	バリュー
+число, текст или JSON	a number, text or JSON	番号、テキスト、または JSON の
+Ссылки из Safari	Links from Safari	Safariからリンク
+ссылки TikTok открываются в KyoTok: как включить	TikTok links open in KyoTok: how to turn it on	TikTokリンクはKyoTokで開きます:それをオンにする方法
+в этой сборке нет расширения	this build has no extension	このビルドは拡張子がなかった
+Один раз включи расширение KyoTok: Настройки → Приложения → Safari → Расширения → KyoTok, затем «Разрешить» для tiktok.com. После этого ссылки TikTok из Safari и других приложений открываются в KyoTok. Включать расширения Safari iOS позволяет только тебе самому.	Turn the KyoTok extension on once: Settings → Apps → Safari → Extensions → KyoTok, then «Allow» for tiktok.com. After that, TikTok links from Safari and other apps open in KyoTok. iOS lets only you turn Safari extensions on.	一度にKyoTok拡張子をオンにします: 設定 → アプリ → サファリ → エクステンション → KyoTok, その後、«Allow» tiktok.com. その後、, TikTokは、Safariや他のアプリからKyoTokで開くからリンクします. iOSは、Safariエクステンションだけをオンにします.
+Код для другого устройства	Code for another device	別のデバイスのためのコード
+чтобы менять бейджи и с него	to change badges from it too	バッジを切り替える
+Ввести код с другого устройства	Enter a code from another device	別のデバイスからコードを入力する
+если аккаунт уже настроен на другом телефоне	if the account is already set up on another phone	アカウントが別の電話に既に設定されている場合
+Сначала войди в аккаунт TikTok.	Sign in to TikTok first.	TikTokに最初に署名して下さい。
+Введи его в KyoTok на другом устройстве с этим же аккаунтом. Никому больше не показывай: с ним можно менять твои бейджи. Код: %@	Enter it in KyoTok on another device with the same account. Show it to no one else: it lets anyone change your badges. Code: %@	同じアカウントで別のデバイスにKyoTokに入力してください。 誰もあなたのバッジを変更することができます。 コード: %@
+Код с другого устройства	Code from another device	別のデバイスからのコード
+вставь код	paste the code	コードを貼り付ける
+Код не подошёл	The code did not fit	コードが合わない
+Теперь бейджи можно менять и отсюда.	Badges can now be changed from here too.	バッジはここから変更できます。
+Скопируй код целиком: только цифры и буквы a–f.	Copy the whole code: only digits and the letters a–f.	コード全体をコピーする: 数字と文字だけ–f.
+Этот аккаунт привязан к KyoTok на другом устройстве. На том устройстве: Мои бейджи → «Код для другого устройства», здесь: «Ввести код с другого устройства».	This account is bound to KyoTok on another device. There: My badges → «Code for another device», here: «Enter a code from another device».	このアカウントは、別のデバイス上のKyoTokにバインドされています。 そこに: 私のバッジ → «別のデバイスのためのコード»、ここに: «別のデバイスからコードを入力します»。
+Обнови KyoTok: эта версия не умеет подписывать изменения.	Update KyoTok: this version cannot sign changes.	KyoTok: このバージョンでは変更できません。
+Сервер сейчас не принимает новые записи, попробуй позже.	The server takes no new entries right now, try later.	サーバは新しいエントリを今すぐ取得し、後でお試しください。
+Слишком много изменений подряд, подожди минуту.	Too many changes in a row, wait a minute.	行内の変更が多すぎると、1分待ちます。
+В описании есть невидимые символы, убери их.	The description has invisible characters, remove them.	説明には見えない文字があり、それらを削除します。
+Такое название занято бейджем KyoTok, выбери другое.	That name belongs to a KyoTok badge, pick another.	その名前は、KyoTokバッジに属し、別のものを選ぶ。
+Сохраняю картинку стикера	Saving the sticker's picture	ステッカーの写真を節約する
+Скопировать	Copy	コピー
+Этот аккаунт привязан к KyoTok на другом устройстве или в другой установке. Попроси перепривязку (её подтверждают админы KyoTok) или введи код с того устройства: там Мои бейджи → «Код для другого устройства».	This account is linked to KyoTok on another device or another install. Ask for a relink (KyoTok admins approve it) or enter the code from that device: there, My badges → «Code for another device».	このアカウントは、別のデバイスまたは別のインストールでKyoTokにリンクされています。 再リンク(KyoTok管理者はそれを承認)を依頼するか、そのデバイスからコードを入力する:そこに、マイバッジ→«別のデバイスのためのコード»。
+Как появление, наоборот	Like typing, backwards	型付けのような、後方
+Рассыпается в пыль	Turns to dust	塵への回転
+Удаление	Deleting	削除する
+Удаление текста	Deleting text	テキストの削除
+Толстая каретка	Thick caret	厚手のケア
+широкая, плавно перетекает при наборе и мягко мигает	wide, flows smoothly as you type and blinks softly	広く、タイプとして滑らかに流れ、柔らかに点滅します
+Новые вкладки сверху	New top tabs	新しいトップタブ
+вкладки ленты на капсуле с бегущей подсветкой	feed tabs on a capsule with a sliding highlight	スライドハイライトでカプセルにタブをフィード
+Аккаунт на другом устройстве	Account on another device	別のデバイス上のアカウント
+Попросить перепривязку	Ask for a relink	再リンクを求める
+Запрос отправлен	Request sent	送信されたリクエスト
+плашки, кнопки-капсулы, сторона аватарки	plates, capsule buttons, avatar side	プレート、カプセルボタン、アバター側
+Аватарка	Avatar	アバター
+Сторона аватарки	Avatar side	アバター側
+Слева	Left	ふりがな
+Справа	Right	右から
+Переливание ников	Shimmering nicknames	ニックネームを埋め込む
+по градиентным никам медленно проходит блик	a soft gleam slowly crosses gradient nicknames	柔らかいグラムはゆっくりと勾配のニックネームを渡します
+Частицы у бейджей	Badge particles	バッジの粒子
+значки бейджей тихо всплывают над ником	badge icons gently float up over the nickname	Badge アイコンは、ニックネームの上に静かに浮かび上がっています
+Стопка	Stack	スタック
+Куб	Cube	キューブ
+Видео сменяют друг друга как обычно	Videos follow one another as usual	ビデオは、通常どおりに別のものに従う
+Следующее видео ложится сверху, прошлое уходит вглубь	The next video slides on top, the last one sinks back	一番上の次のビデオスライド、最後の1は後ろに沈む
+Видео поворачиваются гранями куба	Videos turn like the faces of a cube	ビデオはキューブの顔のように回します
+Полистай пальцем, чтобы посмотреть	Swipe with your finger to try it	指でスワイプして試してみる
+Счётчики и описание профиля на плашках в тонах акцента, кнопки «Изменить» и «Поделиться» капсулами, аватарку можно поставить слева или справа. Применяется сразу.	Profile counters and bio on accent-tinted plates, «Edit» and «Share» as capsules, the avatar on the left or the right. Applies at once.	プロファイルカウンターとアクセントのプレート上のバイオ, «編集»と«共有»カプセルとして, 左または右上のアバター. 一度に適用.
+Чат	Chat	チャット
+Название папки	Folder name	フォルダ名
+Чатов в папке: %lu	Chats in the folder: %lu	フォルダ内のチャット:%lu
+Состав папки	Folder members	フォルダメンバー
+Удалить папку «%@»?	Delete the folder «%@»?	フォルダ«%@»を削除しますか?
+Чаты останутся на месте	The chats stay where they are	チャットは、彼らがどこにいるか滞在します
+Открой «Входящие» и пролистай чаты, они появятся здесь.	Open the Inbox and scroll through your chats, they will show up here.	Inbox を開き、チャットをスクロールして、ここで表示します。
+Один раз включи расширение KyoTok: Настройки → Приложения → Safari → Расширения → KyoTok → включить, и для tiktok.com выбери «Разрешить». После этого ссылки TikTok, открытые в Safari, сразу переходят в KyoTok. Из Telegram и других приложений со своим браузером открывай ссылку в Safari: в их браузерах расширения Safari не работают. Включить расширение iOS позволяет только тебе самому.	Switch the KyoTok extension on once: Settings → Apps → Safari → Extensions → KyoTok → on, and choose «Allow» for tiktok.com. From then on TikTok links opened in Safari go straight to KyoTok. From Telegram and other apps with their own browser, open the link in Safari: Safari extensions do not run in their browsers. Only you can switch an extension on, iOS does not let an app do it.	一度にKyoTok拡張子を切り替えます: 設定 → アプリ → サファリ → エクステンション → KyoTok → オン, 選択します。 «Allow» tiktok.com. それからTikTokリンクでSafariで開くKyoTokに直進します. Telegramや他のアプリから、自分のブラウザでリンクを開きます: Safariの拡張機能は、自分のブラウザで実行されません. あなただけに切り替えることができます, iOSは、アプリがそれを行うことはありません.
+TikTok перестал отвечать. Удалено: %lu. Подожди немного и запусти ещё раз.	TikTok stopped answering. Deleted: %lu. Wait a little and run it again.	TikTokは答えを停止しました。 削除:%lu。 少し待って、もう一度実行してください。
+Рекомендовано	Recommended	おすすめ商品
+Точное время сообщений	Exact message time	正確なメッセージ時間
+под каждым сообщением в чате время до секунды	the time to the second under every message in a chat	チャット内のすべてのメッセージの下にある秒までの時間
+непрочитанные чаты (%lu)	unread chats (%lu)	未読チャット (%lu)
+Не рекомендовано	Not recommended	お勧めしない
+Не рекомендуемый	Not recommended	お勧めしない
+Администрация KyoTok отметила этот аккаунт как плохой.	The KyoTok team has marked this account as a bad one.	KyoTokチームは、このアカウントを悪いアカウントにマークしました。
+Снять «Не рекомендовано»	Remove «Not recommended»	削除«お勧めしない»
+Не рекомендовать	Mark as not recommended	推奨しないマーク
+Причина «не рекомендовано»	Reason for «not recommended»	«お勧めしない»のための理由
+например: спамит, обманывает	e.g. spams, deceives people	例えば、スパム、人々を欺く
+Выдан: 	Given: 	与えられた:
+Вместе с ним — рамка «Ангельское свечение».	It comes with the «Angel glow» frame.	それは«天使の輝き»フレームが付属しています。
+Кастомный бейдж KyoTok.	A custom KyoTok badge.	カスタムKyoTokバッジ。
+Идёт вместе с бейджем Саппортера.	Comes with the Supporter badge.	サポーターバッジ付きです。
+Тёплое сияние и золотые лучи вокруг аватарки. Повторяют её форму и вращаются вместе с ней.	A warm glow and golden rays around the avatar. They follow its shape and turn with it.	アバターの周りの暖かい輝きと黄金色の光。彼らはその形状に従い、それをオンにします。
+Мои	Mine	鉱山鉱山
+Получить	Get	入手方法
+✓ уже есть · 	✓ you have it · 	✓ あなたはそれを持っています ·
+Только у создателя KyoTok.	Only the creator of KyoTok has it.	KyoTok のクリエイターのみが持っている。
+Выдаётся разработчикам KyoTok.	Given to KyoTok's developers.	KyoTok の開発者に選ばれる理由
+За поддержку проекта. Вместе с ним рамка «Ангельское свечение».	For supporting the project. The «Angel glow» frame comes with it.	プロジェクトの支援のため。«Angel glow»フレームはそれが付属しています。
+Тем, кто с KyoTok с самых первых версий.	For those with KyoTok since its very first versions.	初期からKyoTokを使ってきたユーザーに贈られます。
+Найди баг и пришли его через «Отчёт для разработчика».	Find a bug and send it with «Report for the developer».	バグを見つけて、開発者の「レポート」で送信してください。
+Модераторам телеграм-канала и чата KyoTok.	For the moderators of KyoTok's Telegram channel and chat.	KyoTokのTelegramチャンネルとチャットのモデレータ用。
+За помощь в разработке мода.	For helping to develop the mod.	mod を開発するのを支援します。
+Предложи идею: если её сделают в KyoTok, бейдж твой.	Suggest an idea: if it is made in KyoTok, the badge is yours.	アイデアを提案する: KyoTok で作られている場合、バッジはあなたのものです。
+Расскажи о KyoTok: видео, реклама, посты про мод.	Tell people about KyoTok: videos, ads, posts about the mod.	KyoTok:ビデオ、広告、MODに関する投稿について人々に伝えてください。
+Папок может быть не больше 12	There can be no more than 12 folders	12 フォルダー以上がない場合
+Папка создана: 	Folder created: 	フォルダー作成:
+Добавить в папку	Add to folder	フォルダに追加
+Добавлено в папку «	Added to the folder «	フォルダに追加«
+Убрано из папки «	Removed from the folder «	フォルダから削除された«
+Папка	Folder	フォルダ
+Просмотры	Views	プロフィール
+Лайки	Likes	いいね!
+Поделились	Shares	株式について
+Сохранили	Saves	保存する
+Репосты	Reposts	リポスト
+Вовлечённость	Engagement	エンゲージメント
+Опубликовано	Posted	投稿ナビゲーション
+Статистика видео	Video stats	ビデオ統計
+кнопка рядом с «Поделиться»: просмотры, лайки, вовлечённость	a button beside «Share»: views, likes, engagement	«共有» の横にあるボタン: ビュー, 好き, エンゲージメント
+смехуятинка🤝🤣🥶	смехуятинка🤝🤣🥶	смехуятинка🤝🤣🥶
+Цвет акцента на все фоны	Accent colour on all backgrounds	すべての背景にアクセントカラー
+фоны, плашки, кнопки и чипы TikTok в тонах акцента	TikTok backgrounds, plates, buttons and chips in accent tones	TikTokの背景、プレート、ボタン、アクセントのトーンのチップ
+Администрация KyoTok отметила этот аккаунт как плохой. Причина: «%@».	The KyoTok team has marked this account as a bad one. Reason: «%@».	KyoTokチームは、このアカウントを悪いアカウントにマークしました。 理由:«%@»。
+Качество видео	Video quality	ビデオ品質
+Разрешение	Resolution	ソリューション
+Частота кадров	Frame rate	フレーム率
+Битрейт	Bitrate	ビットレート
+Максимальное	Highest	最上位
+Как в видео	As in the video	映像のように
+60 кадров, если есть	60 fps when there is one	1つがあるとき60のfps
+30 кадров	30 fps	30 fpsの
+Максимальный	Highest	最上位
+Экономный	Economy	経済産業
+Лайк в цвет акцента	Like in the accent colour	アクセントカラーのように
+кнопка лайка и его анимации в тонах акцента	the like button and its animations in accent tones	アクセントのトーンでボタンやアニメーションのように
+Тебе выдали бейдж «%@»	You got the «%@» badge	あなたは«%@»バッジを得ました
+Тебе дали «Рекомендовано»	You got «Recommended»	「おすすめ」を手に入れました
+Тебе поставили «Не рекомендовано»	You got «Not recommended»	あなたは«お勧めしません»を手に入れました
+Причина: %@	Reason: %@	理由: %@
+Редко, раз в 15–40 мин	Rarely, every 15–40 min	レアリー、15～40分毎
+Иногда, раз в 4–12 мин	Sometimes, every 4–12 min	時々、毎回4〜12分
+Часто, раз в 1–2 мин	Often, every 1–2 min	多くの場合、1〜2分ごとに
+Как часто	How often	どのくらいの頻度で
+Показать сейчас	Show now	今すぐ見る
+предпросмотр: так он и выскочит	preview: this is how it jumps out	プレビュー: これは、それが飛び出す方法です
+Свой звук	Own sound	独自のサウンド
+картинка и звук по умолчанию	the default picture and sound	デフォルトの画像と音
+раз в пару минут посреди экрана «экстренное обновление», крестик через 5 секунд	every couple of minutes an «emergency update» in the middle of the screen, its cross works after 5 seconds	分毎のカップルは、画面の中央に«緊急アップデート»、その十字は5秒後に動作します
+предпросмотр: так она и выскочит	preview: this is how it jumps out	プレビュー: これは、それが飛び出す方法です
+TikTok не отвечает	TikTok isn't responding	TikTok は応答しません
+Подождать, пока приложение очнётся, или закрыть его?	Wait for the app to wake up, or close it?	アプリがウェイクアップするのを待って、または閉じる?
+Подождать	Wait	ウェイト
+Исправить	Fix it	修正する
+Новая папка чатов	New chat folder	新しいチャットフォルダ
+чипом рядом с фильтрами «Входящих»	as a chip beside the Inbox filters	Inbox フィルターの横の破片として
+чипом во «Входящих», чаты в неё добавляются долгим нажатием	a chip in the Inbox; chats go in with a long press	Inboxのチップ。 チャットは長いプレスで行きます
+В Kyo Patcher входят через аккаунт TikTok, открытый в KyoTok.	You sign in to Kyo Patcher with the TikTok account open in KyoTok.	KyoTokで使っているTikTokアカウントでKyo Patcherにログインします。
+Войти	Sign in	サインイン
+Войти в Kyo Patcher как @%@?	Sign in to Kyo Patcher as @%@?	@%@としてKyo Patcherにサインインしますか?
+Изменить	Edit	編集する
+Кнопка Telegram в профиле	Telegram button on profile	プロフィールの電報ボタン
+Код входа устарел. Начни вход в Kyo Patcher заново.	The sign-in code expired. Start signing in to Kyo Patcher again.	署名コードが期限切れになりました。 署名を京パッチャーに再び開始します。
+Не получилось войти	Couldn't sign in	サインインできません
+Патчер получит твой @юзернейм, ник и аватарку. Пароль и вход TikTok остаются в TikTok.	The patcher gets your @username, nickname and avatar. Your TikTok password and login stay in TikTok.	patcher は @username、ニックネーム、アバター を取得します。TikTok のパスワードとログインは、TikTok にとどまります。
+Поделиться	Share	シェアする
+Профиль не прочитался. Открой свой профиль в TikTok и попробуй снова.	Couldn't read the profile. Open your TikTok profile and try again.	プロフィールを読んでいない。TikTokプロファイルを開き、もう一度試してください。
+Сервер не ответил. Проверь интернет и попробуй снова.	The server didn't answer. Check your internet and try again.	サーバが応答しませんでした。インターネットをチェックしてもう一度お試しください。
+Сначала войди в TikTok	Sign in to TikTok first	最初にTikTokに署名して下さい
+Сначала войди в TikTok.	Sign in to TikTok first.	TikTokに最初に署名して下さい。
+Этот код входа уже использован. Начни вход в Kyo Patcher заново.	This sign-in code was already used. Start signing in to Kyo Patcher again.	このサイン入りコードは既に使われていました。また、京パッチャーにサインインし始めます。
+Смифно	Fun	ふるまい
+Движение	Motion	アクション
+Рамка аватара KyoTok. Её видят все, у кого стоит мод.	A KyoTok avatar frame. Everyone with the mod sees it.	KyoTokアバターフレーム。モッドのみんなが見る。
+Макс.	Max	マックス
+Назад	Back	戻る
+Цвет	Colour	色: 色:
+Съешь же ещё этих мягких французских булок	The quick brown fox jumps over the lazy dog	急な茶色のフォックスは、怠惰な犬の上にジャンプします
+Подписаться	Follow	フォロー
+Для вас	For You	あなたのために
+Введите название	Enter a name	お名前を入力してください
+Создать	Create	作成する
+Добавить чаты	Add chats	チャットの追加
+из тех, что уже видны во «Входящих»	from those already shown in the Inbox	既に表示されているものから、受信トレイ
+В папке нет чатов. Удерживайте диалог в списке и выберите «Добавить в папку».	There are no chats in the folder. Hold a chat in the list and choose «Add to folder».	フォルダにチャットはありません。リストにチャットを保ち、«フォルダに追加»を選択します。
+Градиент бейджа создателя	Creator badge gradient	クリエイターバッジグラデーション
+два своих цвета, видят все	two colours of your own, everyone sees them	自分だけの2色、誰もが見ている
+Облачко, ник и частицы бейджа создателя в двух твоих цветах. Видят все.	The creator badge cloud, nickname and particles in your two colours. Everyone sees it.	2色のクリエイターバッジクラウド、ニックネーム、パーティクル。誰もが見ている。
+Выбрать два цвета	Pick two colours	2色のカラーを選ぶ
+Как было	As it was	とはいえ
+\n==== прошлые вылеты ====\n	\n==== previous crashes ====\n	\n=====以前のクラッシュ======\n
+Подписки	Following	フォロー
+21 час	21h	21hの
+Как выглядит лента	How the feed looks	フィードがどのように見えるか
+Как выглядит аватарка	How the avatar looks	アバターがどのように見えるか
+Настройки KyoTok	KyoTok settings	KyoTokの設定
+Профиль	Profile	プロフィール
+Лента и видео	Feed and videos	フィードと動画
+Чаты	Chats	チャット
+Вид профиля	Profile look	プロフィールの一見
+Telegram	Telegram	テレグラム
+акцент, таббар, шрифт, движение	accent, tab bar, font, motion	アクセント、タブバー、フォント、モーション
+вид профиля, аватар, репосты	profile look, avatar, reposts	プロフィールルック、アバター、リポスト
+загрузки, лента, обложки, регион	downloads, feed, covers, region	ダウンロード, フィード, カバー, 地域
+входящие, папки, комментарии	inbox, folders, comments	inbox, フォルダ, コメント
+Режим производительности	Performance mode	性能モード
+выключает тяжёлые эффекты, лёгкие анимации остаются	turns off heavy effects, light animations stay	重篤な効果を消す、光のアニメーションの滞在
+Не получилось получить код, проверь интернет и попробуй ещё раз.	Couldn't get a code, check your connection and try again.	コードを取得できませんでした。接続を確認してもう一度お試しください。
+Сначала возьми код.	Get a code first.	コードを最初に取得します。
+Код устарел, возьми новый.	The code has expired, get a new one.	コードの有効期限が切れ、新しいコードを取得します。
+Слишком много проверок этого кода, возьми новый.	Too many checks of this code, get a new one.	このコードのチェックが多すぎると、新しいコードが取得されます。
+Сервер сейчас занят, попробуй через минуту.	The server is busy, try again in a minute.	サーバが忙しくて、もう一度お試しください。
+TikTok не ответил серверу, попробуй ещё раз.	TikTok didn't answer the server, try again.	TikTok はサーバーに応答しませんでした。
+Аккаунт подтверждён	Account verified	認証されたアカウント
+комментарий с кодом удалён	the comment with the code was deleted	コードのコメントは削除されました
+Чтобы менять цвет ника, бейджи и градиенты, серверу нужно убедиться, что аккаунт твой: ID аккаунта видят все, а комментарий от твоего имени можешь написать только ты.\n\nНапиши под видео @%@ комментарий с этим кодом:\n\n%@\n\nМод сам заметит его, проверит и удалит. Код действует 30 минут.	To change your nickname colour, badges and gradients, the server has to make sure the account is yours: everyone can see an account's ID, but only you can comment under your name.\n\nComment this code under @%@'s video:\n\n%@\n\nThe mod notices the comment, checks it and deletes it. The code is valid for 30 minutes.	ニックネームの色やバッジを変更するには、アカウントの所有確認が必要です。\n\n@%@の動画に、次のコードをコメントしてください：\n\n%@\n\nKyoTokが確認後にコメントを削除します。コードは30分間有効です。
+Подтверди аккаунт	Verify your account	アカウントの確認
+Скопировать код и открыть видео	Copy the code and open the video	コードをコピーしてビデオを開きます
+Проверить	Check	インフォメーション
+Новый код	New code	新しいコード
+Теперь можно менять цвет ника, бейджи и градиенты. Комментарий с кодом удалён.	Now you can change your nickname colour, badges and gradients. The comment with the code was deleted.	これで、ニックネームの色、バッジ、グラデーションを変更できます。コードのコメントは削除されました。
+Комментария с кодом пока нет. Если ты только что его написал, подожди несколько секунд и проверь снова. Комментарий должен быть открытым, от этого аккаунта.	There's no comment with the code yet. If you've just posted it, wait a few seconds and check again. The comment must be public and from this account.	まだコードにコメントはありません。投稿したばかりの場合は、数秒待ってもう一度確認します。コメントは公開され、このアカウントからでなければなりません。
+Пока не видно	Not there yet	未就学中
+Назад к коду	Back to the code	コードに戻る
+Сначала подтверди аккаунт.	Verify your account first.	まずはアカウントを検証してください。
+Сегодня мод уже отправил пять комментариев с кодом. Чтобы TikTok не принял это за спам, попробуй завтра или напиши код вручную.	The mod has already posted five comments with a code today. So that TikTok doesn't take it for spam, try tomorrow or write the code yourself.	mod は、今日のコードで5つのコメントを既に投稿しています。そのため、TikTok はスパムのためにそれを取らないので、明日に試したり、コードを自分で書きます。
+Комментарий с кодом уже отправлялся меньше минуты назад. Подожди немного.	A comment with the code was posted less than a minute ago. Wait a little.	コードのコメントは1分前に投稿されたものの、少し待っていた。
+В этой версии TikTok мод не умеет отправлять комментарии сам. Напиши код вручную.	In this TikTok version the mod can't post comments by itself. Write the code yourself.	このTikTokバージョンでは、modはコメントを自身で投稿することはできません。 自分でコードを書く。
+TikTok не принял комментарий.	TikTok didn't accept the comment.	TikTok はコメントを受け付けていませんでした。
+TikTok не дал отправить комментарий. Попробуй позже или напиши код вручную.	TikTok didn't let the comment through. Try later or write the code yourself.	TikTok はコメントを使わなかった。後で試したり、自分でコードを書く。
+Подтверждение аккаунта	Account verification	口座認証
+KyoTok оставит короткий комментарий с кодом под видео для проверки и удалит его после подтверждения аккаунта.	KyoTok posts a short verification comment and deletes it after the account is verified.	KyoTokは、アカウントが確認された後、短い検証コメントを投稿し、削除します。
+Код от сервера	Code from the server	サーバからのコード
+Комментарий от твоего аккаунта	Comment from your account	アカウントからのコメント
+Сервер видит комментарий	The server sees the comment	サーバはコメントを参照
+Комментарий удалён	Comment deleted	コメント削除
+Подтвердить	Verify	検証
+Вручную	Manually	マニュアル
+Теперь можно менять цвет ника, бейджи и градиенты.	Now you can change your nickname colour, badges and gradients.	ニックネームの色、バッジ、グラデーションを変更できます。
+Повторить	Try again	もう一度お試しください。
+под одним из видео для проверки	under a verification video	検証ビデオの下
+ждём, пока комментарий появится у TikTok	waiting for the comment to appear on TikTok	TikTok に表示されるコメントを待っている
+проверка %d из 10	check %d of 10	%d 10 のチェック
+Сервер пока не видит комментарий. Если TikTok скрыл его, напиши код вручную.	The server can't see the comment yet. If TikTok hid it, write the code yourself.	サーバはコメントはまだ表示できません。TikTok がそれを隠すと、コードを自分で書きます。
+Код скопирован	Code copied	コピーしたコード
+вставь его в комментарий, мод сам всё проверит	paste it into a comment, the mod checks the rest	それをコメントに貼り付け、mod は残りの部分をチェックします
+Убрать пароль с чата	Remove the chat's password	チャットのパスワードを削除します。
+Пароль на чат	Password for this chat	このチャットのパスワード
+Подтвердить лайк	Confirm like	確認して下さい
+Поставить или убрать лайк на этом видео?	Like or unlike this video?	この動画を好きですか?
+Да	Yes	はい はい
+Подтвердить подписку	Confirm follow	確認して下さいフォローして下さい
+Подписаться на этого автора?	Follow this creator?	このクリエイターをフォローしてください。
+KyoTok • Haimyia семпай на месте	KyoTok • Haimyia Senpai is here	KyoTok • ハイミリアセンパイはこちら
+Главный герой: Haimyia семпай · все модули активны	Main hero: Haimyia Senpai · all modules active	メインヒーロー:ハイミリア・センパイ・全モジュールのアクティブ
+Не зацикливать видео	Do not loop videos	動画をループしない
+ролик не повторяется сам после окончания	video stops instead of looping automatically	自動的にループするのではなくビデオが止まります
+Без Pull-to-Refresh	Disable Pull-to-Refresh	無効なプル・ツー・レッシュ
+случайный свайп вверх не обновляет ленту	accidental swipe down will not refresh the feed	誤ったスワイプダウンはフィードをリフレッシュしません
+Пропуск Sensitive	Bypass Sensitive	バイパスの敏感
+скрывает предупреждения о чувствительном контенте	hides sensitive content warnings	機密コンテンツ警告を隠す
+Подтверждать лайк	Confirm like	確認して下さい
+спрашивает перед постановкой или снятием лайка	asks before liking or unliking a video	ビデオを好み、または取り除く前に尋ねて下さい
+Подтверждать подписку	Confirm follow	確認して下さいフォローして下さい
+защита от случайной подписки на автора	prevents accidental follows	事故を防止する
+Режим KyoTok (Haimyia семпай)	KyoTok Mode (Haimyia Senpai)	KyoTokモード(ハイミヤセンパイ)
+фирменное приветствие KyoTok с гг Haimyia семпай	KyoTok welcome banner with hero Haimyia Senpai	KyoTok 英雄ハイミアセンパイと歓迎バナー
+Сакура (KyoTok)	Sakura (KyoTok)	さくら (KyoTok)
+Фильтр длительности	Duration filter	期間フィルター
+пропускает слишком короткие или длинные видео	skips videos that are too short or too long	短すぎるか長すぎる動画をスキップする
+Длительность	Duration	開催期間
+Минимум (сек)	Minimum (sec)	最小(秒)
+Максимум (сек)	Maximum (sec)	最大(秒)
+Минимальная длительность	Minimum duration	最小限の持続期間
+Максимальная длительность	Maximum duration	最大持続時間
+Перевод комментариев	Translate comments	コメントを翻訳する
+двойной тап по комментарию переводит текст	double-tap a comment to translate it	それを翻訳するためのコメントをダブルタップ
+Перевод комментария	Comment translation	コメントの翻訳
+Копировать	Copy	コピー
+Лаванда OLED	Lavender OLED	ラベンダーOLED
+Привязка аккаунта и импорт подарков	Link your account and import gifts	アカウントをリンクし、ギフトをインポート
+Discord и ссылки в профиле	Discord and profile links	Discordとプロファイルのリンク
+Telegram уже привязан или аккаунт изменился	Telegram is already linked or the account changed	テレグラムは既にリンクされているか、アカウントが変更されたか
+Telegram отвязан	Telegram unlinked	Telegramの連携を解除しました
+Подарки обновлены	Gifts refreshed	ギフトを更新しました
+Telegram привязан	Telegram linked	Telegramと連携済み
+Обновить подарки	Refresh gifts	ギフトを更新
+Отвязать Telegram	Unlink Telegram	Telegramの連携を解除
+Подарки исчезнут из профиля	Gifts will disappear from the profile	プロフィールからギフトが消えます
+Нажми, чтобы удалить	Tap to remove	タップして削除
+Ссылки обновлены	Links updated	新着情報
+Используйте привязку Telegram или другую ссылку	Link Telegram or use a different URL	テレグラムをリンクするか、別のURLを使用する
+видят все; Telegram привязывается в настройках профиля	Public. Link Telegram in profile settings	パブリック。 プロフィール設定で Telegram をリンク
+крутятся аватарка, рамка и кольцо истории	Avatar, frame and story ring rotate together	アバター、フレーム、ストーリーリングが一緒に回転
+Рамки выдаются через Telegram-бота	Frames are granted by the Telegram bot	フレームは、Telegramボットによって付与されます
+Знак Гиасса	Geass Sigil	ゲラス・シギル
+Лавровый венок	Laurel Wreath	ローレル・リース
+Изумрудная орбита	Emerald Orbit	エメラルド軌道
+Зелёное стекло	Green Glass	緑ガラス
+Выдаёт владелец.	Granted by the owner.	所有者が付与する。
+Шуточный, выдаёт владелец.	A joke badge granted by the owner.	オーナーが認めたジョークバッジ。
+Шрифты KyoTok	KyoTok fonts	KyoTokフォント
+В сборке нет встроенных шрифтов	No bundled fonts in this build	このビルドでバンドルされたフォントはありません
+Шрифт не загрузился	Could not load the font	フォントをロードできませんでした
+версия %@ · сборка %d · C.C. Edition	version %@ · build %d · C.C. Edition	バージョン%@・ビルド%d・C.C.版
+редкие значки и дропы из @kyoprod_ofc	Rare badges and drops from @kyoprod_ofc	@kyoprod_ofc からのバッジやドロップ
+Введите код из канала @kyoprod_ofc	Enter the code from @kyoprod_ofc	@kyoprod_ofc からコードを入力してください
+открыть видео друга по коду	open a friend’s video with a code	友人の動画をコードで開く
+Гардероб	Wardrobe	ワードローブ
+Рамки гардероба	Wardrobe frames	ワードローブフレーム
+Кино	Cinema	映画館
+Мой пресет	My preset	私のプリセット
+Запомнить текущие настройки	Save current settings	現在の設定を保存
+Пресеты ленты	Feed presets	フィードプリセット
+Свет, движение и автопрокрутка	Lighting, motion and auto-scroll	照明、動きおよび自動スクロール
+Пресет сохранён	Preset saved	プリセット保存
+Сначала сохрани свой пресет	Save your preset first	プリセットを最初に保存する
+Экономный, Кино и свой пресет	Battery saver, Cinema and your preset	バッテリーセーバー、シネマ、プリセット
+Компактный режим	Compact mode	コンパクトモード
+меньше отступов в меню	tighter menu spacing	より堅いメニュー間隔
+Меньше движения	Reduce motion	動きを減らす
+спокойные переходы и декор	quieter transitions and effects	静的な移行と効果
+Предпросмотр отчёта	Preview report	プレビューレポート
+Приложить снимок	Attach screenshot	スクリーンショットを添付
+Отчёт со снимком	Report + image	レポート+画像
+Новое видео в Watch Party	New Watch Party video	新しいウォッチパーティービデオ
+Комната закрыта	The room is closed	客室は休館日です。
+Показать это видео комнате	Share this video with the room	この動画を部屋でシェアする
+Копировать код комнаты	Copy room code	コピールームコード
+Выйти из комнаты	Leave room	宿泊約款
+Присоединиться по коду	Join with a code	コードを結合する
+Видео обновлено	Video updated	更新されたビデオ
+Не удалось обновить комнату	Couldn't update the room	部屋を更新できませんでした
+Вы в комнате	You joined the room	お部屋に加わった
+Образ	Look	おすすめ
+Образы	Looks	おすすめ記事
+Перезаписать образ	Replace look	見直しを取り替えて下さい
+Совместимость	Compatibility	互換性
+Класс найден	Class available	利用できるクラス
+Класс отсутствует	Class unavailable	未就学児クラス
+Отчёт по релизу	Release report	リリースレポート
+В Hub уйдут версия, экран и описанные тобой шаги.	Hub will receive the version, screen and your steps.	Hub は、バージョン、画面、および手順を受け取ります。
+Экран или функция	Screen or feature	スクリーンか特徴
+Шаги и результат	Steps and result	手順と結果
+Отправить в KyoTok	Send to KyoTok	KyoTok への送信
+Заполни экран и шаги	Enter the screen and steps	画面と手順を入力します。
+Отчёт принят	Report received	レポート受領
+Отчёт не отправлен	Report could not be sent	レポートは送信できません
+Позиция ведущего	Host position	ホスト位置
+В очереди:	In queue:	キューで:
+Добавить в очередь	Add to queue	キューに追加
+Дальше по очереди	Play next	次回のプレイ
+Скопировать код передачи	Copy handoff code	ハンドオフコードのコピー
+Догнать ведущего	Catch up to host	ホストまでのキャッチ
+Принять управление	Take over as host	ホストとして
+Очередь видео	Video queue	ビデオキュー
+Очередь пуста	Queue is empty	キューは空です
+Введите код комнаты или код передачи от ведущего	Enter a room or host handoff code	ルームまたはホストのハンドオフコードを入力してください
+Код передачи скопирован	Handoff code copied	ハンドオフコードのコピー
+Код комнаты скопирован	Room code copied	コピーされた部屋のコード
+У тебя %@ · открыть каталог IPA	You have %@ · open the IPA catalog	現在のバージョン %@ ・ IPA一覧を開く
+Компактный OLED	Compact OLED	コンパクトOLED
+плотнее строки меню	tighter menu rows	メニューの行を締める
+Звуки интерфейса	Interface sounds	インターフェイスの音
+Подложка под описанием	Caption backdrop	キャプションバックドロップ
+Лавандовый неон	Lavender Neon	ラベンダーネオン
+Минимал	Minimal	最小限
+звуки интерфейса, подложка под описанием, стиль иконок справа	interface sounds, caption backdrop and action icons	インターフェイスの音、キャプションのバックドロップおよび行為のアイコン
+мягкие звуки при лайках и нажатиях	gentle sounds for likes and taps	優しい音を好みにタップ
+читаемый тёмный остров за текстом видео	a dark backdrop for readable captions	読みやすいキャプションのためのダークバックドロップ
+Принудительно 120 Гц	Force 120 Hz	力 120のHz
+ProMotion · 120 Гц	ProMotion · 120 Hz	プロモーション・120Hz
+\043спойлер #хоррор	#spoiler #horror	#spoiler #horror さん
++ Добавить Discord	+ Add Discord	+ 追加Discord
++ Добавить свою ссылку	+ Add custom link	+ カスタムリンクを追加する
+1. Что ты делал(а)?\n2. Что ожидалось?\n3. Что произошло?	1. What did you do?\n2. What did you expect?\n3. What happened?	1. 何をしたの?\n2. 何を期待したの?\n3. 何が起こった?
+Автоскролл	Auto-scroll	自動スクロールロール
+Активировать	Redeem	レディーム
+Бэкап не найден	Backup not found	バックアップが見つかりませんでした
+Облачная копия повреждена	Cloud backup is damaged	クラウドバックアップが破損している
+Не удалось загрузить облачную копию	Could not load the cloud backup	クラウドバックアップをロードできませんでした
+[скрыто]	[redacted]	[赤字]
+Бэкап сохранён в облако	Backup saved to the cloud	クラウドに保存されたバックアップ
+В Telegram-бот	Send to Telegram bot	Telegramボットに送信する
+Ввести промокод	Redeem promo code	Redeemのプロモーションコード
+Войдите в аккаунт TikTok	Sign in to TikTok	TikTokにログインしてください
+Восстановить из облака	Restore from cloud	クラウドから復元
+Восстановлено %lu настроек	Settings restored: %lu	リストア:%lu
+Вращение аватарок	Avatar rotation	アバターの回転
+Выдан значок %@	Badge awarded: %@	バッジが授与される: %@
+Код комнаты	Room code	ルームコード
+Код недействителен	Invalid code	無効なコード
+Комната не найдена	Room not found	見つからない部屋
+Кэш очищен	Cache cleared	キャッシュクリア
+Лепестки сакуры при лайке	Sakura petals on likes	桜の花びらが好きなら
+Написать в общий чат…	Write to the public chat…	パブリックチャットに書き込む...
+Облачный бэкап	Cloud backup	クラウドバックアップ
+Общий чат KyoTok	KyoTok public chat	KyoTok 公開チャット
+Открыть видео	Open video	ビデオを開く
+Отправка в Telegram…	Sending to Telegram…	テレグラムに送信...
+Отправлено в Telegram-бот	Sent to the Telegram bot	電報ボットに送信
+Очистить кэш	Clear cache	キャッシュをクリアする
+Очищать ссылки	Clean links	クリーンリンク
+Подарки из Telegram	Telegram gifts	テレグラムの贈り物
+Подсветка видео	Video glow	ビデオ白
+Подтвердить репост	Confirm repost	再投稿の確認
+Подтверждать репост	Confirm before reposting	再投稿前の確認
+Привяжите Telegram в боте	Link Telegram through the bot	ボットを介してテレグラムをリンク
+Применить	Apply	申し込み
+Промокод	Promo code	プロモーションコード
+Пропустить	Skip	ツイート
+Репост	Repost	リポスト
+Своя ссылка	Custom link	カスタムリンク
+Сделать репост этого видео?	Repost this video?	この動画を投稿しますか?
+Создать комнату	Create room	ルームの作成
+Сохранить в облако	Save to cloud	クラウドへの保存
+Соцсети в профиле	Profile social links	プロフィールのSNSリンク
+Ничего не найдено	No results found	結果が見つかりません
+Соцсети и подарки	Social links and gifts	ソーシャルリンクとギフト
+Стоп-слова в ленте	Blocked words in the feed	フィード内の単語をブロック
+Стоп-слова через пробел	Enter blocked words separated by spaces	空白で区切られた単語を入力してください
+Шаги для повторения:	Steps to reproduce:	再現するステップ:
+анимация лепестков при нажатии лайка	animate petals when you like a video	あなたがビデオが好きときにペットをアニメート
+выбирать видео вместе по коду комнаты	pick videos together using a room code	ルームコードで動画をまとめる
+занято ~%.1f МБ (Caches и tmp)	~%.1f MB used (Caches and tmp)	~%.1f MB 用 (キャッシュとtmp)
+сохранить или восстановить по TikTok UID	save or restore using your TikTok UID	TikTok UIDを使用して保存または復元
+спрашивает перед репостом видео	ask before reposting a video	動画を再投稿する前に
+убирает трекинг-хвосты при копировании ссылки	remove tracking parameters when copying a link	リンクをコピーするときに追跡パラメータを削除
+чат всех пользователей мода	chat for everyone using KyoTok	KyoTok を使ってみんなにチャット
+Приглашение или доступ к тестовой группе недействительны	The invite or testing group access is no longer valid	招待またはテストグループアクセスが有効でない
+Загрузка тестовой сборки	Downloading the test build	テストビルドのダウンロード
+Тестовая сборка загружена	Test build downloaded	ダウンロードしたテストビルド
+Установка IPA	IPA installation	IPAインストール
+Запуск TikTok	TikTok launch	TikTok 起動
+Вход через Telegram	Telegram sign-in	テレグラムのサインイン
+Проверка ленты	Feed check	フィードチェック
+Проверки тестовой сборки	Test build checks	テストビルドチェック
+Проверки сохранены	Checks saved	保存チェック
+Скачать тестовую IPA	Download the test IPA	IPAテストをダウンロード
+Ввести приглашение	Enter an invite	招待状を入力してください
+Личный код тестировщика	Personal tester code	パーソナルテスターコード
+Тестовые группы	Testing groups	テストグループ
+Тестовые сборки доступны по личному приглашению	Test builds are available by personal invitation	個人的な招待状でテストビルドが使用可能です
+Анонимная статистика стабильности	Anonymous stability metrics	匿名の安定性メトリック
+Только запуски и вылеты по версиям KyoTok, TikTok и iOS. Без профиля и логов.	Only launches and crashes by KyoTok, TikTok and iOS version. No profile or logs.	KyoTok、TikTok、iOS版で起動してクラッシュするだけです。 プロファイルやログはありません。
+Тестирование KyoTok	KyoTok testing	KyoTokのテスト
+Дата неизвестна	Unknown date	未知の日付
+Подарки обновляются	Updating gifts	贈り物をアップ
+Импорт подарков не завершился	Gift import did not complete	ギフトの輸入は完了しませんでした
+Подарки синхронизированы	Gifts synced	ギフトの同期
+Подарки ещё не импортированы	Gifts haven't been imported yet	ギフトはまだ輸入されていなかった
+Подарков в профиле: %@	Gifts on profile: %@	プロフィールのギフト:%@
+Последняя попытка: %@	Last attempt: %@	最後の試み: %@
+Обновлено: %@	Updated: %@	更新: %@
+Настройки совпадают	Settings match	設定のマッチ
+Дата копии: %@\nИзменится настроек: %lu	Backup date: %@\nSettings to change: %lu	バックアップ日付: %@\nSettings 変更: %lu
+Предпросмотр восстановления	Restore preview	プレビューを復元
+%@ · настроек: %@	%@ · settings: %@	%@・設定:%@
+История облачных копий	Cloud backup history	クラウドバックアップ履歴
+Выбери копию для предпросмотра изменений.	Choose a backup to preview changes.	バックアップを選択して変更をプレビューします。
+Цвет ника вручную выдаёт администратор за донат или заслуги.	An administrator grants nickname colors for donations or contributions.	管理者は、寄付や寄付のためのニックネームの色を付与します。
+Главная	Home	ホーム
+До 20 символов. Пустое поле вернёт исходную подпись.	Up to 20 characters. Leave blank to restore the original label.	20文字まで。空白のままにして、元のラベルを復元します。
+Дом	House	ハウスハウス
+Друзья	Friends	友達
+Интересное	Discover	詳しくはこちら
+Исходная иконка	Original icon	オリジナルアイコン
+Камера	Camera	カメラカメラ
+Компас	Compass	コンパス
+Корзина	Cart	カートに入れる
+Луна	Moon	ムーンムーン
+Люди	People	スタッフ
+Магазин	Shop	ショップ
+Молния	Bolt	ボルト
+Перетащи вкладку для сортировки. Нажми на строку для правок.	Drag to reorder tabs. Tap a row to edit it.	タブを並べ替えるドラッグします。行をタップして編集します。
+Письмо	Envelope	エンベロープ
+Плюс	Plus	プラスプラス
+Подпись вкладки	Tab label	タブラベル
+Проверь подпись	Check the label	ラベルをチェックする
+Редактор нижней панели	Bottom bar editor	ナビゲーションバーの編集
+Сумка	Bag	バックナンバー
+Порядок, подписи, иконки и предпросмотр	Order, labels, icons and preview	注文、ラベル、アイコン、プレビュー
+Закрой TikTok и открой снова, чтобы включить нижнюю панель.	Close and reopen TikTok to enable the bottom bar.	TikTok を閉じて再オープンし、下部バーを有効にします。
+Скрыть данные на снимке	Redact screenshot	Redactスクリーンショット
+Снимок для отчёта	Report screenshot	レポートスクリーンショット
+Закрыть весь снимок	Mask the entire screenshot	スクリーンショット全体をマスクする
+Залить	Mask	マスク
+Размыть	Blur	ブルース
+Проведи по области, чтобы скрыть её. В отчёт попадёт только обработанный снимок.	Drag across an area to hide it. The report uses the edited image.	エリアをドラッグして非表示にします。レポートは編集されたイメージを使用します。
+Приложить	Attach	アタッハ
+Отменить скрытие	Undo redaction	Undo の赤化
+Скрыто областей: %lu	Redacted areas: %lu	再構成面積:%lu
+Редактировать снимок	Edit screenshot	スクリーンショットの編集
+Убрать снимок	Remove screenshot	スクリーンショットを削除
+Не удалось подготовить снимок	Could not prepare the screenshot	スクリーンショットを準備できませんでした
+В Hub уйдут версия, шаги и обработанный снимок.	The Hub will receive the version, steps and edited screenshot.	Hub はバージョン、手順、編集されたスクリーンショットを受け取ります。
+Обмен темами	Theme sharing	テーマ共有
+палитры из каталога и по коду	palettes from the gallery and via code	画廊やコードでパレット
+Код темы	Theme code	テーマコード
+Тема на проверке · %@	Theme in review · %@	レビューのテーマ · %@
+Скопировать код	Copy code	コピーコード
+Не удалось сохранить тему	Could not save the theme	テーマを保存できませんでした
+Название темы	Theme name	テーマ名
+В код попадут только шесть цветов интерфейса.	The code shares six interface colours.	コードは6つのインターフェイス色を分かち合います。
+Моя тема	My theme	私のテーマ
+Получить код	Get code	コードの取得
+Название должно содержать от 2 до 42 символов	Use a name between 2 and 42 characters	2文字と42文字の名を
+Вставь код из каталога или от друга.	Paste a code from the gallery or a friend.	ギャラリーや友人からコードを貼り付ける。
+Открыть тему	Open theme	オープンテーマ
+Неверный код темы	Invalid theme code	無効なテーマコード
+Тема не найдена	Theme not found	テーマが見つかりませんでした
+Не удалось открыть тему	Could not open the theme	テーマを開かなかった
+Применить палитру с акцентом %@?	Apply the palette with accent %@?	アクセント%@でパレットを適用しますか?
+Делись палитрой, не передавая косметику профиля.	Share the palette. Profile cosmetics stay with your account.	パレットをシェアしましょう。あなたのアカウントで化粧品を把握しましょう。
+Ввести код темы	Enter theme code	テーマコードを入力する
+Поделиться палитрой	Share palette	シェアパレット
+Предложить в каталог	Suggest for the gallery	ギャラリーのご提案
+Открыть каталог тем	Open theme gallery	オープンテーマギャラリー
+Добавить скрытие	Add redaction	再アクションを追加
+Отправить краткий отчёт в KyoTok	Send a short report to KyoTok	KyoTok に短い報告を送って下さい
+Переместить выше	Move up	移動する
+Переместить ниже	Move down	移動する
+скриншот и шаги для повторения	Screenshot and steps to reproduce	スクリーンショットとステップを再現
+Детали интерфейса	Interface details	インターフェースの詳細
+Навигация	Navigation	ナビゲーション
+Воспроизведение	Playback	再生
+Сообщество	Community	コミュニティ
+Данные и поддержка	Data and support	データとサポート
+Огоньки	Streaks	ストリーク
+Нижняя панель	Bottom bar	下部ナビゲーション
+Фильтры ленты	Feed filters	フィードのフィルター
+Вкладки ленты	Feed tabs	フィードタブ
+Отображение	Display	表示
+Видимость Telegram	Telegram visibility	Telegramの表示範囲
+Ввод текста	Typing	文字入力
+Эффекты движения	Motion effects	モーション効果
+Косметика	Cosmetics	コスメティック
+Диагностика	Diagnostics	診断
+Резервные копии и файлы	Backups and files	バックアップとファイル
+Чаты и комментарии	Chats and comments	チャットとコメント
+Логи и совместимость	Logs and compatibility	ログと互換性
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.

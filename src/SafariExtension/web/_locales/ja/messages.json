@@ -1,0 +1,20 @@
+{
+  "name": {
+    "message": "KyoTok"
+  },
+  "description": {
+    "message": "対応するTikTokリンクをKyoTokで開くか、Safariで閲覧を続けます。"
+  },
+  "open": {
+    "message": "KyoTokで開く"
+  },
+  "stay": {
+    "message": "Safariで閲覧を続ける"
+  },
+  "autoStatus": {
+    "message": "まもなくKyoTokで開きます"
+  },
+  "manualStatus": {
+    "message": "KyoTokまたはSafariで閲覧を続ける"
+  }
+}

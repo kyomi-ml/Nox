@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
+	<key>NSMotionUsageDescription</key>
+	<string>Nox использует датчик движения, чтобы двигать точки по краям экрана при включённой функции «Против укачивания».</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Nox сохраняет скачанные видео в вашу медиатеку.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+<!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->
+	<string>Nox сохраняет скачанные видео в вашу медиатеку.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Nox распознаёт речь в видео прямо на телефоне, чтобы пропускать рекламу по вашим фразам. Звук никуда не отправляется.</string>
+	<key>UIFileSharingEnabled</key>
+	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+</dict>
+</plist>
+<!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->

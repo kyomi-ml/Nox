@@ -1,0 +1,21 @@
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+name: Nox
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+        with:
+          persist-credentials: false
+      - run: python3 tools/attribution.py
+      - run: python3 src/Core/gen-loc.py --check
+      - run: python3 src/Core/gen-compat.py --check
+      - run: python3 build/test_control_assets.py
+      - run: |
+          cc -std=c11 -Wall -Wextra -Werror -Isrc/Core tools/analysis/test-settings-search.c src/Core/CLDSettingsSearch.c -o "$RUNNER_TEMP/nox-search"
+          "$RUNNER_TEMP/nox-search"
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.

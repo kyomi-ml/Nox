@@ -1,0 +1,20 @@
+{
+  "name": {
+    "message": "KyoTok"
+  },
+  "description": {
+    "message": "Открывает ссылки TikTok в KyoTok и позволяет продолжить просмотр в Safari."
+  },
+  "open": {
+    "message": "Открыть в KyoTok"
+  },
+  "stay": {
+    "message": "Остаться в Safari"
+  },
+  "autoStatus": {
+    "message": "Скоро откроется KyoTok"
+  },
+  "manualStatus": {
+    "message": "Продолжи в KyoTok или Safari"
+  }
+}

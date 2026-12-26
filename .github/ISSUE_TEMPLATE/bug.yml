@@ -1,0 +1,26 @@
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+name: Ошибка в Nox
+description: Описать проблему без личных данных
+title: "[Ошибка] "
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Модель iPhone, iOS, Nox, TikTok и способ установки
+    validations:
+      required: true
+  - type: textarea
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+    id: steps
+    attributes:
+      label: Как повторить ошибку
+      description: Удалите имена и личные данные. О проблемах безопасности сообщайте @stesnyaashka лично.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Что вы ожидали и что увидели
+    validations:
+      required: true
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
