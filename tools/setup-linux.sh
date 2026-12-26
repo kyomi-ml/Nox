@@ -67,8 +67,13 @@ if [ ! -x "$HOME/.local/bin/cyan" ]; then
   pipx inject cyan pillow || exit 1
 fi
 
-echo "== Swift toolchain for the patcher"
-bash "$HOME/Claudetok/patcher/scripts/setup-toolchain.sh" || exit 1
+patcher_setup="$HOME/Claudetok/patcher/scripts/setup-toolchain.sh"
+if [ -f "$patcher_setup" ]; then
+  echo "== Swift toolchain for the patcher"
+  bash "$patcher_setup" || exit 1
+else
+  echo "== Optional patcher not found, skipping Swift setup"
+fi
 
 echo "== versions"
 "$THEOS/toolchain/linux/iphone/bin/clang" --version | head -1

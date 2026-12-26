@@ -9,7 +9,8 @@
   Автор мода · <a href="https://t.me/stesnyaashka"><strong>@stesnyaashka</strong></a> · <a href="ATTRIBUTION.md">Обязательное указание авторства</a>
 </p>
 <p align="center">
-  <a href="https://edge.yukihoshi.online:60000/"><strong>Скачать доступную IPA</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/kyomi-ml/Nox/releases/download/v1.1.1/Nox_1.1.1_cc-225.ipa"><strong>Скачать IPA · 1.1.1</strong></a> &nbsp; · &nbsp;
+  <a href="https://edge.yukihoshi.online:60000/">Зеркало</a> &nbsp; · &nbsp;
   <a href="docs/INSTALL.md">Установить через Sideloadly</a> &nbsp; · &nbsp;
   <a href="https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4">Смотреть со звуком · 15 секунд</a> &nbsp; · &nbsp;
   <a href="README.en.md">English</a>
@@ -19,7 +20,9 @@
 Открой профиль, нажми **☰ → Настройки и конфиденциальность → Настройки мода**. В «Пульте» выбери «Изменить» и оставь под рукой четыре действия, которыми пользуешься чаще всего. Между «Пультом» и «Разделами» можно провести пальцем по нижней панели.
 
 > **Статус версии**  
-> **Nox 1.1.1 · cc-224** проходит проверку на iPhone с TikTok 48.3.0. В [общем каталоге](https://edge.yukihoshi.online:60000/) пока доступна 1.0.0 · cc-218. У неё другой набор функций. В [истории изменений](CHANGELOG.md) можно сравнить версии.
+> [**Nox 1.1.1 · cc-225**](https://github.com/kyomi-ml/Nox/releases/tag/v1.1.1) · TikTok **48.3.0** · 506,8 МиБ. Обновление проверено на iPhone с iOS 27.4. Из ленты убрали полосу за кнопками справа. [Все изменения](CHANGELOG.md).
+>
+> Перед установкой учти, что сборка основана на сторонней IPA. Подлинность исходного пакета Apple независимо подтвердить не удалось. [Проверка файла и сохранение данных](docs/INSTALL.md).
 
 ### Примерь оформление профиля
 
@@ -75,5 +78,5 @@
 
 ---
 
-Nox — независимый проект для iOS. Он не связан с TikTok или ByteDance. В этом репозитории размещены исходники мода и материалы проекта. Базовый пакет TikTok, ключи подписи и данные пользователей не входят в репозиторий. [Сведения о компонентах](docs/CREDITS.md).
+Nox — независимый проект для iOS. Он не связан с TikTok или ByteDance. В исходном дереве размещены код мода и материалы проекта. Собранная IPA доступна в [Releases](https://github.com/kyomi-ml/Nox/releases/tag/v1.1.1). Личные ключи подписи и данные пользователей не публикуются. [Сведения о компонентах](docs/CREDITS.md).
 <!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->
