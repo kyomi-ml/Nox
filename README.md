@@ -1,6 +1,6 @@
 <!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->
 <p align="center">
-  <a href="docs/assets/nox.mp4"><img src="docs/assets/nox.png" width="100%" alt="Nox для iPhone. Пульт с четырьмя быстрыми действиями и настройки качества загрузки"></a>
+  <a href="https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4"><img src="docs/assets/nox.png" width="100%" alt="Nox для iPhone. Пульт с четырьмя быстрыми действиями и настройки качества загрузки"></a>
 </p>
 
 <h1 align="center">Nox для iPhone</h1>
@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://edge.yukihoshi.online:60000/"><strong>Скачать доступную IPA</strong></a> &nbsp; · &nbsp;
   <a href="docs/INSTALL.md">Установить через Sideloadly</a> &nbsp; · &nbsp;
-  <a href="https://raw.githubusercontent.com/kyomi-ml/Nox/main/docs/assets/nox.mp4">Смотреть видео · 15 секунд</a> &nbsp; · &nbsp;
+  <a href="https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4">Смотреть со звуком · 15 секунд</a> &nbsp; · &nbsp;
   <a href="README.en.md">English</a>
 </p>
 
@@ -19,7 +19,7 @@
 Открой профиль, нажми **☰ → Настройки и конфиденциальность → Настройки мода**. В «Пульте» выбери «Изменить» и оставь под рукой четыре действия, которыми пользуешься чаще всего. Между «Пультом» и «Разделами» можно провести пальцем по нижней панели.
 
 > **Статус версии**  
-> В репозитории показана Nox 1.1.0, протестированная на iPhone с TikTok 47.8.0. Публичный каталог может показывать предыдущую версию под именем nosociety. Перед установкой сравни номер сборки в каталоге и [историю изменений](CHANGELOG.md).
+> **Nox 1.1.1 · cc-224** проходит проверку на iPhone с TikTok 48.3.0. В [общем каталоге](https://edge.yukihoshi.online:60000/) пока доступна 1.0.0 · cc-218. У неё другой набор функций. В [истории изменений](CHANGELOG.md) можно сравнить версии.
 
 ### Примерь оформление профиля
 
@@ -27,11 +27,15 @@
 
 Введи любое имя в примере и сравни шесть эффектов. «Серебро» даёт мягкий светлый блик, «Волна» переливается от голубого к синему, а у «Звёзд» появляются искры. Имя остаётся в браузере. В моде оформление доступно после выдачи администратором.
 
-Исходники **1.1.1 · cc-224** рассчитаны на TikTok **48.3.0**. [Что изменилось и как проверить сборку](CHANGELOG.md).
+Визуальный ник, своя рамка и серебряная отметка видны в совместимых версиях Nox. Они не меняют имя и верификацию в TikTok. [Как выбрать оформление](docs/GUIDE.md).
 
 ## Знакомство с Nox
 
-<p align="center"><a href="docs/assets/nox.mp4"><img src="docs/assets/nox.gif" width="100%" alt="Демонстрация пульта Nox, загрузок, поиска, редактора вкладок и перемотки видео"></a></p>
+[Смотреть со звуком](https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4) · [Скачать MP4](https://raw.githubusercontent.com/kyomi-ml/Nox/main/docs/assets/nox.mp4)
+
+Нажми на анимацию, чтобы открыть ролик со звуком. В пяти сценах показаны экраны Nox 1.1.0 с iPhone. Встроенный GIF воспроизводится без звука.
+
+<p align="center"><a href="https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4"><img src="docs/assets/nox.gif" width="100%" alt="Демонстрация пульта Nox, загрузок, поиска, редактора вкладок и перемотки видео"></a></p>
 
 | Возможность | Где искать |
 | --- | --- |

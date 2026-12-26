@@ -1,13 +1,15 @@
 <!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->
-[Русский](README.md) · [Download the available IPA](https://edge.yukihoshi.online:60000/) · [Watch the 15-second preview](docs/assets/nox.mp4)
+[Русский](README.md) · [Download the available IPA](https://edge.yukihoshi.online:60000/) · [Watch with sound · 15 seconds](https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4)
 
-![Nox for iPhone](docs/assets/nox.png)
+[![Nox for iPhone](docs/assets/nox.png)](https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4)
 
 # Nox for iPhone
 
 Nox puts four of your favorite TikTok actions in one place. Organize saved media, choose your video export quality and try a new tab layout before applying it.
 
-The preview shows Nox 1.1.0 tested on a physical iPhone with TikTok 47.8.0. Check the build shown by the public catalog. It may still list the previous release as nosociety.
+**Nox 1.1.1 · cc-224** is in device testing with TikTok 48.3.0. The public catalog still offers 1.0.0 · cc-218. The film uses real screens from Nox 1.1.0. [Download the MP4](https://raw.githubusercontent.com/kyomi-ml/Nox/main/docs/assets/nox.mp4).
+
+The test build uses a third-party TikTok package. The previous modifications were removed, but the original package could not be authenticated against an Apple distribution.
 
 ## First launch
 
