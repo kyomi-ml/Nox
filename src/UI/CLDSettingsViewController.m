@@ -32,6 +32,7 @@
 #include <string.h>
 #include <unistd.h>
 #import "CLDRegistry.h"
+#import "CLDNoxStyle.h"
 #import "CLDRegionHook.h"
 #import "CLDStreak.h"
 #import "CLDRuntimeScanner.h"
@@ -586,6 +587,7 @@ static CGFloat CLDScreenCornerRadius(void) {
     __weak CLDControlButton *_dragDestination;
     CGPoint _dragOffset;
     NSMutableArray<CLDRowView *> *_searchRows;
+    BOOL _noxAppearancePending;
     UIStackView *_searchList;
     NSArray<CLDRowView *> *_videoActions;
     NSArray<CLDRowView *> *_communityActions;
@@ -4375,8 +4377,9 @@ static NSMutableDictionary<NSString *, NSString *> *gFnKeys;
 
     NSString *me = [CLDRegistry.shared currentUID];
     NSArray<CLDBadgeDef *> *myDefs = me ? [CLDRegistry.shared badgeDefsForUID:me] : @[];
-    if (myDefs.count) {
-        NSMutableArray *badgeRows = [NSMutableArray array];
+    NSArray *noxRows = [self noxCosmeticRows:me];
+    if (myDefs.count || noxRows.count) {
+        NSMutableArray *badgeRows = [noxRows mutableCopy];
         BOOL hasCustom = NO;
         for (CLDBadgeDef *d in myDefs) if (d.custom) hasCustom = YES;
         CLDRowView *customRow = hasCustom ? [self linkRow:@"seal" title:CLDL(@"Мой кастомный бейдж") subtitle:CLDL(@"название, описание и картинка — видят все")
@@ -6587,6 +6590,106 @@ extern NSInteger CLDBadgeFrameKind(NSString *bid);
 - (NSString *)myColorName {
     CLDUserStyle *style = [CLDRegistry.shared styleForUID:CLDRegistry.shared.currentUID];
     return style.hasNickColor ? [NSString stringWithFormat:@"#%06X", style.nickHex] : CLDL(@"Обычный");
+}
+
+- (void)saveNoxPresentation:(NSDictionary *)fields uid:(NSString *)uid {
+    if (!uid.length || ![uid isEqualToString:CLDRegistry.shared.currentUID] || _noxAppearancePending) return;
+    __weak typeof(self) ws = self;
+    [self whenNoSheet:^{
+        CLDVerifyPresent(ws, ^(BOOL ok) {
+            __strong typeof(ws) owner = ws;
+            if (!owner || !ok || owner->_noxAppearancePending || ![uid isEqualToString:CLDRegistry.shared.currentUID]) return;
+            owner->_noxAppearancePending = YES;
+            CLDSocialPublishMe(fields, ^(BOOL saved, NSString *message) {
+                __strong typeof(ws) view = ws;
+                if (!view) return;
+                view->_noxAppearancePending = NO;
+                if (![uid isEqualToString:CLDRegistry.shared.currentUID]) return;
+                if (saved) [CLDRegistry.shared refreshShared];
+                [view socialDone:saved msg:message];
+            });
+        });
+    } tries:0];
+}
+
+- (NSArray<CLDRowView *> *)noxCosmeticRows:(NSString *)uid {
+    if (!uid.length) return @[];
+    NSDictionary *items = [CLDRegistry.shared noxCosmeticsForUID:uid];
+    NSDictionary *prefs = CLDSocialMe(uid);
+    NSMutableArray *rows = [NSMutableArray array];
+    __weak typeof(self) ws = self;
+    for (NSString *key in @[@"nameEffects", @"namePalettes"]) {
+        NSArray *given = items[key];
+        if (![given isKindOfClass:NSArray.class] || !given.count) continue;
+        BOOL effect = [key isEqual:@"nameEffects"];
+        NSString *field = effect ? @"nameEffectPick" : @"namePalettePick";
+        NSString *title = effect ? CLDLocalized(@"Name effect", @"Эффект ника", @"名前のエフェクト")
+                                 : CLDLocalized(@"Nox palette", @"Палитра Nox", @"Nox パレット");
+        NSDictionary *names = @{
+            @"silver": CLDLocalized(@"Silver", @"Серебро", @"シルバー"),
+            @"aurora": CLDLocalized(@"Aurora", @"Северное сияние", @"オーロラ"),
+            @"prism": CLDLocalized(@"Prism", @"Призма", @"プリズム"),
+            @"ember": CLDLocalized(@"Embers", @"Угли", @"残り火"),
+            @"wave": CLDLocalized(@"Wave", @"Волна", @"波"),
+            @"stars": CLDLocalized(@"Stars", @"Звёзды", @"星空"),
+            @"solid": CLDLocalized(@"Solid", @"Однотонный", @"単色"),
+            @"gradient": CLDLocalized(@"Gradient", @"Градиент", @"グラデーション"),
+            @"sakura": CLDLocalized(@"Sakura", @"Сакура", @"桜"),
+            @"moon": CLDLocalized(@"Moon", @"Луна", @"月"),
+            @"gold": CLDLocalized(@"Gold", @"Золото", @"ゴールド"),
+        };
+        NSDictionary *swatches = @{@"solid":@[@0x47A76A,@0x47A76A], @"gradient":@[@0x47A76A,@0xA9DEB7],
+            @"sakura":@[@0xD66A91,@0xF7DCE4], @"moon":@[@0x8AA9CC,@0xDBECFF], @"gold":@[@0xCF9B58,@0xFFE2A9]};
+        NSMutableArray *ids = [NSMutableArray array];
+        NSMutableArray *labels = [NSMutableArray arrayWithObject:effect ? CLDL(@"Выключено") : CLDLocalized(@"Default", @"По умолчанию", @"デフォルト")];
+        NSMutableArray *images = [NSMutableArray arrayWithObject:CLDGradSwatch(0x28282B,0x84848A)];
+        NSUInteger selected = 0;
+        NSString *choice = prefs[field];
+        if (![choice isKindOfClass:NSString.class] || !choice.length) choice = items[effect ? @"nameEffect" : @"namePalette"];
+        if (effect && [prefs[@"nameEffectHidden"] isEqual:@YES]) choice = nil;
+        for (NSString *identifier in effect ? CLDNoxEffectIDs() : @[@"solid",@"gradient",@"sakura",@"moon",@"gold"]) {
+            if (![given containsObject:identifier]) continue;
+            NSArray *colors = effect ? CLDNoxStops(identifier) : swatches[identifier];
+            [ids addObject:identifier]; [labels addObject:names[identifier]];
+            [images addObject:CLDGradSwatch([colors.firstObject unsignedIntValue], [colors.lastObject unsignedIntValue])];
+            if ([identifier isEqual:choice]) selected = ids.count;
+        }
+        if (!ids.count) continue;
+        [rows addObject:[self linkRow:effect ? @"sparkles" : @"paintpalette" title:title subtitle:labels[selected] tap:^{
+            [CLDSheet showOptionsFrom:ws title:title options:labels images:images selected:(NSInteger)selected onPick:^(NSInteger i) {
+                if (i < 0 || (NSUInteger)i > ids.count) return;
+                NSMutableDictionary *change = [NSMutableDictionary dictionary];
+                if (effect) change[@"nameEffectHidden"] = @(i == 0);
+                if (i > 0) change[field] = ids[(NSUInteger)i-1];
+                else if (!effect) change[field] = NSNull.null;
+                if (!effect || i > 0) change[@"grad"] = @YES;
+                if (!effect) {
+                    change[@"gp"] = @"";
+                    if ([items[@"nameEffects"] isKindOfClass:NSArray.class] && [items[@"nameEffects"] count]) change[@"nameEffectHidden"] = @YES;
+                }
+                [ws saveNoxPresentation:change uid:uid];
+            }];
+        }]];
+    }
+    for (NSString *key in @[@"displayName", @"noxVerified"]) {
+        NSString *field = [key stringByAppendingString:@"Hidden"];
+        BOOL hidden = [prefs[field] isEqual:@YES];
+        if (!items[key] && !hidden) continue;
+        BOOL alias = [key isEqual:@"displayName"];
+        NSString *title = alias ? CLDLocalized(@"Nox display name", @"Визуальный ник Nox", @"Nox 表示名")
+                                : CLDLocalized(@"Nox verification", @"Отметка Nox", @"Nox 認証");
+        NSString *value = hidden ? CLDL(@"Выключено") : (alias ? CLDNoxDisplayName(items[key]) : CLDL(@"Включено"));
+        CLDRowView *toggle = [[CLDRowView alloc] initWithSymbol:alias ? @"textformat" : @"checkmark.seal" title:title
+            subtitle:value trailing:CLDTrailingToggle];
+        toggle.on = !hidden;
+        __weak CLDRowView *weakRow = toggle;
+        toggle.onToggle = ^(BOOL enabled) {
+            weakRow.on = !hidden;
+            [ws saveNoxPresentation:@{field:@(!enabled)} uid:uid];
+        };
+        [rows addObject:toggle];
+    }
+    return rows;
 }
 
 - (void)socialDone:(BOOL)ok msg:(NSString *)msg {

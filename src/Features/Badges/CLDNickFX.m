@@ -7,7 +7,8 @@
 #import "CLDBadgeView.h"
 
 static BOOL CLDFXAllowed(void) {
-    return !NSProcessInfo.processInfo.isLowPowerModeEnabled && !NO  ;
+    return !NSProcessInfo.processInfo.isLowPowerModeEnabled && !UIAccessibilityIsReduceMotionEnabled() &&
+        ![CLDSettings.shared boolForKey:@"cld.reduceMotion"] && UIApplication.sharedApplication.applicationState == UIApplicationStateActive;
 }
 static BOOL CLDFXKey(NSString *k) {
     id v = [CLDSettings.shared objectForKey:k];
@@ -16,6 +17,7 @@ static BOOL CLDFXKey(NSString *k) {
 
 #pragma mark - sheen
 
+static char kSheenEffect;
 static const void *kSheenBoxKey = &kSheenBoxKey;
 static const void *kSheenTextKey = &kSheenTextKey;
 static const void *kSheenTriesKey = &kSheenTriesKey;
@@ -84,6 +86,7 @@ static void CLDSheenPass(UIView *label) {
         objc_setAssociatedObject(label, kSheenTriesKey, @(tries + 1), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
     if (!box.mask) { [CATransaction commit]; return; }
+    box.opacity = 1;
     CAGradientLayer *band = (CAGradientLayer *)box.sublayers.firstObject;
     CGFloat W = MAX(box.bounds.size.width, 8), H = box.bounds.size.height;
     CGFloat period = MAX(40, W * 0.9);
@@ -94,7 +97,15 @@ static void CLDSheenPass(UIView *label) {
     CABasicAnimation *a = [CABasicAnimation animationWithKeyPath:@"position.x"];
     a.fromValue = @(-period);
     a.toValue = @0;
-    a.duration = 2.6;
+    NSString *effect = objc_getAssociatedObject(label, &kSheenEffect);
+    a.duration = [effect isEqual:@"aurora"] ? 3.4 : [effect isEqual:@"prism"] ? 2.9 :
+        [effect isEqual:@"ember"] ? 2.1 : [effect isEqual:@"wave"] ? 3.1 : [effect isEqual:@"stars"] ? 3.6 : 2.6;
+    if ([effect isEqual:@"wave"] || [effect isEqual:@"aurora"]) {
+        a.fromValue = @0;
+        a.toValue = @(-period);
+    }
+    band.startPoint = CGPointMake(0, [effect isEqual:@"ember"] ? 1 : 0.5);
+    band.endPoint = CGPointMake(1, [effect isEqual:@"ember"] ? 0 : 0.5);
     a.beginTime = CACurrentMediaTime() + fmod(MAX(0, CGRectGetMinX(onScreen)), 320) / 320.0 * 0.35;
     a.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
     a.removedOnCompletion = YES;
@@ -102,14 +113,20 @@ static void CLDSheenPass(UIView *label) {
 }
 
 static void CLDSheenTick(void) {
+    if (!gSheenLabels.count) {
+        [gSheenTimer invalidate];
+        gSheenTimer = nil;
+        return;
+    }
     if (!CLDFXAllowed() || !CLDFXKey(@"nick.shimmer")) return;
     for (UIView *l in gSheenLabels.allObjects) CLDSheenPass(l);
 }
 
-void CLDNickSheen(UIView *label, BOOL want, NSArray<NSNumber *> *stops) {
+void CLDNickSheen(UIView *label, BOOL want, NSArray<NSNumber *> *stops, NSString *effect) {
     if (![label isKindOfClass:UIView.class]) return;
     CALayer *box = objc_getAssociatedObject(label, kSheenBoxKey);
-    want = want && CLDFXKey(@"nick.shimmer");
+    want = want && CLDFXKey(@"nick.shimmer") && CLDFXAllowed();
+    objc_setAssociatedObject(label, &kSheenEffect, want ? effect : nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
     if (!want) {
         if (box) { [box removeFromSuperlayer]; objc_setAssociatedObject(label, kSheenBoxKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC); }
         [gSheenLabels removeObject:label];
@@ -141,7 +158,14 @@ void CLDNickSheen(UIView *label, BOOL want, NSArray<NSNumber *> *stops) {
     NSMutableArray *strip = [NSMutableArray array];
     for (int k = 0; k < 3; k++) [strip addObjectsFromArray:cycle];
     [strip addObject:cycle.firstObject];
-    if (![band.colors isEqualToArray:strip]) band.colors = strip;
+    if (![band.colors isEqualToArray:strip]) {
+        [band removeAnimationForKey:@"cld.sheen"];
+        band.colors = strip;
+        box.mask = nil;
+        box.opacity = 0;
+        objc_setAssociatedObject(label, kSheenTextKey, nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        objc_setAssociatedObject(label, kSheenTriesKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
     BOOL fresh = ![gSheenLabels containsObject:label];
     [gSheenLabels addObject:label];
     if (fresh && CLDFXAllowed()) {
@@ -150,7 +174,7 @@ void CLDNickSheen(UIView *label, BOOL want, NSArray<NSNumber *> *stops) {
             UIView *l = wl;
             CALayer *b = l ? objc_getAssociatedObject(l, kSheenBoxKey) : nil;
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
-            if (b && ![b.sublayers.firstObject animationForKey:@"cld.sheen"]) CLDSheenPass(l);
+            if (b && CLDFXAllowed() && ![b.sublayers.firstObject animationForKey:@"cld.sheen"]) CLDSheenPass(l);
         });
     }
     if (!gSheenTimer) {
@@ -297,7 +321,11 @@ void CLDNickParticles(UIView *label, BOOL want, NSArray<NSNumber *> *stops) {
         c.velocity = 9; c.lifetime = 1.6;
         [cells addObject:c];
     }
-    for (CAEmitterCell *c in cells) c.birthRate = 0.65 / MAX(1, cells.count);
+    BOOL stars = [objc_getAssociatedObject(label, &kSheenEffect) isEqual:@"stars"];
+    for (CAEmitterCell *c in cells) {
+        c.birthRate = (stars ? 2.8 : 0.65) / MAX(1, cells.count);
+        if (stars) { c.scaleRange = 0.19; c.velocityRange = 8; c.alphaSpeed = -0.55; }
+    }
     em.emitterCells = cells;
 }
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.

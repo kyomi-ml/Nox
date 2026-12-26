@@ -14,6 +14,7 @@ void CLDSocialRefresh(void);
 #import "CLDLogger.h"
 #import <objc/message.h>
 
+#import "CLDNoxStyle.h"
 #import "CLDServerConfig.h"
 #import "CLDAPITransport.h"
 NSString * const CLDBadgesFeedURL = KYOTOK_DEFAULT_SERVER @"/badges.json";
@@ -245,6 +246,13 @@ static NSDictionary *CLDDict(id m) { return [m isKindOfClass:NSDictionary.class]
 - (BOOL)isOwnerUID:(NSString *)uid {
     NSString *o = [self ownerUID];
     return uid && o && [uid isEqualToString:o];
+}
+
+- (NSDictionary *)noxCosmeticsForUID:(NSString *)uid {
+    // Only the official feed may supply Nox identities. Never inherit these from a local import.
+    uid = [CLDRegistry normalizeUID:uid];
+    if (!uid || ![[self serverURL] isEqualToString:CLDBadgesFeedURL]) return @{};
+    return CLDDict(self.sharedMap[uid]);
 }
 
 - (NSDictionary *)entryForUID:(NSString *)uid {
@@ -954,22 +962,48 @@ static CLDBadgeDef *CLDIssuedNicknamePalette(NSDictionary *entry) {
         }];
     }
     CLDBadgeDef *issued = CLDIssuedNicknamePalette(e);
-    if (!all.count && !issued && !rec) return nil;
+    NSDictionary *identity = [self noxCosmeticsForUID:uid];
+    NSString *alias = CLDNoxDisplayName(identity[@"displayName"]);
+    BOOL verified = identity[@"noxVerified"] == (__bridge id)kCFBooleanTrue;
+    NSString *effect = [identity[@"nameEffect"] isKindOfClass:NSString.class] ? identity[@"nameEffect"] : nil;
+    NSArray *stops = CLDNoxStops(effect);
+    if (!all.count && !issued && !rec && !alias && !verified && !stops.count) return nil;
 
     BOOL mine = uid && [uid isEqualToString:[self currentUID]];
     CLDUserStyle *s = [CLDUserStyle new];
     s.uid = uid;
+    s.noxDisplayName = alias;
+    s.noxVerified = verified;
     NSMutableArray *shown = [NSMutableArray array], *ids = [NSMutableArray array];
     BOOL strict = [order containsObject:@"_v"];
     for (CLDBadgeDef *d in all) {
         if (strict && ![order containsObject:d.bid]) continue;
         [shown addObject:d]; [ids addObject:d.bid];
     }
+    if (verified) {
+        CLDBadgeDef *mark = [CLDBadgeDef new];
+        mark.bid = @"nox_verified";
+        mark.title = CLDLocalized(@"Verified by Nox", @"Подтверждено Nox", @"Nox 認証済み");
+        mark.desc = CLDLocalized(@"Only shown in Nox. Independent of TikTok verification.",
+            @"Эту отметку видят пользователи Nox. Верификация TikTok оформляется отдельно.",
+            @"Nox 内だけの印です。TikTok の認証とは別です。");
+        mark.symbol = @"checkmark.seal.fill";
+        mark.c1 = 0xA8B5C8; mark.c2 = 0xFAFCFF;
+        [shown insertObject:mark atIndex:0]; [ids insertObject:mark.bid atIndex:0];
+    }
     s.badges = shown;
     s.badgeIDs = ids;
 
     BOOL enabled = mine ? [self nickGradientOn] : ![me[@"grad"] isEqual:@NO];
     if (!enabled) return s;
+    if (stops.count > 1) {
+        s.noxEffect = effect;
+        s.nickHex = [stops.firstObject unsignedIntValue];
+        s.nickHex2 = [stops.lastObject unsignedIntValue];
+        s.nickGradient = YES;
+        s.hasNickColor = YES;
+        return s;
+    }
     id pick = mine ? [self pickedGradient] : me[@"gp"];
     CLDBadgeDef *newest = nil, *chosen = nil;
     for (CLDBadgeDef *d in all) {

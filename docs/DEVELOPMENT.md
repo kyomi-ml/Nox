@@ -7,6 +7,19 @@ Nox — модуль для iOS на Objective-C, Logos, UIKit и C. Обычн�
 
 **Для первой правки** достаточно найти компонент, прогнать его локальные тесты и проверить генераторы. Сборка библиотеки нужна, чтобы проверить Objective-C, Logos и линковку. Совместимость с интерфейсом TikTok проверяй на устройстве с указанными версиями.
 
+## Изменения в cc-223
+
+Для проверки привязки рамок соберите из корня проекта маленький тест. Он проверяет границы UID и смену владельца независимо от UIKit.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror src/Features/Avatar/tests/test-frame-identity.c -o /tmp/nox-frame
+/tmp/nox-frame
+cc -std=c11 -Wall -Wextra -Werror src/UI/Components/tests/test-profile-banner.c -lm -o /tmp/nox-banner
+/tmp/nox-banner
+```
+
+[Реестр](../src/Features/Badges/CLDRegistry.m) берёт дополнительные поля только из штатного источника. [Эффекты](../src/Features/Badges/CLDNickFX.m) и [цвета](../src/Features/Badges/CLDNoxStyle.h) применяются в пользовательском интерфейсе. При проверке на iPhone последовательно откройте свой профиль, чужой профиль и свой снова. Проверьте переключение эффекта, отключение движения и обновление страницы при плохом соединении.
+
 ## Версии и границы проверки
 
 - [CLDVersion.h](../src/Core/CLDVersion.h) задаёт версию Nox, номер сборки, идентификатор выпуска и ожидаемую версию TikTok. Сопоставь их с [описанием пакета](../src/control).

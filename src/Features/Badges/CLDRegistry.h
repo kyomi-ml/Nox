@@ -26,6 +26,9 @@ FOUNDATION_EXPORT NSString *CLDCurrentTikTokUID(void);
 @property (nonatomic) uint32_t nickHex2;
 @property (nonatomic) BOOL nickGradient;
 @property (nonatomic, copy) NSString *nickPaletteID;
+@property (nonatomic, copy) NSString *noxEffect;
+@property (nonatomic, copy) NSString *noxDisplayName;
+@property (nonatomic) BOOL noxVerified;
 @property (nonatomic, copy) NSString *uid;
 @end
 
@@ -53,6 +56,7 @@ extern NSString * const CLDBadgesFeedURL;
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
 - (NSArray<CLDBadgeDef *> *)badgeDefsForUID:(NSString *)uid;
 - (NSArray<NSString *> *)badgesForUID:(NSString *)uid;
+- (NSDictionary *)noxCosmeticsForUID:(NSString *)uid;
 - (NSArray<NSString *> *)frameIDsForUID:(NSString *)uid;
 - (NSString *)frameIDForUID:(NSString *)uid;
 - (NSDictionary *)frameInfoForUID:(NSString *)uid;

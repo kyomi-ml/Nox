@@ -3,11 +3,20 @@
 #import "CLDLoc.h"
 #import "CLDRegistry.h"
 #import "CLDTheme.h"
+#import <CommonCrypto/CommonDigest.h>
 
-static UIColor *CLDBadgeJade(void) { return [CLDTheme colorFromHex:0x47A76A]; }
-static UIColor *CLDBadgeInk(void) { return [CLDTheme colorFromHex:0x101915]; }
-static UIColor *CLDBadgePaper(void) { return [CLDTheme colorFromHex:0xE7F2EA]; }
-static UIColor *CLDBadgeMist(void) { return [CLDTheme colorFromHex:0xACBFB2]; }
+static UIColor *CLDBadgeSilver(void) { return [CLDTheme colorFromHex:0xD6D8DE]; }
+static UIColor *CLDBadgeInk(void) { return [CLDTheme colorFromHex:0x101113]; }
+static UIColor *CLDBadgePaper(void) { return [CLDTheme colorFromHex:0xF5F6F8]; }
+static UIColor *CLDBadgeMist(void) { return [CLDTheme colorFromHex:0xB6B8C0]; }
+
+static UIColor *CLDBadgeHighlight(UIColor *tint) {
+    CGFloat r, g, b, a;
+    if (![tint getRed:&r green:&g blue:&b alpha:&a]) return CLDBadgePaper();
+    CGFloat light = 0.21 * r + 0.72 * g + 0.07 * b;
+    CGFloat mix = MAX(0.10, (0.74 - light) / MAX(0.01, 1 - light));
+    return [UIColor colorWithRed:r + (1 - r) * mix green:g + (1 - g) * mix blue:b + (1 - b) * mix alpha:1];
+}
 
 void CLDBadgeImage(NSString *url, void (^cb)(UIImage *img)) {
     if (!url.length || !cb) return;
@@ -29,8 +38,13 @@ void CLDBadgeImage(NSString *url, void (^cb)(UIImage *img)) {
     if (cached) { cb(cached); return; }
     NSString *dir = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
                      stringByAppendingPathComponent:@"kyotok-badges"];
-    NSString *leaf = [[url componentsSeparatedByCharactersInSet:NSCharacterSet.alphanumericCharacterSet.invertedSet] componentsJoinedByString:@"_"];
-    NSString *file = [leaf lengthOfBytesUsingEncoding:NSUTF8StringEncoding] < 255 ? [dir stringByAppendingPathComponent:leaf] : nil;
+    // Keep distinct URLs distinct on disk, including names that only differ in punctuation.
+    NSData *key = [url dataUsingEncoding:NSUTF8StringEncoding];
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+    CC_SHA256(key.bytes, (CC_LONG)key.length, digest);
+    NSMutableString *leaf = [NSMutableString stringWithCapacity:sizeof(digest) * 2];
+    for (NSUInteger i = 0; i < sizeof(digest); i++) [leaf appendFormat:@"%02x", digest[i]];
+    NSString *file = [dir stringByAppendingPathComponent:leaf];
     UIImage *disk = file ? [UIImage imageWithContentsOfFile:file] : nil;
     if (disk) { [images setObject:disk forKey:url]; cb(disk); return; }
     if (pending[url]) { [pending[url] addObject:[cb copy]]; return; }
@@ -137,8 +151,11 @@ UIImage *CLDBadgeSymbol(CLDBadgeDef *def, CGFloat pointSize) {
 
 @implementation CLDBadgeSealView {
     CAGradientLayer *_finish;
+    CAGradientLayer *_rim;
+    CAShapeLayer *_rimMask;
     UIImageView *_image;
     CLDBadgeDef *_definition;
+    NSUInteger _generation;
     BOOL _usesPhoto;
 }
 
@@ -151,28 +168,51 @@ UIImage *CLDBadgeSymbol(CLDBadgeDef *def, CGFloat pointSize) {
         _finish = [CAGradientLayer layer];
         _finish.startPoint = CGPointMake(0.1, 0);
         _finish.endPoint = CGPointMake(0.9, 1);
+        _finish.locations = @[@0, @0.32, @0.68, @1];
         [self.layer addSublayer:_finish];
+        _rim = [CAGradientLayer layer];
+        _rim.startPoint = CGPointMake(0.15, 0);
+        _rim.endPoint = CGPointMake(0.85, 1);
+        _rim.locations = @[@0, @0.23, @0.57, @0.86, @1];
+        _rimMask = [CAShapeLayer layer];
+        _rimMask.fillColor = UIColor.clearColor.CGColor;
+        _rimMask.strokeColor = UIColor.whiteColor.CGColor;
+        _rim.mask = _rimMask;
+        [self.layer addSublayer:_rim];
         _image = [UIImageView new];
         _image.contentMode = UIViewContentModeScaleAspectFit;
+        _image.clipsToBounds = YES;
+        _image.layer.cornerCurve = kCACornerCurveContinuous;
         [self addSubview:_image];
     }
     return self;
 }
 
 - (void)applyDefinition:(CLDBadgeDef *)definition {
+    NSUInteger generation = ++_generation;
     _definition = definition;
     _usesPhoto = NO;
     UIColor *tint = [CLDTheme colorFromHex:definition.c1];
     UIColor *edge = [CLDTheme colorFromHex:definition.c2];
-    _finish.colors = @[ (id)[tint colorWithAlphaComponent:0.19].CGColor, (id)[edge colorWithAlphaComponent:0.06].CGColor ];
-    self.layer.borderColor = [tint colorWithAlphaComponent:0.66].CGColor;
-    _image.tintColor = tint;
+    UIColor *highlight = CLDBadgeHighlight(tint);
+    [CATransaction begin];
+    [CATransaction setDisableActions:YES];
+    _finish.colors = @[(id)[highlight colorWithAlphaComponent:0.33].CGColor,
+                       (id)[tint colorWithAlphaComponent:0.16].CGColor,
+                       (id)[edge colorWithAlphaComponent:0.06].CGColor,
+                       (id)[tint colorWithAlphaComponent:0.24].CGColor];
+    _rim.colors = @[(id)UIColor.whiteColor.CGColor, (id)highlight.CGColor,
+                    (id)[edge colorWithAlphaComponent:0.40].CGColor, (id)tint.CGColor, (id)highlight.CGColor];
+    [CATransaction commit];
+    _image.tintColor = highlight;
     _image.image = CLDBadgeSymbol(definition, 68);
-    if (definition.imageURL.length) {
+    NSString *url = [definition.imageURL copy];
+    if (url.length) {
         __weak CLDBadgeSealView *weakSelf = self;
-        CLDBadgeImage(definition.imageURL, ^(UIImage *image) {
+        CLDBadgeImage(url, ^(UIImage *image) {
             CLDBadgeSealView *self = weakSelf;
-            if (!self || self->_definition != definition) return;
+            if (!self || self->_generation != generation || self->_definition != definition ||
+                ![definition.imageURL isEqualToString:url]) return;
             self->_usesPhoto = YES;
             self->_image.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
             [self setNeedsLayout];
@@ -184,13 +224,18 @@ UIImage *CLDBadgeSymbol(CLDBadgeDef *def, CGFloat pointSize) {
 - (void)layoutSubviews {
     [super layoutSubviews];
     CGFloat side = MIN(self.bounds.size.width, self.bounds.size.height);
+    if (side <= 0) return;
     self.layer.cornerRadius = side * 0.30;
-    self.layer.borderWidth = side < 30 ? 1 / MAX(1, self.traitCollection.displayScale) : 1;
+    CGFloat line = MIN(1.6, MAX(0.72, side * 0.035));
     [CATransaction begin];
     [CATransaction setDisableActions:YES];
-    _finish.frame = self.bounds;
+    _finish.frame = _rim.frame = _rimMask.frame = self.bounds;
+    _rimMask.lineWidth = line;
+    _rimMask.path = [UIBezierPath bezierPathWithRoundedRect:CGRectInset(self.bounds, line / 2, line / 2)
+                                             cornerRadius:MAX(0, self.layer.cornerRadius - line / 2)].CGPath;
     [CATransaction commit];
-    CGFloat inset = side * (_usesPhoto ? 0.08 : 0.13);
+    CGFloat inset = side * (_usesPhoto ? 0.075 : 0.10);
+    _image.layer.cornerRadius = _usesPhoto ? MAX(0, self.layer.cornerRadius - inset) : 0;
     _image.frame = CGRectInset(self.bounds, inset, inset);
 }
 
@@ -235,7 +280,7 @@ void CLDBadgeParticles(UIView *row, NSArray<CLDBadgeDef *> *defs);
         _buttons = [NSMutableArray array];
         _overflow = [CLDBadgeButton new];
         _overflow.backgroundColor = CLDBadgeInk();
-        _overflow.layer.borderColor = [CLDBadgeJade() colorWithAlphaComponent:0.72].CGColor;
+        _overflow.layer.borderColor = [CLDBadgeSilver() colorWithAlphaComponent:0.72].CGColor;
         _overflow.layer.cornerCurve = kCACornerCurveContinuous;
         [_overflow setTitleColor:CLDBadgePaper() forState:UIControlStateNormal];
         _overflow.titleLabel.adjustsFontSizeToFitWidth = YES;
@@ -366,7 +411,7 @@ static UILabel *CLDBadgeLabel(UIColor *color, CGFloat size, UIFontWeight weight,
         [self addSubview:_scrim];
         _card = [UIView new];
         _card.backgroundColor = CLDBadgeInk();
-        _card.layer.borderColor = [CLDBadgeJade() colorWithAlphaComponent:0.56].CGColor;
+        _card.layer.borderColor = [CLDBadgeSilver() colorWithAlphaComponent:0.38].CGColor;
         _card.layer.borderWidth = 1;
         _card.layer.cornerRadius = 27;
         _card.layer.cornerCurve = kCACornerCurveContinuous;

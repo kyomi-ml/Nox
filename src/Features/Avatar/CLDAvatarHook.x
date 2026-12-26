@@ -10,12 +10,13 @@
 #import "CLDShapes.h"
 #import "CLDRegistry.h"
 #import "CLDAvatarHook.h"
+#import "CLDFrameIdentity.h"
 #import "CLDTheme.h"
 #import "CLDLoc.h"
 #import "CLDFrameAssets.h"
 #import "CLDBadgeView.h"
 #import "CLDVisualActivity.h"
-NSDictionary *CLDSocialMe(NSString *uid);
+#include <string.h>
 
 static BOOL      gEnabled = NO;
 static NSInteger gShape   = 0;
@@ -1054,6 +1055,52 @@ UIImage *CLDAvatarFramePreview(NSInteger kind) {
     return CLDAvatarFrameArtwork(kind, 0, NO);
 }
 
+// Render the rim once with the artwork. The same clipped path follows shaped and spinning portraits.
+static void CLDDrawFrameRim(CGContextRef context, CGPathRef path, CGPathRef contour,
+                            CGFloat radius, UIColor *accent, UIColor *light) {
+    CGContextSaveGState(context);
+    CGContextSetShadowWithColor(context, CGSizeZero, 0, NULL);
+    CGContextSetLineJoin(context, kCGLineJoinRound);
+    CGContextSetLineWidth(context, 5);
+    CGContextSetStrokeColorWithColor(context, [UIColor.blackColor colorWithAlphaComponent:0.42].CGColor);
+    CGContextAddPath(context, path);
+    CGContextStrokePath(context);
+    CGContextSaveGState(context);
+    CGContextSetLineWidth(context, 3.8);
+    CGContextAddPath(context, path);
+    CGContextReplacePathWithStrokedPath(context);
+    CGContextClip(context);
+    NSArray *colors = @[(__bridge id)accent.CGColor, (__bridge id)UIColor.whiteColor.CGColor,
+                        (__bridge id)light.CGColor, (__bridge id)accent.CGColor,
+                        (__bridge id)light.CGColor, (__bridge id)UIColor.whiteColor.CGColor,
+                        (__bridge id)accent.CGColor];
+    CGFloat stops[] = {0, 0.13, 0.24, 0.50, 0.72, 0.87, 1};
+    CGGradientRef gradient = CGGradientCreateWithColors(NULL, (__bridge CFArrayRef)colors, stops);
+    if (gradient) {
+        CGContextDrawLinearGradient(context, gradient, CGPointMake(-radius, -radius * 0.45),
+            CGPointMake(radius, radius * 0.45), kCGGradientDrawsBeforeStartLocation | kCGGradientDrawsAfterEndLocation);
+        CGGradientRelease(gradient);
+    }
+    CGContextRestoreGState(context);
+    CGContextSetFillColorWithColor(context, UIColor.whiteColor.CGColor);
+    for (int i = 0; i < 2; ++i) {
+        CGContextSaveGState(context);
+        CGFloat angle = (i ? 0.72 : -0.28) * M_PI;
+        CLDPositionFrameMotif(context, contour, radius, angle, 3.2);
+        CGFloat length = i ? 2.8 : 3.8;
+        CGContextSetShadowWithColor(context, CGSizeZero, 2, accent.CGColor);
+        for (int k = 0; k < 8; ++k) {
+            CGPoint point = CLDFramePoint(k * M_PI_4, k % 2 ? length * 0.30 : length);
+            if (k) CGContextAddLineToPoint(context, point.x, point.y);
+            else CGContextMoveToPoint(context, point.x, point.y);
+        }
+        CGContextClosePath(context);
+        CGContextFillPath(context);
+        CGContextRestoreGState(context);
+    }
+    CGContextRestoreGState(context);
+}
+
 UIImage *CLDAvatarFrameArtwork(NSInteger kind, NSInteger shape, BOOL spin) {
     if (kind < kRaysKind) return CLDFrameImage(kind);
     CLDAvatarFrameMotif motif = (CLDAvatarFrameMotif)(kind - kRaysKind);
@@ -1160,10 +1207,7 @@ UIImage *CLDAvatarFrameArtwork(NSInteger kind, NSInteger shape, BOOL spin) {
                 CGContextRestoreGState(c);
             }
         }
-        CGContextSetShadowWithColor(c, CGSizeZero, 6, accent.CGColor);
-        CGContextSetLineWidth(c, 3);
-        CGContextAddPath(c, path.CGPath);
-        CGContextStrokePath(c);
+        CLDDrawFrameRim(c, path.CGPath, contour, radius, accent, light);
     }];
     [cache setObject:image forKey:key];
     return image;
@@ -1185,10 +1229,83 @@ static UIView *CLDProfileAvatarHost(UIView *picture) {
     return nil;
 }
 
-static NSString *CLDProfileAvatarUID(UIView *host) {
-    CLDAvatarWeakBox *box = objc_getAssociatedObject(host, kProfileAvatarOwner);
-    return [CLDRegistry.shared uidFromUser:CLDSafeKV(box.obj, @"user")];
+id CLDProfileHeaderComponent(UIView *header);
+static const void *kLastProfileUID = &kLastProfileUID;
+
+static uint64_t CLDFrameUID(id raw) {
+    if ([raw isKindOfClass:NSNumber.class]) {
+        if (CFGetTypeID((__bridge CFTypeRef)raw) == CFBooleanGetTypeID()) return 0;
+        raw = [raw stringValue];
+    }
+    if (![raw isKindOfClass:NSString.class] || ![raw length] || [raw length] > 20) return 0;
+    const char *text = [raw UTF8String];
+    return text && strlen(text) == [raw length] ? CLDFrameParseUID(text) : 0;
 }
+
+static uint64_t CLDFrameUser(id user) {
+    for (NSString *key in @[@"userID", @"uid", @"userId"]) {
+        id raw = CLDKV(user, key);
+        if (raw) return CLDFrameUID(raw);
+    }
+    return 0;
+}
+
+// Use the current owner rather than the identity supplied to a previous layout or completion.
+static uint64_t CLDLiveFrameOwner(UIView *picture, UIView **source) {
+    if (!picture.window || ![picture isKindOfClass:UIImageView.class] || !((UIImageView *)picture).image) return 0;
+    static Class profileClass, avatarClass, feedClass, messageClass, commentClass, shareClass, otherClass, homeClass;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        profileClass = NSClassFromString(@"TTKProfileAvatarContainerView");
+        avatarClass = NSClassFromString(@"TTKAvatarAvatarView");
+        feedClass = NSClassFromString(@"AWEPlayInteractionUserAvatarView");
+        messageClass = NSClassFromString(@"AWEIMAvatarView");
+        commentClass = NSClassFromString(@"_TtC17TikTokCommentImpl23TTKCommentNewAvatarView");
+        shareClass = NSClassFromString(@"AWEProfileShareAvatarHeaderView");
+        otherClass = NSClassFromString(@"TTKProfileOtherViewController");
+        homeClass = NSClassFromString(@"TTKProfileHomeViewController");
+    });
+    CLDFrameIdentity identity = {0};
+    UIView *owner = nil, *v = picture;
+    for (int i = 0; v && i < 16; ++i, v = v.superview) {
+        if ([v isKindOfClass:profileClass]) {
+            CLDAvatarWeakBox *box = objc_getAssociatedObject(v, kProfileAvatarOwner);
+            UIViewController *profile = box.obj;
+            CLDAvatarWeakBox *target = objc_getAssociatedObject(v, kTargetKey);
+            if (!profile || target.obj != picture || ![v isDescendantOfView:profile.viewIfLoaded]) return 0;
+            identity.profileView = true;
+            identity.profile = CLDFrameUser(CLDKV(profile, @"user"));
+            identity.account = CLDFrameUID(CLDCurrentTikTokUID());
+            identity.otherPage = [profile isKindOfClass:otherClass];
+            identity.homePage = !identity.otherPage && [profile isKindOfClass:homeClass];
+            if (identity.profile != [objc_getAssociatedObject(profile, kLastProfileUID) unsignedLongLongValue]) return 0;
+            for (UIView *part = v; part && part != profile.viewIfLoaded; part = part.superview) {
+                id component = CLDProfileHeaderComponent(part);
+                if (!component) continue;
+                id user = CLDKV(CLDKV(component, @"profileContext"), @"currentPageUser");
+                identity.page = CLDFrameUser(user);
+                if (user && !identity.page) return 0;
+                break;
+            }
+            owner = v;
+            break;
+        }
+        if ([v isKindOfClass:UITableViewCell.class] || [v isKindOfClass:UICollectionViewCell.class]) break;
+        uint64_t model = 0;
+        if ([v isKindOfClass:avatarClass]) model = CLDFrameUID(CLDKV(CLDKV(v, @"props"), @"uid"));
+        else if ([v isKindOfClass:feedClass]) model = CLDFrameUser(CLDKV(CLDKV(v, @"model"), @"author"));
+        else if ([v isKindOfClass:messageClass]) model = CLDFrameUID(CLDKV(CLDKV(v, @"model"), @"ttkAvatarUserID"));
+        else if ([v isKindOfClass:commentClass]) model = CLDFrameUID(CLDKV(v, @"userID"));
+        else if ([v isKindOfClass:shareClass]) model = CLDFrameUser(CLDKV(v, @"user"));
+        else continue;
+        if (!model || (identity.model && identity.model != model)) return 0;
+        identity.model = model;
+        owner = v;
+    }
+    if (source) *source = owner;
+    return CLDFrameResolve(identity);
+}
+
 static void CLDDropStaleBorders(UIView *root, UIView *target, int depth) {
     for (UIView *s in root.subviews) {
         if (s != target && objc_getAssociatedObject(s, kBorderKey)) CLDSetBorder(s, NO);
@@ -1196,118 +1313,11 @@ static void CLDDropStaleBorders(UIView *root, UIView *target, int depth) {
     }
 }
 
-static __thread __unsafe_unretained id gShapeUID;
-
-static NSString *CLDUIDString(id u) {
-    if ([u isKindOfClass:NSString.class]) return [(NSString *)u length] ? u : nil;
-    if ([u respondsToSelector:@selector(stringValue)]) return [u stringValue];
-    return nil;
-}
-static NSString *CLDAvatarFile(UIImageView *iv) {
-    if (![iv isKindOfClass:UIImageView.class]) return nil;
-    NSURL *url = CLDImageURLOf(iv);
-    NSString *f = url ? url.path.lastPathComponent : nil;
-    NSRange q = [f rangeOfString:@"~"];
-    if (q.location != NSNotFound) f = [f substringToIndex:q.location];
-    return f.length > 6 ? f : nil;
-}
-static NSInteger CLDFrameKindForUID(NSString *uid) {
-    if (!uid.length) return 0;
-    return CLDAvatarFrameKind([CLDRegistry.shared frameIDForUID:uid]);
-}
-__attribute__((unused)) static NSInteger CLDFrameKindForUIDOld(NSString *uid) {
-    NSString *me = CLDRegistry.shared.currentUID;
-    if (uid.length && me.length && [uid isEqualToString:me]) {
-        if (gFrame <= 100) return gFrame;
-        static CFTimeInterval at; static BOOL held; static NSInteger heldKind;
-        CFTimeInterval now = CACurrentMediaTime();
-        if (heldKind != gFrame || now - at > 3) {
-            NSArray *mine = [CLDRegistry.shared badgesForUID:me];
-            held = !mine.count || [mine containsObject:CLDBadgeFrameBID(gFrame)];
-            heldKind = gFrame; at = now;
-        }
-        return held ? gFrame : 0;
-    }
-    if (!uid.length) return 0;
-    id f = CLDSocialMe(uid)[@"frame"];
-    NSInteger k = [f respondsToSelector:@selector(integerValue)] ? [f integerValue] : 0;
-    if (!CLDFrameKindValid(k)) return 0;
-    if (k > 100 && ![[CLDRegistry.shared badgesForUID:uid] containsObject:CLDBadgeFrameBID(k)]) return 0;
-    return k;
+static NSInteger CLDFrameKindForUID(uint64_t uid) {
+    if (!uid) return 0;
+    return CLDAvatarFrameKind([CLDRegistry.shared frameIDForUID:@(uid).stringValue]);
 }
 
-static NSString *CLDFileOfURL(NSString *u) {
-    NSString *f = [NSURL URLWithString:u].path.lastPathComponent;
-    NSRange q = [f rangeOfString:@"~"];
-    if (q.location != NSNotFound) f = [f substringToIndex:q.location];
-    return f.length > 6 ? f : nil;
-}
-static NSSet<NSString *> *CLDMyAvatarFiles(void) {
-    static NSSet *files;
-    static CFTimeInterval at;
-    CFTimeInterval now = CACurrentMediaTime();
-    if (files && now - at < 10) return files;
-    at = now;
-    NSMutableSet *set = [NSMutableSet set];
-    @try {
-        id me = [CLDRegistry.shared currentUserModel];
-        for (NSString *k in @[@"avatarThumb", @"avatarMedium", @"avatarLarger", @"avatar168x168", @"avatar300x300"]) {
-            id m = [me respondsToSelector:NSSelectorFromString(k)] ? [me valueForKey:k] : nil;
-            for (NSString *lk in @[@"originURLList", @"URLList", @"urlList"]) {
-                id list = [m respondsToSelector:NSSelectorFromString(lk)] ? [m valueForKey:lk] : nil;
-                if (![list isKindOfClass:NSArray.class]) continue;
-                for (id u in list) { NSString *f = [u isKindOfClass:NSString.class] ? CLDFileOfURL(u) : nil; if (f) [set addObject:f]; }
-            }
-        }
-    } @catch (__unused NSException *e) {}
-    if (set.count) {
-        NSArray *sorted = [set.allObjects sortedArrayUsingSelector:@selector(compare:)];
-        if (![[CLDSettings.shared objectForKey:@"avatar.myFiles"] isEqual:sorted]) [CLDSettings.shared setObject:sorted forKey:@"avatar.myFiles"];
-        files = set;
-    } else if (!files) {
-        id saved = [CLDSettings.shared objectForKey:@"avatar.myFiles"];
-        files = [saved isKindOfClass:NSArray.class] ? [NSSet setWithArray:saved] : [NSSet set];
-    }
-    return files;
-}
-
-static NSMutableDictionary<NSString *, NSString *> *gFileUIDStore;
-static BOOL gFileUIDDirty;
-static NSString *CLDFileUIDPath(void) {
-    NSString *dir = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
-    return [dir stringByAppendingPathComponent:@"kyotok-avatar-uids.plist"];
-}
-static void CLDFileUIDLoad(void) {
-    if (gFileUIDStore) return;
-    NSDictionary *d = [NSDictionary dictionaryWithContentsOfFile:CLDFileUIDPath()];
-    gFileUIDStore = [d isKindOfClass:NSDictionary.class] ? [d mutableCopy] : [NSMutableDictionary dictionary];
-}
-static void CLDFileUIDSaveSoon(void) {
-    if (gFileUIDDirty) return;
-    gFileUIDDirty = YES;
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        gFileUIDDirty = NO;
-        if (gFileUIDStore.count > 4000) {
-            NSArray *keys = gFileUIDStore.allKeys;
-            for (NSUInteger i = 0; i < keys.count / 2; i++) [gFileUIDStore removeObjectForKey:keys[i]];
-        }
-        NSDictionary *copy = [gFileUIDStore copy];
-        dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{ [copy writeToFile:CLDFileUIDPath() atomically:YES]; });
-    });
-}
-static NSString *CLDFileUIDGet(NSString *file) {
-    if (!file || !NSThread.isMainThread) return nil;
-    CLDFileUIDLoad();
-    return gFileUIDStore[file];
-}
-static BOOL CLDFileUIDSet(NSString *file, NSString *uid) {
-    if (!file || !uid.length || !NSThread.isMainThread) return NO;
-    CLDFileUIDLoad();
-    if ([gFileUIDStore[file] isEqualToString:uid]) return NO;
-    gFileUIDStore[file] = uid;
-    CLDFileUIDSaveSoon();
-    return YES;
-}
 static void CLDRelayout(UIView *v);
 static void CLDRefreshVisibleAvatars(void);
 static CLDVisualWork gAvatarRelayoutWork;
@@ -1321,24 +1331,23 @@ static void CLDRelayoutAllSoon(void) {
         CLDRefreshVisibleAvatars();
     });
 }
-void CLDAvatarLearnUser(id user, NSString *uid) {
-    if (!user || !uid.length || !NSThread.isMainThread) return;
-    BOOL learned = NO;
-    @try {
-        for (NSString *k in @[@"avatarThumb", @"avatarMedium", @"avatarLarger", @"avatar168x168", @"avatar300x300"]) {
-            id m = [user respondsToSelector:NSSelectorFromString(k)] ? [user valueForKey:k] : nil;
-            for (NSString *lk in @[@"originURLList", @"URLList", @"urlList"]) {
-                id list = [m respondsToSelector:NSSelectorFromString(lk)] ? [m valueForKey:lk] : nil;
-                if (![list isKindOfClass:NSArray.class]) continue;
-                for (id u in list) { NSString *f = [u isKindOfClass:NSString.class] ? CLDFileOfURL(u) : nil; if (f && CLDFileUIDSet(f, uid)) learned = YES; }
-            }
-        }
-    } @catch (__unused NSException *e) {}
-    if (learned && (gFrame > 0 || gSocialFrames) && CLDFrameKindForUID(uid) > 0) CLDRelayoutAllSoon();
+@interface CLDFrameBinding : NSObject
+@property(nonatomic, weak) UIView *owner;
+@property(nonatomic, weak) UIImage *image;
+@property(nonatomic) uint64_t uid;
+@property(nonatomic, strong) CALayer *layer;
+@end
+@implementation CLDFrameBinding
+- (void)dealloc {
+    // The overlay may have a different parent from the avatar being recycled.
+    CALayer *layer = _layer;
+    if (NSThread.isMainThread) [layer removeFromSuperlayer];
+    else dispatch_async(dispatch_get_main_queue(), ^{ [layer removeFromSuperlayer]; });
 }
-
+@end
 
 static const void *kAngelKey = &kAngelKey;
+static const void *kCellPicturesKey = &kCellPicturesKey;
 static NSHashTable<UIView *> *gAngelPics;
 static CADisplayLink *gAngelLink;
 
@@ -1448,11 +1457,72 @@ static void CLDAngelClockStart(void) {
 }
 
 static void CLDAngelOff(UIView *pic) {
-    CALayer *g = objc_getAssociatedObject(pic, kAngelKey);
-    if (!g) return;
-    [g removeFromSuperlayer];
+    CLDFrameBinding *binding = objc_getAssociatedObject(pic, kAngelKey);
+    if (!binding) return;
+    [binding.layer removeFromSuperlayer];
     objc_setAssociatedObject(pic, kAngelKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     [gAngelPics removeObject:pic];
+}
+
+static BOOL CLDFrameBindingMatches(UIView *pic, CLDFrameBinding *binding, BOOL checkGrant) {
+    if (!binding) return NO;
+    UIView *owner = nil;
+    uint64_t uid = CLDLiveFrameOwner(pic, &owner);
+    if (!CLDFrameMayRetain(binding.uid, uid,
+        uid && ((UIImageView *)pic).image == binding.image, owner && owner == binding.owner)) return NO;
+    return !checkGrant || [[binding.layer valueForKey:@"cldKind"] integerValue] == CLDFrameKindForUID(uid);
+}
+
+static void CLDPruneFrames(BOOL checkGrant) {
+    for (UIView *pic in gAngelPics.allObjects) {
+        CLDFrameBinding *binding = objc_getAssociatedObject(pic, kAngelKey);
+        if (!CLDFrameBindingMatches(pic, binding, checkGrant)) CLDAngelOff(pic);
+    }
+}
+
+void CLDAvatarClearFramesIn(UIView *container) {
+    if (!container || !NSThread.isMainThread) return;
+    for (UIView *pic in gAngelPics.allObjects) {
+        if (pic == container || [pic isDescendantOfView:container]) CLDAngelOff(pic);
+    }
+}
+
+static void CLDTrackFramedCell(UIView *picture) {
+    for (UIView *cell = picture.superview; cell; cell = cell.superview) {
+        if (![cell isKindOfClass:UITableViewCell.class] && ![cell isKindOfClass:UICollectionViewCell.class]) continue;
+        NSHashTable *pictures = objc_getAssociatedObject(cell, kCellPicturesKey);
+        if (!pictures) {
+            pictures = [NSHashTable weakObjectsHashTable];
+            objc_setAssociatedObject(cell, kCellPicturesKey, pictures, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+        [pictures addObject:picture];
+        break;
+    }
+}
+
+static void CLDResetFramedCell(UIView *cell) {
+    NSHashTable *pictures = objc_getAssociatedObject(cell, kCellPicturesKey);
+    if (!pictures) return;
+    objc_setAssociatedObject(cell, kCellPicturesKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    for (UIView *picture in pictures.allObjects) {
+        if ([picture isDescendantOfView:cell]) CLDAngelOff(picture);
+    }
+}
+
+BOOL CLDAvatarProfileChanged(UIViewController *profile) {
+    if (!profile || !NSThread.isMainThread) return NO;
+    uint64_t uid = profile.viewIfLoaded.window ? CLDFrameUser(CLDKV(profile, @"user")) : 0;
+    NSNumber *last = objc_getAssociatedObject(profile, kLastProfileUID);
+    if (last && last.unsignedLongLongValue == uid) return NO;
+    CLDAvatarClearFramesIn(profile.viewIfLoaded);
+    objc_setAssociatedObject(profile, kLastProfileUID, @(uid), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    return YES;
+}
+
+void CLDAvatarLearnUser(id user, NSString *uid) {
+    // Called by the registry before a profile finishes rendering. Never bind a file name to a UID.
+    if (!NSThread.isMainThread || !user || !uid.length || !gAngelPics.count) return;
+    CLDPruneFrames(NO);
 }
 
 static CGRect CLDFrameVisibleBounds(UIView *host) {
@@ -1503,9 +1573,10 @@ static void CLDSyncFrameSpin(CALayer *rays, UIView *portrait) {
 }
 
 static void CLDAngelFollow(UIView *pic) {
-    CALayer *g = objc_getAssociatedObject(pic, kAngelKey);
+    CLDFrameBinding *binding = objc_getAssociatedObject(pic, kAngelKey);
+    CALayer *g = binding.layer;
     if (!g) return;
-    if (!pic.window || CLDInBanner(pic)) { CLDAngelOff(pic); return; }
+    if (!pic.window || CLDInBanner(pic) || !CLDFrameBindingMatches(pic, binding, NO)) { CLDAngelOff(pic); return; }
     if (gAvatarSuspended || !CLDVisualWindowReady(pic.window)) return;
     UIView *block = nil, *host = CLDAngelHost(pic, &block);
     if (!host || !block) { CLDAngelOff(pic); return; }
@@ -1569,14 +1640,24 @@ static void CLDAngelFollow(UIView *pic) {
     [CATransaction commit];
 }
 
-static void CLDAngelSet(UIView *pic, NSInteger kind) {
-    CALayer *g = objc_getAssociatedObject(pic, kAngelKey);
-    if (!kind || !pic.window || CLDInBanner(pic)) {
+static void CLDAngelSet(UIView *pic) {
+    if (!gSocialFrames && gFrame <= 0) { CLDAngelOff(pic); return; }
+    UIView *owner = nil;
+    uint64_t uid = CLDLiveFrameOwner(pic, &owner);
+    CLDFrameBinding *binding = objc_getAssociatedObject(pic, kAngelKey);
+    UIImage *image = uid ? ((UIImageView *)pic).image : nil;
+    if (binding && !CLDFrameMayRetain(binding.uid, uid, image && image == binding.image, owner && owner == binding.owner)) {
+        CLDAngelOff(pic);
+        binding = nil;
+    }
+    if (!uid || !owner || !image || !pic.window || CLDInBanner(pic) || gAvatarSuspended ||
+        !CLDVisualWindowReady(pic.window) || pic.bounds.size.width < 18 || fabs(pic.bounds.size.width - pic.bounds.size.height) > 3) {
         CLDAngelOff(pic);
         return;
     }
-    if (gAvatarSuspended || !CLDVisualWindowReady(pic.window)) return;
-    if (pic.bounds.size.width < 18 || fabs(pic.bounds.size.width - pic.bounds.size.height) > 3) return;
+    NSInteger kind = CLDFrameKindForUID(uid);
+    if (!kind) { CLDAngelOff(pic); return; }
+    CALayer *g = binding.layer;
     if (g && [[g valueForKey:@"cldKind"] integerValue] != kind) { CLDAngelOff(pic); g = nil; }
     if (!g) {
         g = [CALayer layer];
@@ -1584,20 +1665,28 @@ static void CLDAngelSet(UIView *pic, NSInteger kind) {
         [g setValue:@(kind) forKey:@"cldKind"];
         CALayer *rays = [CALayer layer];
         rays.contentsGravity = kCAGravityResize;
-        CABasicAnimation *b = [CABasicAnimation animationWithKeyPath:@"opacity"];
-        b.fromValue = @0.78;
-        b.toValue = @1.0;
-        b.duration = 2.6;
-        b.autoreverses = YES;
-        b.repeatCount = HUGE_VALF;
-        CLDCapRate(b, 30);
-        b.removedOnCompletion = NO;
-        b.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
-        [rays addAnimation:b forKey:@"cld.breathe"];
+        if (!CLDTheme.shared.reduceMotion && !CLDPerfMode()) {
+            CABasicAnimation *b = [CABasicAnimation animationWithKeyPath:@"opacity"];
+            b.fromValue = @0.88;
+            b.toValue = @1.0;
+            b.duration = 2.6;
+            b.autoreverses = YES;
+            b.repeatCount = HUGE_VALF;
+            CLDCapRate(b, 30);
+            b.removedOnCompletion = NO;
+            b.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
+            [rays addAnimation:b forKey:@"cld.breathe"];
+        }
         CALayer *base = [CALayer layer];
         [base addSublayer:rays];
         [g addSublayer:base];
-        objc_setAssociatedObject(pic, kAngelKey, g, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        binding = [CLDFrameBinding new];
+        binding.uid = uid;
+        binding.owner = owner;
+        binding.image = image;
+        binding.layer = g;
+        objc_setAssociatedObject(pic, kAngelKey, binding, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        CLDTrackFramedCell(pic);
         if (!gAngelPics) gAngelPics = [NSHashTable weakObjectsHashTable];
         [gAngelPics addObject:pic];
     }
@@ -1606,7 +1695,8 @@ static void CLDAngelSet(UIView *pic, NSInteger kind) {
 }
 
 static void CLDShapeAvatarEx(UIView *host, UIView *inner, BOOL byURL) {
-    if (!NSThread.isMainThread || gAvatarSuspended) return;
+    if (!NSThread.isMainThread || !host || gAvatarSuspended) return;
+    if (inner && inner != host && ![inner isDescendantOfView:host]) return;
     @try {
         UIWindow *window = host.window ?: inner.window;
         if (window && !CLDVisualWindowReady(window)) return;
@@ -1641,44 +1731,8 @@ static void CLDShapeAvatarEx(UIView *host, UIView *inner, BOOL byURL) {
         if (mine && !CLDMayShapeAvatar(target)) mine = 0;
         if (mine && byURL && !profile) mine = CLDURLIsAvatar(iv);
         {
-            NSString *uid = profile ? CLDProfileAvatarUID(profile) : CLDUIDString(gShapeUID);
-            NSString *file = CLDAvatarFile(iv);
-            if (!profile) {
-                if (uid && file) CLDFileUIDSet(file, uid);
-                else if (file) uid = CLDFileUIDGet(file);
-                if (!uid && file && [CLDMyAvatarFiles() containsObject:file]) uid = CLDRegistry.shared.currentUID;
-            }
-            NSInteger kind = CLDFrameKindForUID(uid);
-            BOOL ok = kind > 0 && (profile || !byURL || CLDURLIsAvatar(iv) == 1);
-            static const void *kAngelFileKey = &kAngelFileKey;
-            static const void *kAngelPicKey = &kAngelPicKey;
-            static const void *kAngelAtKey = &kAngelAtKey;
-            UIImage *shown = [iv isKindOfClass:UIImageView.class] ? iv.image : nil;
-            if (uid || profile) {
-                BOOL had = objc_getAssociatedObject(target, kAngelKey) != nil;
-                CLDAngelSet(target, ok ? kind : 0);
-                objc_setAssociatedObject(target, kAngelFileKey, ok ? file : nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
-                objc_setAssociatedObject(target, kAngelPicKey, ok && shown ? [NSValue valueWithNonretainedObject:shown] : nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                if (ok && !had) objc_setAssociatedObject(target, kAngelAtKey, @(CACurrentMediaTime()), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                if (ok != had) {
-                    static int said;
-                    if (said++ < 40) CLDLog(@"frame: glow %@ %@ in %@", ok ? @"on" : @"off", uid, NSStringFromClass(host.class));
-                }
-            } else if (objc_getAssociatedObject(target, kAngelKey)) {
-                NSString *had = objc_getAssociatedObject(target, kAngelFileKey);
-                NSValue *pic = objc_getAssociatedObject(target, kAngelPicKey);
-                BOOL samePicture = (file && had && [file isEqualToString:had]) || (shown && pic.nonretainedObjectValue == shown);
-                BOOL loading = !file && shown && CACurrentMediaTime() - [objc_getAssociatedObject(target, kAngelAtKey) doubleValue] < 2.5;
-                if (!samePicture && loading) {
-                    objc_setAssociatedObject(target, kAngelPicKey, [NSValue valueWithNonretainedObject:shown], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                    CLDAngelFollow(target);
-                } else if (!samePicture) {
-                    CLDAngelSet(target, NO);
-                    objc_setAssociatedObject(target, kAngelPicKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                    static int said;
-                    if (said++ < 40) CLDLog(@"frame: glow off in %@ (another picture, user unknown)", NSStringFromClass(host.class));
-                } else CLDAngelFollow(target);
-            }
+            if (profile || !byURL || CLDURLIsAvatar(iv) == 1) CLDAngelSet(target);
+            else CLDAngelOff(target);
             if (objc_getAssociatedObject(target, kDecoKey)) CLDPlaceDecoKind(target, 0);
             if (objc_getAssociatedObject(target, kBRingKey)) CLDSetBadgeRing(target, 0);
         }
@@ -1732,10 +1786,8 @@ static void CLDShapeAvatarEx(UIView *host, UIView *inner, BOOL byURL) {
     } @catch (__unused NSException *e) {}
 }
 
-static void CLDShapeAvatar(UIView *host, UIView *inner, id uid) {
-    gShapeUID = uid;
+static void CLDShapeAvatar(UIView *host, UIView *inner) {
     CLDShapeAvatarEx(host, inner, NO);
-    gShapeUID = nil;
 }
 
 static BOOL CLDReapplyProfileAvatar(UIView *picture) {
@@ -1820,6 +1872,7 @@ void CLDAvatarInit(void) {
             gDecoLink = nil;
             [gAngelLink invalidate];
             gAngelLink = nil;
+            for (UIView *pic in gAngelPics.allObjects) CLDAngelOff(pic);
         }];
     }
     for (NSNotificationName name in @[UIApplicationDidBecomeActiveNotification, UIApplicationProtectedDataDidBecomeAvailable,
@@ -1854,12 +1907,14 @@ void CLDAvatarInit(void) {
         }];
         if ([picks isEqualToDictionary:lastPicks ?: @{}]) return;
         lastPicks = [picks copy];
+        CLDPruneFrames(YES);
         gSocialFrames = [CLDRegistry.shared anyFrames];
         CLDRelayoutAllSoon();
     }];
     [center addObserverForName:CLDRegistrySharedChangedNotification object:nil queue:NSOperationQueue.mainQueue
                    usingBlock:^(__unused NSNotification *note) {
         BOOL previouslyHadFrames = gSocialFrames;
+        CLDPruneFrames(YES);
         gSocialFrames = [CLDRegistry.shared anyFrames];
         if (previouslyHadFrames || gSocialFrames) CLDRelayoutAllSoon();
     }];
@@ -1921,22 +1976,37 @@ static const void *kThoughtWasKey = &kThoughtWasKey;
 %hook TTKAvatarAvatarView
 - (void)layoutSubviews {
     %orig;
-    CLDShapeAvatar((UIView *)self, nil, CLDKV(CLDKV(self, @"props"), @"uid"));
+    CLDShapeAvatar((UIView *)self, nil);
 }
 - (void)setImage:(UIImage *)image {
     %orig;
-    CLDShapeAvatar((UIView *)self, nil, CLDKV(CLDKV(self, @"props"), @"uid"));
+    CLDShapeAvatar((UIView *)self, nil);
+}
+%end
+
+// UIKit can recycle a visible cell without detaching its image view from the window.
+%hook UITableViewCell
+- (void)prepareForReuse {
+    CLDResetFramedCell((UIView *)self);
+    %orig;
+}
+%end
+
+%hook UICollectionViewCell
+- (void)prepareForReuse {
+    CLDResetFramedCell((UIView *)self);
+    %orig;
 }
 %end
 
 %hook TTKCommentAvatarView
 - (void)layoutSublayersOfLayer:(CALayer *)layer {
     %orig;
-    if (layer == ((UIView *)self).layer) CLDShapeAvatar((UIView *)self, nil, nil);
+    if (layer == ((UIView *)self).layer) CLDShapeAvatar((UIView *)self, nil);
 }
 - (void)setImage:(UIImage *)image {
     %orig;
-    CLDShapeAvatar((UIView *)self, nil, nil);
+    CLDShapeAvatar((UIView *)self, nil);
 }
 %end
 
@@ -1944,10 +2014,10 @@ static const void *kThoughtWasKey = &kThoughtWasKey;
 - (void)layoutSubviews {
     %orig;
     UIView *inner = CLDKV(self, @"userAvatarView");
-    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil,
-                   CLDKV(CLDKV(CLDKV(self, @"model"), @"author"), @"userID"));
+    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil);
 }
 - (void)setModel:(id)model {
+    CLDAvatarClearFramesIn((UIView *)self);
     %orig;
     [(UIView *)self setNeedsLayout];
 }
@@ -1957,8 +2027,7 @@ static const void *kThoughtWasKey = &kThoughtWasKey;
 - (void)layoutSubviews {
     %orig;
     UIView *inner = CLDKV(self, @"avatarView");
-    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil,
-                   CLDKV(CLDKV(self, @"user"), @"userID"));
+    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil);
 }
 %end
 
@@ -1966,7 +2035,7 @@ static const void *kThoughtWasKey = &kThoughtWasKey;
 - (void)layoutSubviews {
     %orig;
     UIView *inner = CLDKV(self, @"avatarImageView");
-    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil, nil);
+    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil);
 }
 %end
 
@@ -2001,26 +2070,26 @@ static const void *kThoughtWasKey = &kThoughtWasKey;
 - (void)layoutSubviews {
     %orig;
     UIView *inner = CLDKV(self, @"imageView");
-    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil,
-                   CLDKV(CLDKV(self, @"model"), @"ttkAvatarUserID"));
+    CLDShapeAvatar((UIView *)self, [inner isKindOfClass:UIView.class] ? inner : nil);
 }
 %end
 
 void CLDAvatarShapeHost(UIView *host, UIViewController *profile) {
-    if (!host || !profile) return;
+    if (!host || !profile || ![host isDescendantOfView:profile.viewIfLoaded]) return;
     CLDAvatarWeakBox *owner = objc_getAssociatedObject(host, kProfileAvatarOwner);
     if (!owner) {
         owner = [CLDAvatarWeakBox new];
         objc_setAssociatedObject(host, kProfileAvatarOwner, owner, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
+    if (owner.obj != profile) CLDAvatarClearFramesIn(host);
     owner.obj = profile;
-    CLDShapeAvatar(host, nil, [CLDRegistry.shared uidFromUser:CLDSafeKV(profile, @"user")]);
+    CLDShapeAvatar(host, nil);
 }
 
 %hook _TtC17TikTokCommentImpl23TTKCommentNewAvatarView
 - (void)layoutSubviews {
     %orig;
-    CLDShapeAvatar((UIView *)self, nil, CLDKV(self, @"userID"));
+    CLDShapeAvatar((UIView *)self, nil);
 }
 %end
 
@@ -2055,6 +2124,8 @@ static BOOL CLDShareSheetAvatar(UIImageView *iv) {
 
 %hook UIImageView
 - (void)setImage:(UIImage *)image {
+    // Drop the detached overlay before a recycled or asynchronously updated image is displayed.
+    if (NSThread.isMainThread && objc_getAssociatedObject(self, kAngelKey)) CLDAngelOff((UIView *)self);
     %orig;
     if (!CLDHooksOn()) return;
     @try {
@@ -2079,14 +2150,7 @@ static BOOL CLDShareSheetAvatar(UIImageView *iv) {
         return;
     }
     if (CLDReapplyProfileAvatar(v)) return;
-    if ((gFrame <= 0 && !gSocialFrames) || !objc_getAssociatedObject(v, kWantDecoKey) || objc_getAssociatedObject(v, kDecoKey)) return;
-    __weak UIView *wv = v;
-    dispatch_async(dispatch_get_main_queue(), ^{
-        UIView *s = wv;
-        NSNumber *want = objc_getAssociatedObject(s, kWantDecoKey);
-        if (!s.window || !want || objc_getAssociatedObject(s, kDecoKey)) return;
-        @try { CLDPlaceDecoKind(s, [want respondsToSelector:@selector(integerValue)] ? want.integerValue : gFrame); } @catch (__unused NSException *e) {}
-    });
+    if (objc_getAssociatedObject(v, kWantDecoKey)) CLDPlaceDecoKind(v, 0);
 }
 - (void)layoutSubviews {
     %orig;
@@ -2123,7 +2187,7 @@ static BOOL CLDShareSheetAvatar(UIImageView *iv) {
 %hook TIKTOKProfileEditAvatarCell
 - (void)layoutSubviews {
     %orig;
-    CLDShapeAvatar((UIView *)self, nil, nil);
+    CLDShapeAvatar((UIView *)self, nil);
 }
 %end
 
@@ -2139,25 +2203,25 @@ static BOOL CLDShareSheetAvatar(UIImageView *iv) {
 - (void)layoutSubviews {
     %orig;
     UIView *c = CLDKV(self, @"contentView");
-    CLDShapeAvatar((UIView *)self, [c isKindOfClass:UIView.class] ? c : nil, nil);
+    CLDShapeAvatar((UIView *)self, [c isKindOfClass:UIView.class] ? c : nil);
 }
 - (void)didMoveToWindow {
     %orig;
     if (!((UIView *)self).window) return;
     UIView *c = CLDKV(self, @"contentView");
     UIView *inner = [c isKindOfClass:UIView.class] ? c : nil;
-    CLDShapeAvatar((UIView *)self, inner, nil);
+    CLDShapeAvatar((UIView *)self, inner);
     __weak UIView *ws = (UIView *)self, *wi = inner;
-    dispatch_async(dispatch_get_main_queue(), ^{ UIView *s = ws; if (s.window) CLDShapeAvatar(s, wi, nil); });
+    dispatch_async(dispatch_get_main_queue(), ^{ UIView *s = ws; if (s.window) CLDShapeAvatar(s, wi); });
 }
 %end
 
 static void CLDShapeTTKAvatar(id avatar) {
     UIView *iv = CLDKV(avatar, @"avatarImageView");
     if (![iv isKindOfClass:UIView.class]) return;
-    CLDShapeAvatar(iv, nil, nil);
+    CLDShapeAvatar(iv, nil);
     __weak UIView *w = iv;
-    dispatch_async(dispatch_get_main_queue(), ^{ UIView *s = w; if (s) CLDShapeAvatar(s, nil, nil); });
+    dispatch_async(dispatch_get_main_queue(), ^{ UIView *s = w; if (s) CLDShapeAvatar(s, nil); });
 }
 
 %hook TTKAvatar
@@ -2198,7 +2262,7 @@ static void CLDReshapeSkylight(id cell) {
 %hook TTKAvatarSocialAvatarView
 - (void)layoutSubviews {
     %orig;
-    CLDShapeAvatar((UIView *)self, nil, nil);
+    CLDShapeAvatar((UIView *)self, nil);
 }
 %end
 
@@ -2730,7 +2794,7 @@ static BOOL CLDIsStoryRing(UIView *v) {
     @try {
         for (UIView *wrap in ((UIView *)self).subviews) {
             UIImageView *iv = CLDFindImageView(wrap, 2);
-            if (iv && iv.bounds.size.width >= 12) CLDShapeAvatar(wrap, iv, nil);
+            if (iv && iv.bounds.size.width >= 12) CLDShapeAvatar(wrap, iv);
         }
     } @catch (__unused NSException *e) {}
 }

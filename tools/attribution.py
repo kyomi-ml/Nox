@@ -53,8 +53,8 @@ def main():
     for name,data in files():
         marker=style(name)
         if MARK in marker:
-            lines=data.decode('utf-8-sig').splitlines()
-            marks=[i for i,line in enumerate(lines) if line==marker]
+            lines=data.decode('utf-8-sig').rstrip().splitlines()
+            marks=[i for i,line in enumerate(lines) if line.strip()==marker]
             if len(marks)!=3 or marks[0]>2 or marks[-1]!=len(lines)-1 or (len(lines)>8 and not marks[0]+1<marks[1]<marks[-1]-1):
                 raise SystemExit('Check three author notices in '+name)
             marker='inline'

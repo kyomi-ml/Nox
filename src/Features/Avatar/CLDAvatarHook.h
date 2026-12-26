@@ -4,6 +4,8 @@
 void CLDAvatarInit(void);
 void CLDAvatarRefresh(void);
 void CLDAvatarShapeHost(UIView *host, UIViewController *profile);
+BOOL CLDAvatarProfileChanged(UIViewController *profile);
+void CLDAvatarClearFramesIn(UIView *container);
 void CLDRingNoteColors(UIView *border, NSArray *colors);
 void CLDRingNoteOriginal(UIView *border, NSArray *colors);
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.

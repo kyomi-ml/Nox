@@ -18,4 +18,9 @@ jobs:
       - run: |
           cc -std=c11 -Wall -Wextra -Werror -Isrc/Core tools/analysis/test-settings-search.c src/Core/CLDSettingsSearch.c -o "$RUNNER_TEMP/nox-search"
           "$RUNNER_TEMP/nox-search"
+      - run: |
+          cc -std=c11 -Wall -Wextra -Werror src/Features/Avatar/tests/test-frame-identity.c -o "$RUNNER_TEMP/nox-frame"
+          "$RUNNER_TEMP/nox-frame"
+          cc -std=c11 -Wall -Wextra -Werror src/UI/Components/tests/test-profile-banner.c -lm -o "$RUNNER_TEMP/nox-banner"
+          "$RUNNER_TEMP/nox-banner"
 # Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
