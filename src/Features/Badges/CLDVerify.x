@@ -338,6 +338,8 @@ typedef NS_ENUM(NSInteger, CLDStepState) { CLDStepWaiting, CLDStepRunning, CLDSt
 
 @interface CLDVerifyWindow : UIView
 @property (nonatomic, copy) void (^done)(BOOL verified);
+@property (nonatomic, copy) NSString *renewUID;
+@property (nonatomic, weak) UIWindow *sourceWindow;
 + (instancetype)shown;
 - (void)present;
 @end
@@ -349,6 +351,7 @@ typedef NS_ENUM(NSInteger, CLDStepState) { CLDStepWaiting, CLDStepRunning, CLDSt
     BOOL _running, _verified, _closing;
     int _tries;
 }
+static NSString *gManualRenewUID;
 static __weak CLDVerifyWindow *gShown;
 + (instancetype)shown { return gShown; }
 static UIButton *CLDVButton(NSString *title, BOOL filled) {
@@ -446,12 +449,13 @@ static UIButton *CLDVButton(NSString *title, BOOL filled) {
     [UIView animateWithDuration:p >= 0 ? 0.4 : 0 animations:^{ self->_bar.frame = CGRectMake(0, 0, W * now, 3); }];
 }
 - (void)present {
-    UIWindow *win = nil;
+    UIWindow *win = self.sourceWindow;
     for (UIScene *sc in UIApplication.sharedApplication.connectedScenes) {
+        if (win) break;
         if (![sc isKindOfClass:UIWindowScene.class]) continue;
         for (UIWindow *w in ((UIWindowScene *)sc).windows) if (w.isKeyWindow) win = w;
     }
-    if (!win) return;
+    if (!win) { if (self.done) self.done(NO); return; }
     gShown = self;
     self.frame = win.bounds;
     self.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
@@ -462,7 +466,7 @@ static UIButton *CLDVButton(NSString *title, BOOL filled) {
     _card.transform = CGAffineTransformMakeTranslation(0, _card.bounds.size.height + 40);
     [UIView animateWithDuration:0.45 delay:0 usingSpringWithDamping:0.86 initialSpringVelocity:0.4 options:0
                      animations:^{ self->_dim.alpha = 1; self->_card.transform = CGAffineTransformIdentity; } completion:nil];
-    if (CLDVerifyIsVerified()) [self showVerified];
+    if (!self.renewUID && CLDVerifyIsVerified()) [self showVerified];
 }
 - (void)dismiss {
     if (_closing) return;
@@ -501,6 +505,7 @@ static UIButton *CLDVButton(NSString *title, BOOL filled) {
 }
 - (void)primaryTap {
     if (_verified) { [self dismiss]; return; }
+    if (self.renewUID && ![self.renewUID isEqual:CLDRegistry.shared.currentUID]) { [self dismiss]; return; }
     if (_running) return;
     [self run];
 }
@@ -526,6 +531,7 @@ static UIButton *CLDVButton(NSString *title, BOOL filled) {
     });
 }
 - (void)post:(NSString *)code {
+    if (self.renewUID && ![self.renewUID isEqual:CLDRegistry.shared.currentUID]) { [self dismiss]; return; }
     NSString *why = CLDVerifyPostAllowed();
     if (why) { [self fail:_sPost message:why]; return; }
     NSArray *vids = CLDVerifyVideos();
@@ -578,10 +584,13 @@ static UIButton *CLDVButton(NSString *title, BOOL filled) {
     });
 }
 - (void)manualTap {
+    if (self.renewUID && ![self.renewUID isEqual:CLDRegistry.shared.currentUID]) { [self dismiss]; return; }
     __weak typeof(self) ws = self;
     CLDVerifyAsk(NO, ^(NSString *code, NSString *err) {
         CLDVerifyWindow *s = ws;
+        if (!s || s->_closing || (s.renewUID && ![s.renewUID isEqual:CLDRegistry.shared.currentUID])) return;
         if (!code) { if (s) [s fail:s->_sCode message:err]; return; }
+        gManualRenewUID = s.renewUID;
         UIPasteboard.generalPasteboard.string = code;
         NSString *aweme = [CLDSettings.shared objectForKey:@"verify.aweme"];
         if (![aweme isKindOfClass:NSString.class] || !aweme.length) aweme = CLDVerifyVideos().firstObject;
@@ -600,27 +609,39 @@ static UIButton *CLDVButton(NSString *title, BOOL filled) {
 }
 @end
 
-void CLDVerifyPresent(__unused UIViewController *from, void (^done)(BOOL verified)) {
-    if (CLDVerifyIsVerified()) { if (done) done(YES); return; }
-    if ([CLDVerifyWindow shown]) return;
+void CLDVerifyPresentForAccount(UIViewController *from, BOOL renew, void (^done)(BOOL verified)) {
+    if (!renew && CLDVerifyIsVerified()) { if (done) done(YES); return; }
+    if ([CLDVerifyWindow shown]) { if (done) done(NO); return; }
     CLDVerifyWindow *w = [CLDVerifyWindow new];
+    w.sourceWindow = from.viewIfLoaded.window;
+    w.renewUID = renew ? CLDRegistry.shared.currentUID : nil;
     w.done = done;
     [w present];
 }
 
+void CLDVerifyPresent(UIViewController *from, void (^done)(BOOL verified)) {
+    CLDVerifyPresentForAccount(from, NO, done);
+}
+
 #pragma mark - a code written by hand
 
-static void CLDVerifyAutoCheck(int attempt) {
+static BOOL CLDVerifyNeedsCheck(NSString *uid) {
+    return [uid isEqual:CLDRegistry.shared.currentUID] && CLDVLiveCode(uid) &&
+           (!CLDVerifyToken(uid) || [uid isEqual:gManualRenewUID]);
+}
+static void CLDVerifyAutoCheck(int attempt, NSString *uid) {
     static const double waits[] = { 2, 4, 6, 10, 15 };
-    if (attempt >= (int)(sizeof waits / sizeof waits[0]) || CLDVerifyIsVerified()) return;
+    if (attempt >= (int)(sizeof waits / sizeof waits[0]) || !CLDVerifyNeedsCheck(uid)) return;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(waits[attempt] * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        if (CLDVerifyIsVerified()) return;
+        if (!CLDVerifyNeedsCheck(uid)) return;
         CLDVerifyCheck(^(NSInteger result, NSString *msg) {
+            if (![uid isEqual:CLDRegistry.shared.currentUID]) return;
             if (result == 1) {
+                if ([uid isEqual:gManualRenewUID]) gManualRenewUID = nil;
                 [[CLDDownloadHUD showInKeyWindow] finishWithTitle:CLDL(@"Аккаунт подтверждён") subtitle:CLDL(@"комментарий с кодом удалён")];
                 return;
             }
-            if (result == 0 || !msg) { CLDVerifyAutoCheck(attempt + 1); return; }
+            if (result == 0 || !msg) { CLDVerifyAutoCheck(attempt + 1, uid); return; }
             [[CLDDownloadHUD showInKeyWindow] failWithTitle:msg];
         });
     });
@@ -633,14 +654,14 @@ static void CLDVerifyAutoCheck(int attempt) {
     @try {
         if (error || !comment) return;
         NSString *uid = [CLDRegistry.shared currentUID], *code = CLDVLiveCode(uid);
-        if (!code || CLDVerifyToken(uid) || [CLDVerifyWindow shown]) return;
+        if (!code || !CLDVerifyNeedsCheck(uid) || [CLDVerifyWindow shown]) return;
         id text = CLDSafeKV(comment, @"content");
         if (![text isKindOfClass:NSString.class] || [(NSString *)text rangeOfString:code options:NSCaseInsensitiveSearch].location == NSNotFound) return;
         id cid = CLDSafeKV(comment, @"commentID"), aweme = CLDSafeKV(comment, @"awemeID") ?: CLDSafeKV(self, @"awemeId");
         gCodeCid = [cid isKindOfClass:NSString.class] ? [cid copy] : nil;
         gCodeAweme = [aweme isKindOfClass:NSString.class] ? [aweme copy] : nil;
         CLDLog(@"verify: the code was posted by hand (comment %@ under %@), checking", gCodeCid ?: @"?", gCodeAweme ?: @"?");
-        CLDVerifyAutoCheck(0);
+        CLDVerifyAutoCheck(0, uid);
     } @catch (__unused NSException *e) {}
 }
 %end

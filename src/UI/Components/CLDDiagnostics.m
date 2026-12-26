@@ -73,8 +73,11 @@
         dispatch_async(dispatch_get_main_queue(), ^{
             typeof(self) owner = weakSelf;
             if (!owner || owner->_generation != generation) return;
-            owner->_connection = ok ? [NSString stringWithFormat:@"HTTP 200 · %.0f ms",elapsed] :
-                CLDLocalized(@"No valid response", @"Нет корректного ответа", @"有効な応答なし");
+            NSString *result = ok ? @"HTTP 200" : error ?
+                [NSString stringWithFormat:@"%@ %ld", error.domain, (long)error.code] :
+                [NSString stringWithFormat:@"HTTP %ld · %@", (long)status, CLDLocalized(@"Invalid response", @"Ошибка ответа", @"応答エラー")];
+            NSString *port = (response.URL.port ?: url.port).stringValue ?: @"443";
+            owner->_connection = [NSString stringWithFormat:@"%@ · %@:%@ · %.0f ms", result, [response.URL.host isEqual:@"edge.yukihoshi.online"] ? @"edge" : @"api", port, elapsed];
             owner.navigationItem.rightBarButtonItem.enabled = YES;
             [owner reload];
         });

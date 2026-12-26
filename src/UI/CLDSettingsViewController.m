@@ -74,6 +74,7 @@ BOOL CLDVerifyIsVerified(void);
 void CLDVerifyProbe(void (^done)(BOOL available));
 BOOL CLDVerifyAvailable(void);
 void CLDVerifyPresent(UIViewController *from, void (^done)(BOOL verified));
+void CLDVerifyPresentForAccount(UIViewController *from, BOOL renew, void (^done)(BOOL verified));
 BOOL CLDSocialLastWasOtherDevice(void);
 void CLDSocialRequestRebind(void (^done)(BOOL ok, NSString *msg));
 void CLDSocialSetRec(NSString *uid, BOOL on, NSString *reason, void (^done)(BOOL ok, NSString *msg));
@@ -143,6 +144,7 @@ static const NSInteger kGrantedPage = 25;
 
 BOOL CLDDeviceHas120Hz(void);
 @interface CLDSettingsViewController () <UIDocumentPickerDelegate, UIColorPickerViewControllerDelegate, PHPickerViewControllerDelegate, UIGestureRecognizerDelegate, UIScrollViewDelegate>
+@property (nonatomic) BOOL telegramBusy;
 @property (nonatomic, copy) NSString *pickingColorKey;
 @property (nonatomic, strong) UIColor *pickedColor;
 @property (nonatomic, copy) NSArray<NSString *> *pickingBadge;
@@ -1328,7 +1330,7 @@ static NSString *CLDCloudDate(id value) {
 static NSString *CLDCloudGiftStatus(id raw) {
     if (![raw isKindOfClass:NSDictionary.class]) return nil;
     NSDictionary *status = raw;
-    NSString *state = status[@"state"];
+    NSString *state = [status[@"state"] isKindOfClass:NSString.class] ? status[@"state"] : nil;
     NSString *summary = [state isEqualToString:@"syncing"] ? CLDL(@"Подарки обновляются") :
         [state isEqualToString:@"failed"] ? CLDL(@"Импорт подарков не завершился") :
         [state isEqualToString:@"ready"] ? CLDL(@"Подарки синхронизированы") : CLDL(@"Подарки ещё не импортированы");
@@ -1459,29 +1461,79 @@ static NSString *CLDCloudBackupError(NSInteger status) {
     });
 }
 
-- (void)telegramAction:(NSString *)action {
+- (void)telegramIssue:(NSString *)message uid:(NSString *)uid renew:(BOOL)renew {
+    __weak typeof(self) ws = self;
+    [self whenNoSheet:^{
+        if (![uid isEqual:CLDRegistry.shared.currentUID]) return;
+        NSString *action = renew ? CLDLocalized(@"Verify account", @"Подтвердить аккаунт", @"アカウントを確認") :
+            CLDLocalized(@"Check status", @"Проверить статус", @"状態を確認");
+        [CLDSheet showConfirmFrom:ws title:CLDL(@"Telegram") message:message confirmTitle:action
+                       cancelTitle:CLDL(@"Отмена") onConfirm:^{
+            [ws whenNoSheet:^{
+                if ([uid isEqual:CLDRegistry.shared.currentUID]) [ws checkTelegramRenewing:renew];
+            } tries:0];
+        }];
+    } tries:0];
+}
+
+- (void)telegramRequest:(NSDictionary *)body uid:(NSString *)uid success:(void (^)(NSDictionary *))success {
+    if (self.telegramBusy || !self.viewIfLoaded.window || !uid.length || ![uid isEqual:CLDRegistry.shared.currentUID]) return;
+    self.telegramBusy = YES;
+    CLDDownloadHUD *progress = [CLDDownloadHUD showInKeyWindow];
+    [progress setTitle:CLDL(@"Telegram") subtitle:[body[@"action"] isEqual:@"status"] ?
+        CLDLocalized(@"Checking link…", @"Проверяем привязку…", @"連携を確認中…") :
+        CLDLocalized(@"Please wait…", @"Подожди немного…", @"お待ちください…")];
+    __weak typeof(self) ws = self;
+    CLDProfileRequest(@"/account/telegram", body, ^(NSInteger status, NSDictionary *j) {
+        [progress hideForShareSheet];
+        ws.telegramBusy = NO;
+        if (!ws.viewIfLoaded.window || ![uid isEqual:CLDRegistry.shared.currentUID]) return;
+        BOOL renew = status == 401 || (status == 403 && [j[@"error"] isEqual:@"verify_required"]);
+        NSString *error = nil;
+        if (renew) error = CLDLocalized(@"Please verify this TikTok account again to manage Telegram.",
+            @"Чтобы управлять Telegram, подтверди этот аккаунт TikTok ещё раз.", @"Telegramを管理するにはTikTokアカウントを再確認してください。");
+        else if (status == 429) error = CLDLocalized(@"Too many requests. Try again later.", @"Слишком много запросов. Попробуй позже.", @"しばらくしてからもう一度お試しください。");
+        else if (status == 403) error = CLDLocalized(@"Access denied for this account.", @"Для этого аккаунта доступ закрыт.", @"このアカウントではアクセスできません。");
+        else if ([j[@"error"] isEqual:@"bad_profile"]) error = CLDLocalized(@"Open your TikTok profile and try again.", @"Открой свой профиль TikTok и попробуй снова.", @"TikTokプロフィールを開いてからもう一度お試しください。");
+        else if ([j[@"error"] isEqual:@"telegram_gifts_unavailable"]) error = CLDL(@"Импорт подарков не завершился");
+        else if (status == 409) error = CLDL(@"Telegram уже привязан или аккаунт изменился");
+        else if (status != 200) error = CLDL(@"Сервер не ответил. Проверь интернет и попробуй снова.");
+        else if (!j || j[@"error"] ||
+                 ([body[@"action"] isEqual:@"status"] && (![j[@"linked"] isKindOfClass:NSNumber.class] ||
+                    (j[@"notifications"] && ![j[@"notifications"] isKindOfClass:NSNumber.class]))) ||
+                 ([body[@"action"] isEqual:@"notifications"] && ![j[@"notifications"] isKindOfClass:NSNumber.class]) ||
+                 ([body[@"action"] isEqual:@"unlink"] && ![j[@"linked"] isEqual:@NO]))
+            error = CLDLocalized(@"Unexpected response. Check the link status again.", @"Не удалось прочитать ответ. Проверь статус привязки ещё раз.", @"連携状態をもう一度確認してください。");
+        if (error) { [ws telegramIssue:error uid:uid renew:renew]; return; }
+        [ws whenNoSheet:^{
+            if ([uid isEqual:CLDRegistry.shared.currentUID]) success(j);
+        } tries:0];
+    });
+}
+
+- (void)telegramAction:(NSString *)action uid:(NSString *)uid {
     __weak typeof(self) ws = self;
     NSString *handle = CLDRegistry.shared.currentUsername ?: @"";
-    CLDProfileRequest(@"/account/telegram", @{@"action": action, @"handle": handle}, ^(NSInteger status, NSDictionary *j) {
-        CLDDownloadHUD *hud;
-        if (status != 200) {
-            hud = [CLDDownloadHUD showInKeyWindow];
-            NSString *giftError = [j[@"error"] isEqual:@"telegram_gifts_unavailable"] ? CLDL(@"Импорт подарков не завершился") : nil;
-            [hud failWithTitle:giftError ?: (status == 409 ? CLDL(@"Telegram уже привязан или аккаунт изменился") : CLDL(@"Сервер не ответил. Проверь интернет и попробуй снова."))];
-            return;
-        }
+    [self telegramRequest:@{@"action": action, @"handle": handle} uid:uid success:^(NSDictionary *j) {
         if ([action isEqualToString:@"link"]) {
             NSURL *url = [j[@"url"] isKindOfClass:NSString.class] ? [NSURL URLWithString:j[@"url"]] : nil;
-            if ([url.host isEqualToString:@"t.me"] && [url.scheme isEqualToString:@"https"])
-                [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
+            NSString *failure = CLDLocalized(@"The Telegram link could not be opened. Check your connection and try again.",
+                @"Не удалось открыть ссылку Telegram. Проверь соединение и попробуй снова.", @"Telegramのリンクを開けませんでした。接続を確認してもう一度お試しください。");
+            if (![url.host.lowercaseString isEqual:@"t.me"] || ![url.scheme.lowercaseString isEqual:@"https"] ||
+                url.user || url.password || url.port || url.path.length < 2 || ![url.query hasPrefix:@"start=link_"]) {
+                [ws telegramIssue:failure uid:uid renew:NO];
+                return;
+            }
+            [UIApplication.sharedApplication openURL:url options:@{} completionHandler:^(BOOL opened) {
+                if (!opened) [ws telegramIssue:failure uid:uid renew:NO];
+            }];
         } else {
             CLDProfileExtrasRefresh();
-            hud = [CLDDownloadHUD showInKeyWindow];
-            [hud finishWithTitle:[action isEqualToString:@"unlink"] ? CLDL(@"Telegram отвязан") : CLDL(@"Подарки обновлены")
+            [[CLDDownloadHUD showInKeyWindow] finishWithTitle:[action isEqualToString:@"unlink"] ? CLDL(@"Telegram отвязан") : CLDL(@"Подарки обновлены")
                         subtitle:CLDCloudGiftStatus(j[@"giftStatus"])];
             [ws rebuild];
         }
-    });
+    }];
 }
 
 - (void)telegramNotificationSettings:(BOOL)enabled forUID:(NSString *)uid {
@@ -1497,34 +1549,34 @@ static NSString *CLDCloudBackupError(NSInteger status) {
                           actions:labels symbols:enabled ? @[@"bell.slash", @"checkmark"] : @[@"checkmark", @"bell"]
                       destructive:-1 onPick:^(NSInteger index) {
             if (index < 0 || index > 1 || index == (NSInteger)enabled || ![uid isEqualToString:CLDRegistry.shared.currentUID]) return;
-            CLDProfileRequest(@"/account/telegram", @{@"action": @"notifications", @"enabled": @(index == 1)},
-                              ^(NSInteger status, NSDictionary *result) {
-                if (![uid isEqualToString:CLDRegistry.shared.currentUID]) return;
-                CLDDownloadHUD *hud = [CLDDownloadHUD showInKeyWindow];
-                if (status == 200) [hud finishWithTitle:title subtitle:labels[[result[@"notifications"] boolValue] ? 1 : 0]];
-                else [hud failWithTitle:CLDL(@"Сервер не ответил. Проверь интернет и попробуй снова.")];
-            });
+            [ws telegramRequest:@{@"action": @"notifications", @"enabled": @(index == 1)} uid:uid success:^(NSDictionary *result) {
+                [[CLDDownloadHUD showInKeyWindow] finishWithTitle:title subtitle:labels[[result[@"notifications"] boolValue] ? 1 : 0]];
+            }];
         }];
     } tries:0];
 }
 
 - (void)manageTelegram {
-    if (!CLDRegistry.shared.currentUID.length) {
+    [self checkTelegramRenewing:NO];
+}
+
+- (void)checkTelegramRenewing:(BOOL)renew {
+    if (self.telegramBusy || !self.viewIfLoaded.window) return;
+    NSString *uid = [CLDRegistry.shared.currentUID copy];
+    if (!uid.length) {
         [[CLDDownloadHUD showInKeyWindow] failWithTitle:CLDL(@"Войдите в аккаунт TikTok")];
         return;
     }
-    NSString *uid = CLDRegistry.shared.currentUID;
     __weak typeof(self) ws = self;
-    CLDVerifyPresent(self, ^(BOOL verified) {
+    CLDVerifyPresentForAccount(self, renew, ^(BOOL verified) {
         if (!verified || ![uid isEqualToString:CLDRegistry.shared.currentUID]) return;
-        CLDProfileRequest(@"/account/telegram", @{@"action": @"status"}, ^(NSInteger status, NSDictionary *j) {
-            if (![uid isEqualToString:CLDRegistry.shared.currentUID]) return;
-            if (status != 200) {
-                [[CLDDownloadHUD showInKeyWindow] failWithTitle:CLDL(@"Сервер не ответил. Проверь интернет и попробуй снова.")];
-                return;
-            }
+        [ws telegramRequest:@{@"action": @"status"} uid:uid success:^(NSDictionary *j) {
             if (![j[@"linked"] boolValue]) {
-                [ws telegramAction:@"link"];
+                NSString *detail = CLDLocalized(@"Telegram is not linked. Open the bot to confirm the link.",
+                    @"Telegram не привязан. Подтверди привязку в боте.", @"Telegramは未連携です。ボットで連携を確認してください。");
+                [CLDSheet showConfirmFrom:ws title:CLDL(@"Telegram") message:detail
+                    confirmTitle:CLDLocalized(@"Link Telegram", @"Привязать Telegram", @"Telegramを連携")
+                    cancelTitle:CLDL(@"Отмена") onConfirm:^{ [ws telegramAction:@"link" uid:uid]; }];
                 return;
             }
             NSString *name = [j[@"username"] isKindOfClass:NSString.class] ? j[@"username"] : nil;
@@ -1537,14 +1589,15 @@ static NSString *CLDCloudBackupError(NSInteger status) {
                               actions:@[CLDL(@"Обновить подарки"), notices, CLDL(@"Отвязать Telegram")]
                               symbols:@[@"gift", notifications ? @"bell" : @"bell.slash", @"link.badge.minus"] destructive:2 onPick:^(NSInteger i) {
                 if (![uid isEqualToString:CLDRegistry.shared.currentUID]) return;
-                if (i == 0) [ws telegramAction:@"gifts"];
+                if (i == 0) [ws telegramAction:@"gifts" uid:uid];
                 if (i == 1) [ws telegramNotificationSettings:notifications forUID:uid];
                 if (i == 2) [ws whenNoSheet:^{
+                    if (![uid isEqual:CLDRegistry.shared.currentUID]) return;
                     [CLDSheet showConfirmFrom:ws title:CLDL(@"Отвязать Telegram") message:CLDL(@"Подарки исчезнут из профиля")
-                                 confirmTitle:CLDL(@"Отвязать Telegram") cancelTitle:CLDL(@"Отмена") onConfirm:^{ [ws telegramAction:@"unlink"]; }];
+                                 confirmTitle:CLDL(@"Отвязать Telegram") cancelTitle:CLDL(@"Отмена") onConfirm:^{ [ws telegramAction:@"unlink" uid:uid]; }];
                 } tries:0];
             }];
-        });
+        }];
     });
 }
 

@@ -218,6 +218,108 @@ static CLDAPIRoute CLDRouteForRequest(NSURLRequest *request) {
 }
 #endif
 
+#if !defined(KYOTOK_API_RELAY)
+// Probe only the public catalog. Never race an authenticated request or retry a mutation.
+@interface CLDNoxDirectDelegate : NSObject <NSURLSessionTaskDelegate>
+@end
+@implementation CLDNoxDirectDelegate
+- (void)URLSession:(__unused NSURLSession *)session task:(__unused NSURLSessionTask *)task
+    willPerformHTTPRedirection:(__unused NSHTTPURLResponse *)response newRequest:(__unused NSURLRequest *)request
+    completionHandler:(void (^)(NSURLRequest *))completionHandler {
+    completionHandler(nil);
+}
+@end
+
+static dispatch_queue_t CLDDirectQueue(void) {
+    static dispatch_queue_t queue;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ queue = dispatch_queue_create("online.yukihoshi.nox.direct", DISPATCH_QUEUE_SERIAL); });
+    return queue;
+}
+static NSURLSession *CLDDirectSession(void) {
+    static NSURLSession *session;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSURLSessionConfiguration *cfg = NSURLSessionConfiguration.ephemeralSessionConfiguration;
+        cfg.waitsForConnectivity = NO;
+        cfg.HTTPCookieStorage = nil;
+        cfg.HTTPShouldSetCookies = NO;
+        cfg.URLCredentialStorage = nil;
+        cfg.URLCache = nil;
+        cfg.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;
+        cfg.HTTPMaximumConnectionsPerHost = 6;
+        session = [NSURLSession sessionWithConfiguration:cfg delegate:[CLDNoxDirectDelegate new] delegateQueue:nil];
+    });
+    return session;
+}
+static NSTimeInterval gDirectExpires;
+static NSUInteger gDirectPort;
+// A route identifier is internal. Each URL is always one of the same operator's TLS origins.
+enum { CLDEdgeDirect = 3 };
+static void CLDUseOrigin(NSURLComponents *parts, NSUInteger route) {
+    parts.host = route == CLDEdgeDirect ? @"edge.yukihoshi.online" : @"api.yukihoshi.online";
+    parts.port = route == 443 ? @443 : @60000;
+}
+static NSMutableArray *gDirectQueue;
+typedef void (^CLDPortChoice)(NSUInteger port);
+static void CLDChooseDirect(CLDPortChoice completion) {
+    if (gDirectPort && NSProcessInfo.processInfo.systemUptime < gDirectExpires) {
+        completion(gDirectPort);
+        return;
+    }
+    if (gDirectQueue) {
+        if (gDirectQueue.count < 64) [gDirectQueue addObject:[completion copy]];
+        else completion(60000);
+        return;
+    }
+    gDirectQueue = [NSMutableArray arrayWithObject:[completion copy]];
+    __block BOOL resolved = NO;
+    __block NSUInteger pending = 3;
+    for (NSNumber *port in @[@60000, @443, @(CLDEdgeDirect)]) {
+        NSURLComponents *url = [NSURLComponents componentsWithString:KYOTOK_DEFAULT_SERVER];
+        CLDUseOrigin(url, port.unsignedIntegerValue);
+        url.path = @"/release";
+        NSURLRequest *probe = [NSURLRequest requestWithURL:url.URL cachePolicy:NSURLRequestReloadIgnoringLocalCacheData timeoutInterval:4];
+        [[CLDDirectSession() dataTaskWithRequest:probe completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+            BOOL success = !error && [response isKindOfClass:NSHTTPURLResponse.class] &&
+                [(NSHTTPURLResponse *)response statusCode] == 200 && data.length && data.length < 1024 * 1024;
+            id body = success ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+            BOOL valid = [body isKindOfClass:NSDictionary.class] && [body[@"releases"] isKindOfClass:NSArray.class];
+            dispatch_async(CLDDirectQueue(), ^{
+                if (resolved) return;
+                pending--;
+                if (!valid && pending) return;
+                resolved = YES;
+                gDirectPort = valid ? port.unsignedIntegerValue : 60000;
+                gDirectExpires = NSProcessInfo.processInfo.systemUptime + (valid ? 120 : 8);
+                NSArray *waiting = gDirectQueue;
+                gDirectQueue = nil;
+                for (CLDPortChoice callback in waiting) callback(gDirectPort);
+            });
+        }] resume];
+    }
+}
+static void CLDRequestDirect(NSURLRequest *request, NSUInteger port, BOOL mayRetry, CLDAPICompletion done) {
+    NSURLComponents *parts = [NSURLComponents componentsWithURL:request.URL resolvingAgainstBaseURL:NO];
+    CLDUseOrigin(parts, port);
+    NSMutableURLRequest *direct = [request mutableCopy];
+    direct.URL = parts.URL;
+    [[CLDDirectSession() dataTaskWithRequest:direct completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+        BOOL unavailable = !response && [error.domain isEqualToString:NSURLErrorDomain] &&
+            (error.code == NSURLErrorTimedOut || error.code == NSURLErrorCannotConnectToHost ||
+             error.code == NSURLErrorNetworkConnectionLost || error.code == NSURLErrorCannotFindHost);
+        if (unavailable) {
+            dispatch_async(CLDDirectQueue(), ^{ if (gDirectPort == port) gDirectExpires = 0; });
+            if (mayRetry && !request.HTTPBody && !request.HTTPBodyStream && [request.HTTPMethod isEqual:@"GET"]) {
+                CLDRequestDirect(request, port == 60000 ? 443 : 60000, NO, done);
+                return;
+            }
+        }
+        done(data, response, error);
+    }] resume];
+}
+#endif
+
 void CLDAPITransportRequest(NSURLRequest *request, CLDAPICompletion completion) {
 #if defined(KYOTOK_API_RELAY)
     CLDAPIRoute route = CLDRouteForRequest(request);
@@ -237,6 +339,16 @@ void CLDAPITransportRequest(NSURLRequest *request, CLDAPICompletion completion) 
                     });
                 });
             });
+        });
+        return;
+    }
+#else
+    NSURL *url = request.URL;
+    if ([url.scheme.lowercaseString isEqual:@"https"] && [url.host.lowercaseString isEqual:@"api.yukihoshi.online"] &&
+        url.port.integerValue == 60000 && !url.user && !url.password && ![request valueForHTTPHeaderField:@"Host"]) {
+        NSURLRequest *snapshot = [request copy];
+        dispatch_async(CLDDirectQueue(), ^{
+            CLDChooseDirect(^(NSUInteger port) { CLDRequestDirect(snapshot, port, YES, completion); });
         });
         return;
     }

@@ -1,7 +1,7 @@
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
 #define CLD_VERSION @"1.1.1"
-#define CLD_BUILD 223
-#define CLD_RELEASE_ID @"cc-223"
+#define CLD_BUILD 224
+#define CLD_RELEASE_ID @"cc-224"
 
 #define CLD_UPDATE_NAME @"Nox"
 #define CLD_TIKTOK_VERSION @"48.3.0"

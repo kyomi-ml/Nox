@@ -838,62 +838,73 @@ static NSString *CLDLoose(NSString *s) {
     return out.lowercaseString;
 }
 
-// The native string, copy action, mention picker and account identity are never rewritten.
-@interface CLDNoxAlias : NSObject
-@property(nonatomic, weak) UIViewController *profile;
-@property(nonatomic, weak) UILabel *label;
-@property(nonatomic, copy) NSString *uid, *nativeName, *alias;
+// Nox names never change TikTok's text model, copy action, mentions or account handle.
+// Keep a separate companion label when the source name was only one or two glyphs.
+@interface CLDNoxAliasLabel : UILabel
+@property(nonatomic, weak) UILabel *nativeLabel;
+@property(nonatomic, copy) NSString *userID;
 @end
-@implementation CLDNoxAlias
+@implementation CLDNoxAliasLabel
 @end
 
-static char kAlias, kBoundAliases;
+static char kBoundAliases;
 static void CLDClearNoxAliases(UIViewController *owner) {
-    for (CLDNoxAlias *item in objc_getAssociatedObject(owner, &kBoundAliases)) {
-        UILabel *label = item.label;
-        if (label && objc_getAssociatedObject(label, &kAlias) == item) {
-            objc_setAssociatedObject(label, &kAlias, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-            [label setNeedsDisplay];
-        }
-    }
+    CLDNoxAliasLabel *label = objc_getAssociatedObject(owner, &kBoundAliases);
+    if (!label) return;
+    CLDApplyNickTo(label, nil);
+    [label removeFromSuperview];
     objc_setAssociatedObject(owner, &kBoundAliases, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }
 
-static void CLDBindAlias(UIViewController *owner, UIView *target, CLDUserStyle *style) {
-    if (!style.noxDisplayName.length || !style.uid.length || ![target isKindOfClass:UILabel.class]) return;
-    UILabel *label = (UILabel *)target;
-    if ([label.text hasPrefix:@"@"] || !label.text.length) return;
-    CLDNoxAlias *item = [CLDNoxAlias new];
-    item.profile = owner; item.label = label; item.uid = style.uid;
-    item.nativeName = label.text; item.alias = style.noxDisplayName;
-    NSMutableArray *aliases = objc_getAssociatedObject(owner, &kBoundAliases);
-    if (!aliases) {
-        aliases = [NSMutableArray array];
-        objc_setAssociatedObject(owner, &kBoundAliases, aliases, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+static void CLDBindAlias(UIViewController *owner, UIView *target, UIView *avatar, CLDUserStyle *style) {
+    NSString *alias = style.noxDisplayName;
+    if (!alias.length || !style.uid.length || ![target isKindOfClass:UILabel.class] ||
+        [target isKindOfClass:CLDNoxAliasLabel.class] || !target.window) {
+        CLDClearNoxAliases(owner);
+        return;
     }
-    [aliases addObject:item];
-    objc_setAssociatedObject(label, &kAlias, item, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    [label setNeedsDisplay];
-}
-
-static BOOL CLDDrawAlias(UILabel *label, CGRect rect, CLDNoxAlias *item) {
-    UIViewController *owner = item.profile;
-    if (!owner || ![label isDescendantOfView:owner.viewIfLoaded] || ![item.nativeName isEqual:label.text] ||
-        ![CLDSettings.shared boolForKey:@"feature.badges"] ||
-        ![item.uid isEqual:[CLDRegistry.shared uidFromUser:CLDValue(owner, @"user")]] ||
-        ![item.alias isEqual:[CLDRegistry.shared noxCosmeticsForUID:item.uid][@"displayName"]]) return NO;
-    UIFont *font = label.font;
-    if (!font || rect.size.width < 18 || rect.size.height < 9) return NO;
-    CGFloat width = [item.alias sizeWithAttributes:@{NSFontAttributeName:font}].width;
-    if (width > rect.size.width) font = [font fontWithSize:MAX(font.pointSize * 0.75, font.pointSize * rect.size.width / width)];
-    NSMutableParagraphStyle *paragraph = [NSMutableParagraphStyle new];
-    paragraph.alignment = label.textAlignment;
-    paragraph.lineBreakMode = NSLineBreakByTruncatingTail;
-    rect.origin.y += round((rect.size.height - font.lineHeight) * 0.5);
-    rect.size.height = ceil(font.lineHeight);
-    [item.alias drawInRect:rect withAttributes:@{NSFontAttributeName:font,
-        NSParagraphStyleAttributeName:paragraph, NSForegroundColorAttributeName:label.textColor ?: UIColor.labelColor}];
-    return YES;
+    UILabel *label = (UILabel *)target;
+    if (!label.text.length || [label.text hasPrefix:@"@"] || [alias isEqualToString:label.text]) {
+        CLDClearNoxAliases(owner);
+        return;
+    }
+    UIView *host = target.superview;
+    for (int i = 0; host && host.superview && i < 9 && host.bounds.size.width < 225; i++) host = host.superview;
+    if (!host) { CLDClearNoxAliases(owner); return; }
+    CGRect box = [target convertRect:target.bounds toView:host];
+    CGFloat edge = host.bounds.size.width - 6;
+    CGFloat start = CLDTextMaxX(target, host) + 32;
+    if (avatar && avatar.window == target.window) {
+        CGRect face = [avatar convertRect:avatar.bounds toView:host];
+        if (CGRectGetMinX(face) > start && CGRectGetMaxY(face) > CGRectGetMinY(box) &&
+            CGRectGetMinY(face) < CGRectGetMaxY(box)) edge = MIN(edge, CGRectGetMinX(face) - 13);
+    }
+    CGFloat available = edge - start;
+    if (available < 66 || box.size.height < 8) { CLDClearNoxAliases(owner); return; }
+    CLDNoxAliasLabel *aliasLabel = objc_getAssociatedObject(owner, &kBoundAliases);
+    if (!aliasLabel || aliasLabel.nativeLabel != label || ![aliasLabel.userID isEqualToString:style.uid]) {
+        CLDClearNoxAliases(owner);
+        aliasLabel = [CLDNoxAliasLabel new];
+        aliasLabel.nativeLabel = label;
+        aliasLabel.userID = style.uid;
+        aliasLabel.userInteractionEnabled = NO;
+        aliasLabel.accessibilityLabel = CLDLocalized(@"Nox display name", @"Визуальный ник Nox", @"Nox 表示名");
+        aliasLabel.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
+        aliasLabel.adjustsFontSizeToFitWidth = YES;
+        aliasLabel.minimumScaleFactor = 0.70;
+        aliasLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+        aliasLabel.textColor = UIColor.labelColor;
+        objc_setAssociatedObject(aliasLabel, kHandledKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(owner, &kBoundAliases, aliasLabel, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    if (![aliasLabel.text isEqualToString:alias]) {
+        aliasLabel.text = alias;
+        aliasLabel.accessibilityValue = alias;
+    }
+    CGFloat width = ceil([alias sizeWithAttributes:@{NSFontAttributeName:aliasLabel.font}].width) + 5;
+    aliasLabel.frame = CGRectMake(round(start), round(CGRectGetMidY(box)-12), MIN(available,width), 24);
+    if (aliasLabel.superview != host) [host addSubview:aliasLabel];
+    CLDApplyNickTo(aliasLabel, style);
 }
 
 static __weak UIViewController *gLastProfileVC;
@@ -960,14 +971,15 @@ static void CLDBadgeProfile(UIViewController *vc) {
             [nickLabels addObject:l];
         else if (handle && [t hasPrefix:@"@"] && [[CLDRegistry normalizeUsername:t] isEqualToString:handle]) handleLabel = l;
     }
-    CLDClearNoxAliases(vc);
+    UIView *primary = nil;
     for (UIView *l in nickLabels) {
-        if (handleLabel && [uidNow isEqual:style.uid] && ![nickKey hasPrefix:@"@"]) CLDBindAlias(vc, l, style);
+        if (!primary && [l isKindOfClass:UILabel.class] && ![l isKindOfClass:CLDNoxAliasLabel.class]) primary = l;
         objc_setAssociatedObject(l, kHandledKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(l, kNameUIDKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         CLDHideBadges(l);
         CLDApplyNickTo(l, style);
     }
+    CLDBindAlias(vc, handleLabel && [uidNow isEqual:style.uid] ? primary : nil, avatar, style);
     if (style && (!handleLabel || !nickLabels.count)) {
         static const void *kRetry = &kRetry;
         NSInteger n = [objc_getAssociatedObject(vc, kRetry) integerValue];
@@ -1128,6 +1140,7 @@ static void CLDKeepNick(UILabel *l, BOOL sizeOnly) {
 }
 
 static void CLDGenericNote(UILabel *l, NSString *text) {
+    if ([l isKindOfClass:CLDNoxAliasLabel.class]) return;
     if (!NSThread.isMainThread || ![CLDSettings.shared boolForKey:@"feature.badges"]) return;
     NSString *uid = text.length >= 3 && text.length <= 60 ? [CLDRegistry.shared uidForDisplayName:text] : nil;
     if (uid && !CLDGenericCandidate(l)) uid = nil;
@@ -1182,11 +1195,6 @@ static void CLDSweepNick(UILabel *l) {
             CLDKeepNick(l, NO);
         } @catch (__unused NSException *e) {}
         gLabelHookDepth--;
-    }
-    if (NSThread.isMainThread) {
-        CLDNoxAlias *item = objc_getAssociatedObject(self, &kAlias);
-        @try { if (item && CLDDrawAlias((UILabel *)self, rect, item)) return; }
-        @catch (__unused NSException *e) {}
     }
     %orig;
 }
