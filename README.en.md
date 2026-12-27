@@ -1,5 +1,5 @@
 <!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->
-[Русский](README.md) · [Download the IPA · 1.1.1](https://github.com/kyomi-ml/Nox/releases/download/v1.1.1/Nox_1.1.1_cc-225.ipa) · [Mirror](https://edge.yukihoshi.online:60000/) · [Watch with sound · 15 seconds](https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4)
+[Русский](README.md) · [Download the IPA · 1.1.2](https://github.com/kyomi-ml/Nox/releases/download/v1.1.2/Nox_1.1.2_cc-226.ipa) · [Mirror](https://edge.yukihoshi.online:60000/) · [Watch with sound · 15 seconds](https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4)
 
 [![Nox for iPhone](docs/assets/nox.png)](https://edge.yukihoshi.online:60000/glass/nox-preview-111.mp4)
 
@@ -7,7 +7,7 @@
 
 Nox puts four of your favorite TikTok actions in one place. Organize saved media, choose your video export quality and try a new tab layout before applying it.
 
-[**Nox 1.1.1 · cc-225**](https://github.com/kyomi-ml/Nox/releases/tag/v1.1.1) is available for TikTok **48.3.0**. Tested on an iPhone with iOS 27.4. The right edge of the feed is clear again. [Download the MP4](https://raw.githubusercontent.com/kyomi-ml/Nox/main/docs/assets/nox.mp4). The film uses real screens from Nox 1.1.0.
+[**Nox 1.1.2 · cc-226**](https://github.com/kyomi-ml/Nox/releases/tag/v1.1.2) is available for TikTok **48.3.0**. Tested on an iPhone with iOS 27.4. Nox now checks the account ID for notification badges, keeps your frame choice during network errors and places report controls above the keyboard. [Download the MP4](https://raw.githubusercontent.com/kyomi-ml/Nox/main/docs/assets/nox.mp4). The film uses real screens from Nox 1.1.0.
 
 This build uses a third-party TikTok package. Two detected third-party modules were removed. The original package could not be independently authenticated against an Apple distribution.
 
