@@ -61,9 +61,15 @@ def check(path):
         for name, source in artwork.items():
             if archive.read(base + name) != source.read_bytes():
                 raise ValueError(f"Artwork mismatch: {name}")
+        fonts = ("Manrope", "Onest", "Rubik", "Shippori Mincho", "Shippori Mincho Bold",
+                 "Zen Maru Gothic", "Zen Maru Gothic Bold")
+        for font in fonts:
+            file = font + ".ttf"
+            if archive.read(base + file) != (HERE / "fonts" / file).read_bytes():
+                raise ValueError(f"Bundled font mismatch: {file}")
         if archive.testzip() is not None:
             raise ValueError("Archive CRC mismatch")
-        print(f"{release}: {len(names)} entries, {len(artwork)} matching images, metadata and CRC OK")
+        print(f"{release}: {len(names)} entries, {len(artwork)} matching images, {len(fonts)} fonts, metadata and CRC OK")
 
 
 if __name__ == "__main__":
