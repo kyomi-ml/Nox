@@ -28,14 +28,13 @@ python3 -B Core/gen-compat.py --check
 make -j"${KYOTOK_BUILD_JOBS:-2}" FINALPACKAGE=1 2>&1 | tail -15
 
 cd "$ROOT"
-bash "$ROOT/tools/sign-build.sh" "$ROOT/src/.theos/obj/arm64/KyoTok.dylib"
-
 DYLIB="$ROOT/src/.theos/obj/arm64/KyoTok.dylib"
 OUT="$ROOT/build/out"
 mkdir -p "$OUT"
 
 WORK=$(mktemp -d)
 trap 'rm -rf -- "$WORK"' EXIT
+bash "$ROOT/tools/sign-build.sh" "$DYLIB" "$WORK/signed-additions.plist"
 SOURCE="$WORK/source"
 PACKED_IPA="$WORK/Nox_${VER}_${RELEASE_ID}.ipa"
 unzip -q "$INPUT_IPA" -d "$SOURCE"
@@ -58,7 +57,7 @@ rm -rf -- "$SOURCE"
 # Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
 cyan -i "$WORK/prepared.ipa" -o "$PACKED_IPA" "${CYAN_MODULE[@]}" \
   -b com.zhiliaoapp.musically -n Nox -m 15.0 -e -q -c 0 -s \
-  -l "$ROOT/build/info-additions.plist" --overwrite
+  -l "$WORK/signed-additions.plist" --overwrite
 rm -f -- "$WORK/prepared.ipa"
 
 APPDIR=$(unzip -Z1 "$PACKED_IPA" | awk -F/ '$2 ~ /\.app$/ && !d {d=$1"/"$2} END{print d}')

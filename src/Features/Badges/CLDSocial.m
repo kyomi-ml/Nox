@@ -9,7 +9,7 @@
 #import <Security/Security.h>
 
 static NSDictionary *gMe, *gRec;
-static NSUInteger gMeRevision, gMeRead, gMeAppliedRead;
+static NSUInteger gMeRevision, gMeRead, gMeAppliedRead, gRecAppliedRead;
 
 static NSString *CLDSocialBase(void) {
     id o = [CLDSettings.shared objectForKey:@"badges.serverURL"];
@@ -28,15 +28,39 @@ BOOL CLDVerifyAvailable(void);
 static BOOL gNeedsVerify;
 BOOL CLDSocialNeedsVerify(void) { return gNeedsVerify; }
 
+// A 429/503 JSON error must never replace a good snapshot (notably framePick=off).
+static BOOL CLDValidSocialMap(NSDictionary *doc, BOOL complete) {
+    if (![doc isKindOfClass:NSDictionary.class] || (!doc.count && !complete)) return NO;
+    static NSCharacterSet *invalidUID;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        invalidUID = [NSCharacterSet characterSetWithCharactersInString:@"0123456789"].invertedSet;
+    });
+    for (NSString *uid in doc) {
+        if (![uid isKindOfClass:NSString.class] || !uid.length || uid.length > 30 ||
+            [uid rangeOfCharacterFromSet:invalidUID].location != NSNotFound) return NO;
+        NSDictionary *entry = doc[uid];
+        if (![entry isKindOfClass:NSDictionary.class] || entry[@"error"] || (!entry.count && !complete)) return NO;
+        id frame = entry[@"framePick"];
+        if (frame && (![frame isKindOfClass:NSString.class] || ![frame length])) return NO;
+        if (entry[@"order"] && ![entry[@"order"] isKindOfClass:NSArray.class]) return NO;
+        if (entry[@"custom"] && ![entry[@"custom"] isKindOfClass:NSDictionary.class]) return NO;
+    }
+    return [NSPropertyListSerialization propertyList:doc isValidForFormat:NSPropertyListBinaryFormat_v1_0];
+}
+
 static void CLDFetch(NSString *path, void (^done)(NSDictionary *)) {
     NSString *base = CLDSocialBase();
     if (!base) return;
     NSString *url = [NSString stringWithFormat:@"%@%@?t=%lld", base, path, (long long)(NSDate.date.timeIntervalSince1970 / 20)];
     NSURLRequest *req = [NSURLRequest requestWithURL:[NSURL URLWithString:url]
                                          cachePolicy:NSURLRequestReloadIgnoringLocalCacheData timeoutInterval:15];
-    CLDAPITransportRequest(req, ^(NSData *d, __unused NSURLResponse *r, __unused NSError *e) {
-        id j = d ? [NSJSONSerialization JSONObjectWithData:d options:0 error:nil] : nil;
-        if (![j isKindOfClass:NSDictionary.class]) return;
+    CLDAPITransportRequest(req, ^(NSData *d, NSURLResponse *r, NSError *e) {
+        NSHTTPURLResponse *http = [r isKindOfClass:NSHTTPURLResponse.class] ? (NSHTTPURLResponse *)r : nil;
+        if (e || http.statusCode != 200 || !d.length) return;
+        BOOL complete = [[http valueForHTTPHeaderField:@"X-Nox-Snapshot"] isEqual:@"complete"];
+        id j = [NSJSONSerialization JSONObjectWithData:d options:0 error:nil];
+        if (!CLDValidSocialMap(j, complete)) return;
         dispatch_async(dispatch_get_main_queue(), ^{ done(j); });
     });
 }
@@ -77,6 +101,8 @@ void CLDSocialRefresh(void) {
         [NSNotificationCenter.defaultCenter postNotificationName:@"CLDSocialChanged" object:nil];
     });
     CLDFetch(@"/rec.json", ^(NSDictionary *j) {
+        if (read < gRecAppliedRead) return;
+        gRecAppliedRead = read;
         gRec = CLDRecWithOverrides(j);
         [CLDSettings.shared setObject:j forKey:@"social.recCache"];
         [NSNotificationCenter.defaultCenter postNotificationName:@"CLDSocialChanged" object:nil];
@@ -87,8 +113,8 @@ static void CLDSocialLoadCache(void) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         id m = [CLDSettings.shared objectForKey:@"social.meCache"], r = [CLDSettings.shared objectForKey:@"social.recCache"];
-        if (!gMe && [m isKindOfClass:NSDictionary.class]) gMe = m;
-        if (!gRec && [r isKindOfClass:NSDictionary.class]) gRec = r;
+        if (!gMe && CLDValidSocialMap(m, YES)) gMe = m;
+        if (!gRec && CLDValidSocialMap(r, YES)) gRec = r;
     });
 }
 

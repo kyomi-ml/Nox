@@ -38,6 +38,7 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
 @end
 
 @implementation CLDReleaseReportForm {
+    UIScrollView *_viewport;
     UITextField *_screen;
     UITextView *_steps;
     UILabel *_count, *_status;
@@ -59,6 +60,7 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
     _send = buttons[1];
 
     UIScrollView *scroll = [UIScrollView new];
+    _viewport = scroll;
     scroll.translatesAutoresizingMaskIntoConstraints = NO;
     scroll.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
     [self.view addSubview:scroll];
@@ -67,11 +69,9 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
     body.spacing = 10;
     body.translatesAutoresizingMaskIntoConstraints = NO;
     [scroll addSubview:body];
-    NSLayoutConstraint *bottom = [scroll.bottomAnchor constraintEqualToAnchor:area.bottomAnchor];
-    bottom.priority = UILayoutPriorityDefaultHigh;
     [NSLayoutConstraint activateConstraints:@[
-        [scroll.topAnchor constraintEqualToAnchor:area.topAnchor], bottom,
-        [scroll.bottomAnchor constraintLessThanOrEqualToAnchor:self.view.keyboardLayoutGuide.topAnchor constant:-8],
+        [scroll.topAnchor constraintEqualToAnchor:area.topAnchor],
+        [scroll.bottomAnchor constraintEqualToAnchor:area.bottomAnchor],
         [scroll.leadingAnchor constraintEqualToAnchor:area.leadingAnchor],
         [scroll.trailingAnchor constraintEqualToAnchor:area.trailingAnchor],
         [body.topAnchor constraintEqualToAnchor:scroll.contentLayoutGuide.topAnchor],
@@ -92,6 +92,7 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
     _screen.textColor = theme.textPrimary;
     _screen.font = [theme bodyFontOfSize:16 weight:UIFontWeightRegular];
     _screen.returnKeyType = UIReturnKeyNext;
+    _screen.inputAccessoryView = [self inputToolbar];
     _screen.delegate = self;
     [_screen addTarget:self action:@selector(fieldsChanged) forControlEvents:UIControlEventEditingChanged];
     [body addArrangedSubview:_screen];
@@ -107,6 +108,7 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
     _steps.textContainerInset = UIEdgeInsetsMake(12, 12, 12, 12);
     _steps.layer.cornerRadius = 16;
     _steps.delegate = self;
+    _steps.inputAccessoryView = [self inputToolbar];
     [body addArrangedSubview:_steps];
     [_steps.heightAnchor constraintGreaterThanOrEqualToConstant:124].active = YES;
     _count = CLDReportLabel(nil, theme.textMuted, 12, UIFontWeightMedium);
@@ -137,7 +139,29 @@ static UILabel *CLDReportLabel(NSString *text, UIColor *color, CGFloat size, UIF
     [_share addTarget:self action:@selector(shareDraft) forControlEvents:UIControlEventTouchUpInside];
     [body addArrangedSubview:_share];
     [self fieldsChanged];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(revealInput:)
+                                              name:UIKeyboardDidChangeFrameNotification object:nil];
 }
+
+- (UIToolbar *)inputToolbar {
+    UIToolbar *bar = [UIToolbar new];
+    bar.items = @[[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil],
+                  [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(finishInput)]];
+    [bar sizeToFit];
+    return bar;
+}
+
+- (void)finishInput { [self.view endEditing:YES]; }
+
+- (void)revealInput:(__unused NSNotification *)note {
+    UIView *field = _steps.isFirstResponder ? (UIView *)_steps : _screen;
+    if (!field.isFirstResponder || !self.view.window) return;
+    CGRect rect = [field convertRect:field.bounds toView:_viewport];
+    [_viewport scrollRectToVisible:CGRectInset(rect, 0, -6) animated:!UIAccessibilityIsReduceMotionEnabled()];
+}
+
+- (void)textViewDidBeginEditing:(__unused UITextView *)textView { [self revealInput:nil]; }
+- (void)textFieldDidBeginEditing:(__unused UITextField *)textField { [self revealInput:nil]; }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     if (textField == _screen) [_steps becomeFirstResponder];

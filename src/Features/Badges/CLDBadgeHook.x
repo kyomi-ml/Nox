@@ -202,9 +202,11 @@ void CLDNickParticles(UIView *label, BOOL want, NSArray<NSNumber *> *stops);
 static void CLDApplyNickTo(UIView *label, CLDUserStyle *style) {
     if (![label isKindOfClass:UIView.class] || ![label respondsToSelector:@selector(setTextColor:)]) return;
     @try { CLDNickGlow(label, style); } @catch (__unused NSException *e) {}
-    NSArray<NSNumber *> *flow = CLDNoxStops(style.noxEffect) ?: @[@(CLDRich(style.nickHex)), @(CLDRich(style.nickHex2))];
-    @try { CLDNickSheen(label, style.hasNickColor && style.nickGradient, flow, style.noxEffect); } @catch (__unused NSException *e) {}
-    @try { CLDNickParticles(label, style.hasNickColor && style.nickGradient, flow); } @catch (__unused NSException *e) {}
+    NSArray<NSNumber *> *flow = CLDNoxStops(style.noxEffect);
+    // A two-colour palette is static. Pass NO on a transition to remove both existing layers.
+    BOOL animated = style.hasNickColor && style.nickGradient && flow.count > 1;
+    @try { CLDNickSheen(label, animated, flow, style.noxEffect); } @catch (__unused NSException *e) {}
+    @try { CLDNickParticles(label, animated, flow); } @catch (__unused NSException *e) {}
     UIColor *orig = objc_getAssociatedObject(label, kOrigColorKey);
     objc_setAssociatedObject(label, kNickStyleKey, style.hasNickColor ? style : nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(label, kNickSizeKey, [NSValue valueWithCGSize:label.bounds.size], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -805,6 +807,10 @@ static CLDUserStyle *CLDStyleWithRec(CLDUserStyle *style, NSString *uid) {
     s.nickHex = style.nickHex;
     s.nickHex2 = style.nickHex2;
     s.nickGradient = style.nickGradient;
+    s.noxEffect = style.noxEffect;
+    s.noxVerified = style.noxVerified;
+    s.noxDisplayName = style.noxDisplayName;
+    s.nickPaletteID = style.nickPaletteID;
     return s;
 }
 
@@ -1042,32 +1048,12 @@ static BOOL CLDGenericCandidate(UILabel *l) {
     int up = 0;
     for (UIView *v = l.superview; v && up < 10; v = v.superview, up++) {
         NSString *n = NSStringFromClass(v.class);
+        // Notice labels have their own bounded, event-based identity check.
+        if ([n containsString:@"Notice"] || [n containsString:@"Activity"] ||
+            [n containsString:@"Viewer"] || [n containsString:@"Repost"]) return NO;
         if (([n containsString:@"Edit"] && ![n containsString:@"EditLabel"]) || [n hasPrefix:@"CLD"] || [v isKindOfClass:UITextField.class]) return NO;
     }
     return YES;
-}
-
-static BOOL CLDAnyUserNear(UIView *label) {
-    UIResponder *r = label;
-    for (int up = 0; r && up < 14; up++, r = r.nextResponder) {
-        if (CLDUserIn(r)) return YES;
-        for (NSString *k in @[@"model", @"viewModel", @"item", @"cellModel", @"data", @"comment", @"chat", @"user", @"author", @"repostUser", @"repost"]) {
-            id v = CLDGet(r, k);
-            if (v && (CLDUserIn(v) || CLDUserIn(CLDGet(v, @"model")))) return YES;
-        }
-    }
-    return NO;
-}
-static BOOL CLDInRepostPanel(UIView *v) {
-    for (int i = 0; v && i < 30; i++, v = v.superview)
-        if ([NSStringFromClass(v.class) containsString:@"Repost"]) return YES;
-    return NO;
-}
-static BOOL CLDNearIsOK(UILabel *l, NSString *text, NSString *uid) {
-    NSString *near = CLDAccountUIDNear(l, text);
-    if (near) return [near isEqualToString:uid];
-    if (CLDAnyUserNear(l)) return NO;
-    return [text hasPrefix:@"@"] || CLDInRepostPanel(l);
 }
 
 static void CLDSkipStreakIn(UIView *host, UIView *v, UIView *skip, CGFloat midY, CGFloat half, int depth, CGFloat *x) {
@@ -1096,7 +1082,7 @@ static void CLDGenericPlace(UILabel *l) {
     NSString *uid = objc_getAssociatedObject(l, kNameUIDKey);
     CLDBadgeView *row = objc_getAssociatedObject(l, kBadgeKey);
     if (!uid || !l.superview || !l.window || objc_getAssociatedObject(l, kHandledKey)) { row.hidden = YES; return; }
-    if (![[CLDRegistry.shared uidForDisplayName:CLDTextOf(l)] isEqualToString:uid] || !CLDNearIsOK(l, CLDTextOf(l), uid)) {
+    if (!CLDGenericCandidate(l) || ![CLDAccountUIDNear(l, CLDTextOf(l)) isEqualToString:uid]) {
         objc_setAssociatedObject(l, kNameUIDKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         CLDApplyNickTo(l, nil);
         row.hidden = YES;
@@ -1105,12 +1091,6 @@ static void CLDGenericPlace(UILabel *l) {
     CLDUserStyle *style = [CLDRegistry.shared styleForUID:uid];
     CLDApplyNickTo(l, style);
     if (!style || l.bounds.size.width < 1) { row.hidden = YES; return; }
-    // A name match alone cannot vouch for a Nox identity.
-    if (style.noxVerified && ![uid isEqualToString:CLDAccountUIDNear(l, CLDTextOf(l))]) {
-        style.badges = [style.badges filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(CLDBadgeDef *d, __unused NSDictionary *bindings) {
-            return ![d.bid isEqualToString:@"nox_verified"];
-        }]];
-    }
     for (UIView *v = l.superview; v; v = v.superview) {
         NSString *n = NSStringFromClass(v.class);
         if ([n containsString:@"NavigationBarTitle"] || [n containsString:@"NavBar"] || [v isKindOfClass:UINavigationBar.class]) { row.hidden = YES; return; }

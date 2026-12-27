@@ -187,6 +187,11 @@ UILayoutGuide *CLDEditorChrome(UIViewController *editor, NSString *title, NSArra
     UILayoutGuide *safe = view.safeAreaLayoutGuide;
     UILayoutGuide *content = [UILayoutGuide new];
     [view addLayoutGuide:content];
+    // Keep the action row visible above a docked keyboard, including while it is dragged.
+    NSLayoutConstraint *resting = [footer.bottomAnchor constraintEqualToAnchor:safe.bottomAnchor constant:-12];
+    resting.priority = UILayoutPriorityDefaultHigh;
+    NSLayoutConstraint *keyboard = [footer.bottomAnchor constraintLessThanOrEqualToAnchor:view.keyboardLayoutGuide.topAnchor constant:-8];
+    keyboard.priority = UILayoutPriorityRequired - 1;
     [NSLayoutConstraint activateConstraints:@[
         [heading.topAnchor constraintEqualToAnchor:safe.topAnchor constant:14],
         [accent.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor constant:16],
@@ -197,7 +202,9 @@ UILayoutGuide *CLDEditorChrome(UIViewController *editor, NSString *title, NSArra
         [heading.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-16],
         [footer.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor constant:16],
         [footer.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-16],
-        [footer.bottomAnchor constraintEqualToAnchor:safe.bottomAnchor constant:-12],
+        resting, keyboard,
+        [footer.bottomAnchor constraintLessThanOrEqualToAnchor:safe.bottomAnchor constant:-12],
+        [footer.topAnchor constraintGreaterThanOrEqualToAnchor:heading.bottomAnchor constant:24],
         [footer.heightAnchor constraintEqualToConstant:48],
         [content.topAnchor constraintEqualToAnchor:heading.bottomAnchor constant:12],
         [content.bottomAnchor constraintEqualToAnchor:footer.topAnchor constant:-12],

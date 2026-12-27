@@ -5,6 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 KEY="${KYOTOK_SIGN_KEY:-$HOME/.config/kyotok/release-signing.pem}"
 DYLIB="${1:-$ROOT/src/.theos/obj/arm64/KyoTok.dylib}"
 PLIST="$ROOT/build/info-additions.plist"
+OUTPUT="${2:?usage: sign-build.sh <dylib> <new-plist-path>}"
 TOOLDIR="$ROOT/tools/signtool"
 
 [ -f "$KEY" ]   || { echo "ABORT: signing key not found at $KEY (generate it once, keep it out of the repo)"; exit 1; }
@@ -44,14 +45,16 @@ fi
 SIG_B64="$(base64 -w0 < "$TMP/sig.der")"
 HASH_B64="$(printf '%s' "$HEX" | xxd -r -p | base64 -w0)"
 
-python3 -I - "$PLIST" "$SIG_B64" "$HASH_B64" <<'PY'
+python3 -I - "$PLIST" "$SIG_B64" "$HASH_B64" "$OUTPUT" <<'PY'
 import plistlib, sys
-path, sig, h = sys.argv[1:4]
-d = plistlib.load(open(path, 'rb'))
+path, sig, h, output = sys.argv[1:]
+with open(path, 'rb') as template:
+    d = plistlib.load(template)
 d['KyoTokBuildSignature'] = sig
 d['KyoTokBuildHash'] = h
-plistlib.dump(d, open(path, 'wb'))
-print('wrote KyoTokBuildSignature / KyoTokBuildHash to', path)
+with open(output, 'xb') as signed:
+    plistlib.dump(d, signed)
+print('wrote KyoTokBuildSignature / KyoTokBuildHash to', output)
 PY
 
 echo "self-verify: OK"

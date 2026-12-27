@@ -19,15 +19,22 @@ static inline NSArray<NSNumber *> *CLDNoxStops(NSString *name) {
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
 static inline NSString *CLDNoxDisplayName(id value) {
     if (![value isKindOfClass:NSString.class] || ![value length] || [value length] > 128) return nil;
-    NSString *clean = [value stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    if (!clean.length || [clean hasPrefix:@"@"] ||
-        [clean rangeOfCharacterFromSet:NSCharacterSet.controlCharacterSet].location != NSNotFound ||
-        [clean rangeOfCharacterFromSet:NSCharacterSet.newlineCharacterSet].location != NSNotFound) return nil;
-    __block NSUInteger n = 0;
-    [clean enumerateSubstringsInRange:NSMakeRange(0, clean.length) options:NSStringEnumerationByComposedCharacterSequences
-        usingBlock:^(__unused NSString *ch, __unused NSRange r, __unused NSRange full, BOOL *stop) {
-            if (++n > 32) *stop = YES;
-        }];
-    return n <= 32 ? clean : nil;
+    // Match visualName in appearance.mjs: NFC, ECMAScript trim and Unicode scalar count.
+    static NSCharacterSet *trim;
+    static NSRegularExpression *invalid, *visible;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        trim = [NSCharacterSet characterSetWithCharactersInString:
+                @"\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"];
+        invalid = [NSRegularExpression regularExpressionWithPattern:@"[\\p{C}\\p{Zl}\\p{Zp}\u2800\u3164\u115f\u1160\uffa0✔✓☑✅]" options:0 error:nil];
+        visible = [NSRegularExpression regularExpressionWithPattern:@"[\\p{L}\\p{N}\\p{So}]" options:0 error:nil];
+    });
+    NSString *clean = [[value precomposedStringWithCanonicalMapping] stringByTrimmingCharactersInSet:trim];
+    NSUInteger bytes = [clean lengthOfBytesUsingEncoding:NSUTF32LittleEndianStringEncoding];
+    if (!bytes || bytes > 32 * sizeof(uint32_t) || [clean hasPrefix:@"@"] || !invalid) return nil;
+    NSRange range = NSMakeRange(0, clean.length);
+    if ([invalid firstMatchInString:clean options:0 range:range] ||
+        ![visible firstMatchInString:clean options:0 range:range]) return nil;
+    return clean;
 }
 // Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.

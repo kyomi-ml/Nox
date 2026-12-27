@@ -7,6 +7,7 @@
 #import "CLDRegistry.h"
 #import "CLDBadgeView.h"
 #import "CLDTheme.h"
+#import "CLDSafeKV.h"
 
 static __thread BOOL gInNotice = NO;
 
@@ -29,29 +30,67 @@ static NSMutableAttributedString *CLDWithoutOurBadges(NSAttributedString *a) {
     return m;
 }
 static const void *kNoticeDoneKey = &kNoticeDoneKey;
-static const void *kNoticeNickKey = &kNoticeNickKey;
+static const void *kNoticeBaseKey = &kNoticeBaseKey;
+static const void *kOutsideNotice = &kOutsideNotice;
 static void CLDStyleNoticeLabel(UIView *l);
 static void CLDStyleNoticeLabelLater(UIView *l) {
     __weak UIView *wl = l;
     dispatch_async(dispatch_get_main_queue(), ^{ UIView *v = wl; if (v) { @try { CLDStyleNoticeLabel(v); } @catch (__unused NSException *e) {} } });
 }
 
-static const void *kNoticeRowKey = &kNoticeRowKey;
-static BOOL CLDInNoticeRowWalk(UIView *v);
-static BOOL CLDInNoticeRow(UIView *v) {
-    NSNumber *known = objc_getAssociatedObject(v, kNoticeRowKey);
-    if (known) return known.boolValue;
-    BOOL ok = CLDInNoticeRowWalk(v);
-    if (v.window) objc_setAssociatedObject(v, kNoticeRowKey, @(ok), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    return ok;
-}
-static BOOL CLDInNoticeRowWalk(UIView *v) {
-    for (int i = 0; v && i < 8; i++, v = v.superview) {
+static UIView *CLDNoticeRow(UIView *v) {
+    if (objc_getAssociatedObject(v, kOutsideNotice)) return nil;
+    UIView *label = v;
+    UIView *row = nil;
+    for (int i = 0; v && i < 10; i++, v = v.superview) {
         NSString *n = NSStringFromClass(v.class);
         if ([n containsString:@"Notice"] || [n containsString:@"Activity"] || [n containsString:@"Viewer"] ||
-            [n containsString:@"Repost"]) return YES;
+            [n containsString:@"Repost"]) row = v;
+        if ([v isKindOfClass:UITableViewCell.class] || [v isKindOfClass:UICollectionViewCell.class]) {
+            if (row) return v;
+            break;
+        }
     }
-    return NO;
+    if (!row) objc_setAssociatedObject(label, kOutsideNotice, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    return row;
+}
+
+// Only the event's actor identifies the account. The nickname just locates the
+// text range. Never walk into a parent controller or fall back to a name index.
+static NSString *CLDNoticeActor(UIView *row, NSString *text, NSString **name) {
+    NSMutableArray *models = [NSMutableArray arrayWithObject:row];
+    for (NSString *key in @[@"noticeModel", @"notice", @"model", @"viewModel", @"cellModel", @"item"]) {
+        id model = CLDSafeKV(row, key);
+        if (!model) continue;
+        [models addObject:model];
+        id event = CLDSafeKV(model, @"notice") ?: CLDSafeKV(model, @"model");
+        if (event) [models addObject:event];
+    }
+    NSString *uid = nil, *matched = nil;
+    for (id model in models) {
+        for (NSString *field in @[@"fromUser", @"sender", @"actor", @"user", @"userModel", @"repostUser"]) {
+            id actor = CLDSafeKV(model, field);
+            if (!actor) continue;
+            id raw = CLDSafeKV(actor, @"userID") ?: CLDSafeKV(actor, @"uid") ?: CLDSafeKV(actor, @"userId");
+            NSString *candidate = [raw isKindOfClass:NSNumber.class] ? [raw stringValue] : raw;
+            if (![candidate isKindOfClass:NSString.class] || !candidate.length || candidate.length > 30 ||
+                ![candidate isEqual:[CLDRegistry.shared uidFromUser:actor]]) continue;
+            if (uid && ![uid isEqual:candidate]) return nil;
+            uid = candidate;
+            for (NSString *key in @[@"nickname", @"imDisplayName"]) {
+                NSString *nick = CLDSafeKV(actor, key);
+                if (![nick isKindOfClass:NSString.class] || !nick.length || nick.length > text.length) continue;
+                NSRange span = [text rangeOfString:nick options:NSAnchoredSearch | NSLiteralSearch];
+                if (span.location != 0 || (text.length > span.length &&
+                    ![NSCharacterSet.whitespaceAndNewlineCharacterSet characterIsMember:[text characterAtIndex:span.length]])) continue;
+                if (matched && ![matched isEqual:nick]) return nil;
+                matched = nick;
+            }
+        }
+    }
+    if (!matched) return nil;
+    *name = matched;
+    return uid;
 }
 
 static UIImage *CLDGradientImage(CGSize size, uint32_t c1, uint32_t c2) {
@@ -118,26 +157,36 @@ static NSString *CLDTextOfAny(UIView *l) {
     return [t isKindOfClass:NSString.class] ? t : nil;
 }
 
+static void CLDWriteNoticeLabel(UIView *label, NSAttributedString *text) {
+    gInNotice = YES;
+    @try { [label setValue:text forKey:@"attributedText"]; }
+    @finally { gInNotice = NO; }
+}
+
 static void CLDStyleNoticeLabel(UIView *l) {
-    if (gInNotice || !l.window || ![CLDSettings.shared boolForKey:@"feature.badges"]) return;
-    if (!CLDInNoticeRow(l)) return;
-    NSString *text = CLDTextOfAny(l);
-    if (text.length < 2 || text.length > 200 || [objc_getAssociatedObject(l, kNoticeDoneKey) isEqualToString:text]) return;
+    if (gInNotice || !NSThread.isMainThread) return;
+    NSArray *previous = objc_getAssociatedObject(l, kNoticeBaseKey);
+    UIView *row = l.window && [CLDSettings.shared boolForKey:@"feature.badges"] ? CLDNoticeRow(l) : nil;
+    if (!row && !previous) return;
     NSAttributedString *was = nil;
     @try { was = [l valueForKey:@"attributedText"]; } @catch (__unused NSException *e) {}
-    NSMutableAttributedString *clean = [was isKindOfClass:NSAttributedString.class] ? CLDWithoutOurBadges(was) : nil;
-    if (clean) text = clean.string;
-    NSString *name = nil, *uid = nil;
-    if ((uid = [CLDRegistry.shared uidForDisplayName:text])) name = text;
-    NSArray *words = [text componentsSeparatedByString:@" "];
-    for (NSUInteger n = MIN(words.count - 1, (NSUInteger)6); !uid && n >= 1; n--) {
-        NSString *cand = [[words subarrayWithRange:NSMakeRange(0, n)] componentsJoinedByString:@" "];
-        if ((uid = [CLDRegistry.shared uidForDisplayName:cand])) name = cand;
+    if (![was isKindOfClass:NSAttributedString.class]) was = nil;
+    BOOL ours = previous && [was.string isEqual:previous[1]];
+    NSAttributedString *original = ours ? previous[0] : (was.length && was.length <= 240 ? CLDWithoutOurBadges(was) : nil);
+    NSString *text = original.string ?: CLDTextOfAny(l);
+    NSString *name = nil;
+    NSString *uid = row && text.length >= 2 && text.length <= 200 ? CLDNoticeActor(row, text, &name) : nil;
+    if (ours && uid && [uid isEqual:objc_getAssociatedObject(l, kNoticeDoneKey)]) return;
+    if (previous) {
+        objc_setAssociatedObject(l, kNoticeDoneKey, nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
+        objc_setAssociatedObject(l, kNoticeBaseKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        if (ours) CLDWriteNoticeLabel(l, original);
     }
-    if (!uid || !CLDInNoticeRow(l)) return;
-    CLDUserStyle *style = uid ? [CLDRegistry.shared styleForUID:uid] : nil;
+    if (!uid) return;
+    CLDUserStyle *style = [CLDRegistry.shared styleForUID:uid];
     if (!style || (!style.hasNickColor && !style.badges.count)) return;
-    NSMutableAttributedString *out = clean ?: [[NSMutableAttributedString alloc] initWithString:text];
+    if (!original) original = [[NSAttributedString alloc] initWithString:text];
+    NSMutableAttributedString *out = [original mutableCopy];
     UIFont *font = [out attribute:NSFontAttributeName atIndex:0 effectiveRange:NULL];
     if (![font isKindOfClass:UIFont.class]) { @try { font = [l valueForKey:@"font"]; } @catch (__unused NSException *e) {} }
     if (![font isKindOfClass:UIFont.class]) font = [UIFont systemFontOfSize:15 weight:UIFontWeightSemibold];
@@ -186,41 +235,25 @@ static void CLDStyleNoticeLabel(UIView *l) {
         }
         [out insertAttributedString:row atIndex:NSMaxRange(nr)];
     }
-    gInNotice = YES;
-    @try { [l setValue:out forKey:@"attributedText"]; } @catch (__unused NSException *e) {}
-    objc_setAssociatedObject(l, kNoticeDoneKey, CLDTextOfAny(l), OBJC_ASSOCIATION_COPY_NONATOMIC);
-    objc_setAssociatedObject(l, kNoticeNickKey, nick ? @[[NSValue valueWithRange:nr], nick] : nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    gInNotice = NO;
-}
-
-static void CLDKeepNoticeNick(UILabel *l) {
-    NSArray *nk = objc_getAssociatedObject(l, kNoticeNickKey);
-    if (gInNotice || nk.count != 2) return;
-    NSRange r = [nk[0] rangeValue];
-    NSAttributedString *a = l.attributedText;
-    if (NSMaxRange(r) > a.length) return;
-    UIColor *now = [a attribute:NSForegroundColorAttributeName atIndex:r.location effectiveRange:NULL];
-    if (now == nk[1]) return;
-    NSMutableAttributedString *m = [a mutableCopy];
-    [m addAttribute:NSForegroundColorAttributeName value:nk[1] range:r];
-    gInNotice = YES;
-    l.attributedText = m;
-    gInNotice = NO;
+    CLDWriteNoticeLabel(l, out);
+    objc_setAssociatedObject(l, kNoticeBaseKey, @[original, [out.string copy]], OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(l, kNoticeDoneKey, uid, OBJC_ASSOCIATION_COPY_NONATOMIC);
 }
 
 %hook UILabel
 - (void)didMoveToWindow {
     %orig;
+    objc_setAssociatedObject(self, kOutsideNotice, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     @try { CLDStyleNoticeLabel((UIView *)self); } @catch (__unused NSException *e) {}
 }
-- (void)setTextColor:(UIColor *)color {
+- (void)layoutSubviews {
     %orig;
-    if (gInNotice || !objc_getAssociatedObject(self, kNoticeNickKey)) return;
-    @try { CLDKeepNoticeNick((UILabel *)self); } @catch (__unused NSException *e) {}
+    if (!objc_getAssociatedObject(self, kNoticeBaseKey)) return;
+    @try { CLDStyleNoticeLabel((UIView *)self); } @catch (__unused NSException *e) {}
 }
 - (void)setText:(NSString *)t {
     %orig;
-    if (gInNotice || !((UIView *)self).window || t.length < 2) return;
+    if (gInNotice || !((UIView *)self).window) return;
     @try { CLDStyleNoticeLabel((UIView *)self); } @catch (__unused NSException *e) {}
 }
 - (void)setAttributedText:(NSAttributedString *)t {
@@ -231,8 +264,14 @@ static void CLDKeepNoticeNick(UILabel *l) {
 %end
 
 %hook YYLabel
+- (void)layoutSubviews {
+    %orig;
+    if (!objc_getAssociatedObject(self, kNoticeBaseKey)) return;
+    @try { CLDStyleNoticeLabel((UIView *)self); } @catch (__unused NSException *e) {}
+}
 - (void)didMoveToWindow {
     %orig;
+    objc_setAssociatedObject(self, kOutsideNotice, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     @try { CLDStyleNoticeLabel((UIView *)self); } @catch (__unused NSException *e) {}
 }
 - (void)setAttributedText:(NSAttributedString *)t {

@@ -13,6 +13,7 @@
 BOOL CLDIntegrityOK(void);
 BOOL CLDModDisabled(void);
 void CLDVersionGateShow(void);
+NSString *CLDVerifyToken(NSString *uid);
 
 typedef NS_ENUM(NSInteger, CLDGateRestriction) {
     CLDGateNone,
@@ -21,6 +22,7 @@ typedef NS_ENUM(NSInteger, CLDGateRestriction) {
 };
 
 static NSString *const kStatusURL = KYOTOK_DEFAULT_SERVER @"/versions/status.json";
+static NSString *const kAccountStatusURL = KYOTOK_DEFAULT_SERVER @"/account/version-status";
 static NSString *const kStatusSnapshot = @"cld.versionGate.status";
 static os_unfair_lock gPolicyLock = OS_UNFAIR_LOCK_INIT;
 static BOOL gReleaseRevoked;
@@ -133,17 +135,56 @@ static void CLDRefreshGate(void) {
     if (reason != CLDGateNone && !gDismissed) CLDVersionGateShow();
 }
 
+// Both routes finish on main. Each owns only its part of the persisted snapshot.
 static void CLDApplyGateStatus(NSSet<NSString *> *releases, NSSet<NSString *> *accounts) {
     CLDGateLoad();
-    BOOL restricted = [releases containsObject:CLD_RELEASE_ID];
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-    [defaults setObject:@{@"releases":releases.allObjects, @"accounts":accounts.allObjects,
-                          @"checkedAt":@(NSDate.date.timeIntervalSince1970)} forKey:kStatusSnapshot];
+    NSMutableDictionary *snapshot = [[defaults dictionaryForKey:kStatusSnapshot] mutableCopy] ?: [NSMutableDictionary dictionary];
+    if (releases) {
+        snapshot[@"releases"] = releases.allObjects;
+        snapshot[@"checkedAt"] = @(NSDate.date.timeIntervalSince1970);
+    }
+    if (accounts) snapshot[@"accounts"] = accounts.allObjects;
+    [defaults setObject:snapshot forKey:kStatusSnapshot];
     os_unfair_lock_lock(&gPolicyLock);
-    gReleaseRevoked = restricted;
-    gAccountRevocations = accounts;
+    if (releases) gReleaseRevoked = [releases containsObject:CLD_RELEASE_ID];
+    if (accounts) gAccountRevocations = [accounts copy];
     os_unfair_lock_unlock(&gPolicyLock);
     CLDRefreshGate();
+}
+
+static void CLDCheckCurrentAccount(BOOL force) {
+    static NSString *lastAttempt;
+    static NSTimeInterval retryAt;
+    static NSUInteger generation;
+    NSString *uid = CLDCurrentTikTokUID();
+    NSString *proof = CLDVerifyToken(uid);
+    if (!proof.length) { generation++; lastAttempt = nil; return; }
+    NSTimeInterval now = NSProcessInfo.processInfo.systemUptime;
+    if (!force && [lastAttempt isEqual:uid] && now < retryAt) return;
+    lastAttempt = [uid copy];
+    retryAt = now + 60;
+    NSUInteger attempt = ++generation;
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:kAccountStatusURL]
+                                                           cachePolicy:NSURLRequestReloadIgnoringLocalCacheData timeoutInterval:15];
+    [request setValue:uid forHTTPHeaderField:@"X-KyoTok-UID"];
+    [request setValue:proof forHTTPHeaderField:@"X-KyoTok-Verify"];
+    CLDAPITransportRequest(request, ^(NSData *data, NSURLResponse *response, NSError *error) {
+        NSHTTPURLResponse *http = [response isKindOfClass:NSHTTPURLResponse.class] ? (NSHTTPURLResponse *)response : nil;
+        if (error || http.statusCode != 200 || !data.length) return;
+        id result = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+        if (![result isKindOfClass:NSDictionary.class] || ![result[@"uid"] isEqual:uid]) return;
+        id revoked = result[@"revoked"];
+        if (revoked != (__bridge id)kCFBooleanTrue && revoked != (__bridge id)kCFBooleanFalse) return;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (generation != attempt || ![uid isEqual:CLDCurrentTikTokUID()] || ![proof isEqual:CLDVerifyToken(uid)]) return;
+            retryAt = NSProcessInfo.processInfo.systemUptime + 900;
+            NSMutableSet *accounts = [gAccountRevocations mutableCopy] ?: [NSMutableSet set];
+            if ([revoked boolValue]) [accounts addObject:uid];
+            else [accounts removeObject:uid];
+            CLDApplyGateStatus(nil, accounts);
+        });
+    });
 }
 
 static void CLDVersionGateCheck(void) {
@@ -156,11 +197,9 @@ static void CLDVersionGateCheck(void) {
         id json = data.length && code == 200 ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
         NSDictionary *status = [json isKindOfClass:NSDictionary.class] ? json : nil;
         NSSet<NSString *> *releases = CLDStatusIDs(status[@"revoked"]);
-        id uidRules = status[@"revoked_uids"];
-        NSSet<NSString *> *accounts = uidRules ? CLDStatusIDs(uidRules) : [NSSet set];
         dispatch_async(dispatch_get_main_queue(), ^{
             gRequestInFlight = NO;
-            if (releases && accounts) CLDApplyGateStatus(releases, accounts);
+            if (!error && releases) CLDApplyGateStatus(releases, nil);
             else if (code != 404) CLDLog(@"version gate: keeping last verified policy (%ld %@)", (long)code, error.localizedDescription ?: @"");
         });
     });
@@ -169,14 +208,19 @@ static void CLDVersionGateCheck(void) {
 static void CLDVersionGateStart(void) {
     CLDRefreshGate();
     CLDVersionGateCheck();
+    CLDCheckCurrentAccount(NO);
     NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     for (NSNotificationName name in @[@"CLDVerifyChanged", @"CLDSocialChanged"]) {
         [center addObserverForName:name object:nil queue:NSOperationQueue.mainQueue
-                       usingBlock:^(__unused NSNotification *note) { CLDRefreshGate(); }];
+                       usingBlock:^(NSNotification *note) {
+            CLDRefreshGate();
+            CLDCheckCurrentAccount([note.name isEqual:@"CLDVerifyChanged"]);
+        }];
     }
     [center addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:NSOperationQueue.mainQueue
                    usingBlock:^(__unused NSNotification *note) {
         CLDRefreshGate();
+        CLDCheckCurrentAccount(NO);
         id value = [NSUserDefaults.standardUserDefaults dictionaryForKey:kStatusSnapshot][@"checkedAt"];
         double last = [value isKindOfClass:NSNumber.class] ? [value doubleValue] : 0;
         if (NSDate.date.timeIntervalSince1970 - last > 6 * 3600) CLDVersionGateCheck();

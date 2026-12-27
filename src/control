@@ -1,6 +1,6 @@
 Package: com.claudetok.ios.tweak
 Name: KyoTok
-Version: 1.1.1
+Version: 1.1.2
 Architecture: iphoneos-arm
 Description: Nox Control dashboard, profile cosmetics, and playback controls for iOS.
 Maintainer: KyoProd
