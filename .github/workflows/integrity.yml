@@ -1,26 +1,41 @@
 # Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
 name: Nox
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
       - run: python3 tools/attribution.py
       - run: python3 src/Core/gen-loc.py --check
       - run: python3 src/Core/gen-compat.py --check
       - run: python3 build/test_control_assets.py
-      - run: |
-          cc -std=c11 -Wall -Wextra -Werror -Isrc/Core tools/analysis/test-settings-search.c src/Core/CLDSettingsSearch.c -o "$RUNNER_TEMP/nox-search"
-          "$RUNNER_TEMP/nox-search"
-      - run: |
-          cc -std=c11 -Wall -Wextra -Werror src/Features/Avatar/tests/test-frame-identity.c -o "$RUNNER_TEMP/nox-frame"
-          "$RUNNER_TEMP/nox-frame"
-          cc -std=c11 -Wall -Wextra -Werror src/UI/Components/tests/test-profile-banner.c -lm -o "$RUNNER_TEMP/nox-banner"
-          "$RUNNER_TEMP/nox-banner"
+# Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.
+      - run: bash tools/test-build-setup.sh
+      - run: python3 tools/test-sign-plist.py
+      - run: node --test src/Features/Badges/tests/test-nox-contract.mjs
+      - name: Native regression tests
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/nox"
+          mkdir -p "$out"
+          flags=(-std=c11 -Wall -Wextra -Werror)
+          cc "${flags[@]}" -Isrc/Core tools/analysis/test-api-route.c src/Core/CLDAPIRoute.c -o "$out/route"
+          cc "${flags[@]}" -Isrc/Core tools/analysis/test-settings-search.c src/Core/CLDSettingsSearch.c -o "$out/search"
+          cc "${flags[@]}" -Isrc/Core tools/analysis/test-visual-activity.c -o "$out/visual"
+          cc "${flags[@]}" -Isrc/Features/Video tools/analysis/test-ambient-continuity.c -lm -o "$out/ambient"
+          cc "${flags[@]}" src/Features/Download/tests/test-export-state.c -o "$out/export"
+          cc "${flags[@]}" src/Features/Avatar/tests/test-frame-identity.c -o "$out/frame"
+          cc "${flags[@]}" src/UI/Components/tests/test-profile-banner.c -lm -o "$out/banner"
+          for test in route search visual ambient export frame banner; do "$out/$test"; done
 # Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data.

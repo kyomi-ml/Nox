@@ -88,6 +88,14 @@ class ControlArtworkTests(unittest.TestCase):
                         archive.write(member, member.relative_to(self.root).as_posix())
                 archive.writestr("Payload/TikTok.app/Frameworks/KyoTok.dylib", b"fixture")
 
+        for font in (BUILD / "fonts").glob("*.ttf"):
+            shutil.copyfile(font, self.app / font.name)
+        shippori = self.app / "Shippori Mincho.ttf"
+        shippori.unlink()
+        pack()
+        with self.assertRaisesRegex(KeyError, "Shippori Mincho"):
+            check(target)
+        shutil.copyfile(BUILD / "fonts" / shippori.name, shippori)
         pack()
         check(target)
         for key in ("NoxAuthor", "NoxSource"):

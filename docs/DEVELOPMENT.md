@@ -72,21 +72,28 @@ python3 -B build/test_control_assets.py
   cc -std=c11 src/Features/Download/tests/test-export-state.c -o "$out/export"
   cc -std=c11 src/UI/Components/tests/test-profile-banner.c -o "$out/banner"
 
-  for check in route search visual ambient export banner
+  cc -std=c11 src/Features/Avatar/tests/test-frame-identity.c -o "$out/frame"
+  for check in route search visual ambient export frame banner
   do
     "$out/$check"
   done
 )
 ```
 
-Тесты покрывают выбор маршрута запроса, поиск, видимость интерфейса, непрерывность подсветки, отмену экспорта и сравнение баннера. Например, [тест баннера](../src/UI/Components/tests/test-profile-banner.c) перебирает все шесть сочетаний старых параметров и проверяет возврат к исходному виду. Рендеринг UIKit и работу с реальной медиатекой нужно проверять отдельно.
+Тесты покрывают выбор маршрута запроса, поиск, видимость интерфейса, непрерывность подсветки, отмену экспорта, принадлежность рамки профилю и сравнение баннера. Например, [тест баннера](../src/UI/Components/tests/test-profile-banner.c) перебирает все шесть сочетаний старых параметров и проверяет возврат к исходному виду. Рендеринг UIKit и работу с реальной медиатекой нужно проверять отдельно.
 
 <!-- Nox by @stesnyaashka. Credit @stesnyaashka whenever using any Nox material or data. -->
 ## Сборка библиотеки
 
 [Makefile](../src/Makefile) задаёт arm64, Clang, SDK iOS 16.5 и минимальную цель модуля iOS 15.0. Для сборки нужен подготовленный Theos с Logos, совместимым инструментарием iPhone и доступным SDK. Дополнительно потребуются GNU Make, Bash, Python 3 и утилита `file`.
 
-[Сценарий подготовки Linux](../tools/setup-linux.sh) рассчитан на Linux x86_64 с Ubuntu 24.04 в Distrobox и Podman. Он устанавливает зависимости через sudo и сеть, меняет конфигурацию окружения и ожидает Theos в `$HOME/theos`. До запуска изучи его. Подготовь из разрешённого источника каталоги `iPhoneOS16.5.sdk` и `iPhoneOS15.6.sdk` в `$HOME/theos/sdks/` или `$KYOTOK_EXTRAS/sdks/`. По умолчанию `KYOTOK_EXTRAS` указывает на `$HOME/.kyotok-extract/extras`. Отдельная сборка модуля использует SDK 16.5 и не требует Swift-патчера.
+[Сценарий подготовки Linux](../tools/setup-linux.sh) рассчитан на Linux x86_64 с Ubuntu 24.04 в Distrobox и Podman. Он устанавливает зависимости через sudo и сеть и ожидает Theos в `$HOME/theos`. До запуска изучи его.
+
+Для первой установки помести разрешённые для использования каталоги `iPhoneOS16.5.sdk` и `iPhoneOS15.6.sdk` в отдельную папку `$KYOTOK_EXTRAS/sdks/`. По умолчанию это `$HOME/.kyotok-extract/extras/sdks/`. Оставь `$HOME/theos` пустым либо не создавай его. После клонирования Theos установщик перенесёт копии SDK в `$HOME/theos/sdks/`. Для уже установленного Theos можно использовать готовые SDK в этом каталоге.
+
+Если компилятору нужна libtinfo5, установщик запрашивает её через APT с проверкой подлинности. Если пакет недоступен, используй совместимый компилятор под libtinfo6 либо настроенный доверенный источник пакетов. Для пересборки веб-ресурсов установи Node.js 24 отдельно.
+
+Обычная сборка модуля не требует Swift Patcher. Команда `bash tools/setup-linux.sh` работает с публичным клоном без дополнительных флагов.
 
 Если Theos находится в домашнем каталоге, используй [сценарий сборки](../build/build.sh). Он устанавливает `THEOS=$HOME/theos`, проверяет локализацию и очищает предыдущий результат Make.
 
